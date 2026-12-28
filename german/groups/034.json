@@ -1,0 +1,163 @@
+{
+  "title": "Fehler und Kritik",
+  "titleEn": "Mistakes and criticism",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "einen Fehler begehen",
+      "en": "to make a mistake",
+      "forms": "begeht, beging, hat begangen",
+      "examples": [
+        {
+          "de": "Ich glaube, wir *begehen* gerade *einen* großen *Fehler*.",
+          "en": "I think we're making a big mistake."
+        },
+        {
+          "de": "Die Ärzte haben nach Ansicht des Gerichts keinen *Fehler begangen*.",
+          "en": "In the court's view, the doctors did not make a mistake."
+        }
+      ],
+      "note": "More formal and more serious than einen Fehler machen."
+    },
+    {
+      "de": "zu etw. stehen",
+      "en": "to stand by sth.; to own up to sth.",
+      "forms": "steht, stand, hat gestanden",
+      "examples": [
+        {
+          "de": "Ich habe das gesagt, und ich *stehe* auch *dazu*.",
+          "en": "I said it, and I stand by it."
+        },
+        {
+          "de": "Die Ministerin *steht zu* ihrer Entscheidung.",
+          "en": "The minister stands by her decision."
+        }
+      ],
+      "note": "auf etw. stehen is quite different: to be into sth. (colloquial)."
+    },
+    {
+      "de": "sich etw. eingestehen",
+      "en": "to admit sth. to oneself",
+      "forms": "gesteht ein, gestand ein, hat eingestanden",
+      "examples": [
+        {
+          "de": "Ich musste *mir eingestehen*, dass ich Hilfe brauche.",
+          "en": "I had to admit to myself that I need help."
+        },
+        {
+          "de": "Viele Betroffene wollen *sich* ihre Sucht nicht *eingestehen*.",
+          "en": "Many of those affected do not want to admit their addiction to themselves."
+        }
+      ],
+      "note": "sich is dative."
+    },
+    {
+      "de": "jdn. auf etw. hinweisen",
+      "en": "to point sth. out to sb.",
+      "forms": "weist hin, wies hin, hat hingewiesen",
+      "examples": [
+        {
+          "de": "Danke, dass du mich *auf* den Tippfehler *hingewiesen* hast.",
+          "en": "Thanks for pointing out the typo to me."
+        },
+        {
+          "de": "Wir *weisen* Sie *darauf hin*, dass das Rauchen hier verboten ist.",
+          "en": "Please note that smoking is prohibited here."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "etw. in den falschen Hals bekommen",
+      "en": "to take sth. the wrong way",
+      "forms": "bekommt, bekam, hat bekommen",
+      "examples": [
+        {
+          "de": "Das war ein Witz, das hast du *in den falschen Hals bekommen*.",
+          "en": "It was a joke, you took it the wrong way."
+        },
+        {
+          "de": "Offenbar hatten einige Leser den Artikel *in den falschen Hals bekommen*.",
+          "en": "Apparently some readers had taken the article the wrong way."
+        }
+      ],
+      "note": "Colloquial. Neutral: etw. missverstehen."
+    },
+    {
+      "de": "etw. wiedergutmachen",
+      "en": "to make up for sth.",
+      "forms": "macht wieder gut, machte wieder gut, hat wiedergutgemacht",
+      "examples": [
+        {
+          "de": "Ich lade dich zum Essen ein, um das *wiedergutzumachen*.",
+          "en": "I'll take you out for a meal to make up for it."
+        },
+        {
+          "de": "Der entstandene Schaden lässt sich kaum *wiedergutmachen*.",
+          "en": "The damage caused can hardly be made good."
+        }
+      ]
+    },
+    {
+      "de": "aus Versehen",
+      "en": "by accident; by mistake",
+      "examples": [
+        {
+          "de": "Sorry, ich habe *aus Versehen* deinen Kaffee getrunken.",
+          "en": "Sorry, I drank your coffee by mistake."
+        },
+        {
+          "de": "Die Daten wurden offenbar *aus Versehen* gelöscht.",
+          "en": "The data was apparently deleted by accident."
+        }
+      ],
+      "note": "Formal writing prefers versehentlich."
+    },
+    {
+      "de": "sich an die eigene Nase fassen",
+      "en": "to take a look at oneself first",
+      "examples": [
+        {
+          "de": "Bevor du meckerst, *fass dich* mal *an die eigene Nase*!",
+          "en": "Before you moan, take a look at yourself!"
+        },
+        {
+          "de": "Auch die Verbraucher müssen *sich an die eigene Nase fassen*.",
+          "en": "Consumers, too, need to take a look at themselves."
+        }
+      ],
+      "note": "Said to people who criticise others for faults they have themselves."
+    },
+    {
+      "de": "etw. nicht auf sich sitzen lassen",
+      "en": "not to take sth. lying down",
+      "forms": "lässt, ließ, hat sitzen lassen",
+      "examples": [
+        {
+          "de": "Er nennt mich faul? Das *lasse* ich *nicht auf mir sitzen*!",
+          "en": "He's calling me lazy? I'm not taking that lying down!"
+        },
+        {
+          "de": "Der Verein will den Vorwurf *nicht auf sich sitzen lassen*.",
+          "en": "The club does not intend to let the accusation stand."
+        }
+      ],
+      "note": "sich is dative: Das lasse ich nicht auf mir sitzen."
+    },
+    {
+      "de": "jdn. zur Rede stellen",
+      "en": "to confront sb.",
+      "examples": [
+        {
+          "de": "Ich habe ihn *zur Rede gestellt*, und er hat alles zugegeben.",
+          "en": "I confronted him and he admitted everything."
+        },
+        {
+          "de": "Nach dem Vorfall *stellte* die Schulleiterin die Jugendlichen *zur Rede*.",
+          "en": "After the incident, the headteacher confronted the teenagers."
+        }
+      ],
+      "note": "You demand an explanation, so it is never friendly."
+    }
+  ]
+}

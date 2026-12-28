@@ -1,6 +1,6 @@
 # Language
 
-Learn expressions ten at a time. German first: 300 expressions in 30 groups, B1 to B2.
+Learn expressions ten at a time. German first, B1 to B2.
 
 Live at **[www.huijo.xyz/language/german/](https://www.huijo.xyz/language/german/)**.
 

@@ -182,6 +182,36 @@
       "title": "Redewendungen im Alltag",
       "titleEn": "Everyday idioms",
       "level": "B2"
+    },
+    {
+      "file": "031.json",
+      "title": "Verhandeln",
+      "titleEn": "Negotiating",
+      "level": "B2"
+    },
+    {
+      "file": "032.json",
+      "title": "Chancen und Risiken",
+      "titleEn": "Opportunities and risks",
+      "level": "B2"
+    },
+    {
+      "file": "033.json",
+      "title": "Veränderung",
+      "titleEn": "Change",
+      "level": "B2"
+    },
+    {
+      "file": "034.json",
+      "title": "Fehler und Kritik",
+      "titleEn": "Mistakes and criticism",
+      "level": "B2"
+    },
+    {
+      "file": "035.json",
+      "title": "Kleine Wörter",
+      "titleEn": "Small words that matter",
+      "level": "B2"
     }
   ]
 }

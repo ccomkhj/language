@@ -12,7 +12,7 @@ Quality matters more than quantity.
 
 Request: `$ARGUMENTS`
 
-Defaults for anything not given: German, 5 groups, the level after the last published group, and
+Defaults for anything not given: German, 5 groups, the same level as the last published group, and
 topics you choose. Don't ask; say what you chose in the report.
 
 ## 1. See what exists
@@ -91,8 +91,8 @@ Never edit `index.html`, `groups.json` or `manifest.webmanifest` by hand.
 
 ## 6. Publish
 
-Commit the new groups and the generated files together, then push the branch you are allowed to push
-to. GitHub Pages serves `main`: if you can't push there, say that merging is what makes it live.
+Commit the new groups and the generated files together and push to `main`, which GitHub Pages serves
+within a few minutes. If you can't push there, push your branch and say that merging makes it live.
 
 Report the topics added, the new total, and anything the proofreader raised that you did not change.
 

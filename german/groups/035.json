@@ -1,0 +1,156 @@
+{
+  "title": "Kleine Wörter",
+  "titleEn": "Small words that matter",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "nach wie vor",
+      "en": "still; as before",
+      "examples": [
+        {
+          "de": "Ich finde das *nach wie vor* keine gute Idee.",
+          "en": "I still don't think that's a good idea."
+        },
+        {
+          "de": "Die Nachfrage nach Wohnungen ist *nach wie vor* hoch.",
+          "en": "Demand for flats is still high."
+        }
+      ],
+      "note": "A stronger, slightly more formal immer noch."
+    },
+    {
+      "de": "erst recht",
+      "en": "all the more; especially",
+      "examples": [
+        {
+          "de": "Wenn du es mir verbietest, mache ich es *erst recht*.",
+          "en": "If you forbid it, I'll do it all the more."
+        },
+        {
+          "de": "Lärm stört beim Lernen und *erst recht* beim Schlafen.",
+          "en": "Noise is disturbing when you are studying, and even more so when you are sleeping."
+        }
+      ],
+      "note": "In a negative sentence: erst recht nicht = certainly not."
+    },
+    {
+      "de": "mehr oder weniger",
+      "en": "more or less",
+      "examples": [
+        {
+          "de": "Ich bin *mehr oder weniger* fertig, gib mir fünf Minuten.",
+          "en": "I'm more or less done, give me five minutes."
+        },
+        {
+          "de": "Die Einhaltung der Regeln wird *mehr oder weniger* streng kontrolliert.",
+          "en": "The rules are enforced more or less strictly."
+        }
+      ]
+    },
+    {
+      "de": "unter Umständen",
+      "en": "possibly; in certain circumstances",
+      "examples": [
+        {
+          "de": "Das kann *unter Umständen* länger dauern, bring ein Buch mit.",
+          "en": "It may possibly take a while, bring a book."
+        },
+        {
+          "de": "Der Vertrag kann *unter Umständen* vorzeitig beendet werden.",
+          "en": "In certain circumstances, the contract may be ended early."
+        }
+      ],
+      "note": "unter allen Umständen = at all costs; unter keinen Umständen = under no circumstances."
+    },
+    {
+      "de": "im Nachhinein",
+      "en": "in hindsight; afterwards",
+      "examples": [
+        {
+          "de": "*Im Nachhinein* bin ich froh, dass es nicht geklappt hat.",
+          "en": "In hindsight I'm glad it didn't work out."
+        },
+        {
+          "de": "*Im Nachhinein* erwies sich die Entscheidung als richtig.",
+          "en": "In hindsight, the decision proved to be right."
+        }
+      ],
+      "note": "The opposite is im Vorhinein or im Voraus."
+    },
+    {
+      "de": "so gut wie",
+      "en": "practically; as good as",
+      "examples": [
+        {
+          "de": "Der Kuchen ist *so gut wie* fertig, setzt euch schon mal.",
+          "en": "The cake is practically ready, do sit down."
+        },
+        {
+          "de": "Der Vertrag ist *so gut wie* unterschrieben.",
+          "en": "The contract is as good as signed."
+        }
+      ],
+      "note": "Often with nothing: so gut wie nichts = next to nothing."
+    },
+    {
+      "de": "nicht zuletzt",
+      "en": "not least",
+      "examples": [
+        {
+          "de": "Ich bin gern hier, *nicht zuletzt* wegen der netten Kollegen.",
+          "en": "I like it here, not least because of my nice colleagues."
+        },
+        {
+          "de": "Der Erfolg ist *nicht zuletzt* den vielen Freiwilligen zu verdanken.",
+          "en": "The success is due not least to the many volunteers."
+        }
+      ],
+      "note": "It stresses a reason. It does not mean the least important one."
+    },
+    {
+      "de": "ohne Weiteres",
+      "en": "easily; without any problem",
+      "examples": [
+        {
+          "de": "Den Koffer kannst du *ohne Weiteres* als Handgepäck mitnehmen.",
+          "en": "You can easily take that suitcase as hand luggage."
+        },
+        {
+          "de": "Die Ergebnisse lassen sich nicht *ohne Weiteres* auf andere Länder übertragen.",
+          "en": "The results cannot simply be applied to other countries."
+        }
+      ],
+      "note": "Also written ohne weiteres."
+    },
+    {
+      "de": "bis auf Weiteres",
+      "en": "until further notice; for the time being",
+      "examples": [
+        {
+          "de": "Ich wohne *bis auf Weiteres* bei meiner Schwester.",
+          "en": "I'm living at my sister's for the time being."
+        },
+        {
+          "de": "Das Schwimmbad bleibt *bis auf Weiteres* geschlossen.",
+          "en": "The swimming pool will remain closed until further notice."
+        }
+      ],
+      "note": "Typical on signs. Also written bis auf weiteres."
+    },
+    {
+      "de": "ausgerechnet",
+      "en": "of all things; of all people; of all times",
+      "examples": [
+        {
+          "de": "Warum muss es *ausgerechnet* heute regnen?",
+          "en": "Why does it have to rain today of all days?"
+        },
+        {
+          "de": "*Ausgerechnet* der jüngste Spieler schoss das entscheidende Tor.",
+          "en": "It was the youngest player, of all people, who scored the decisive goal."
+        }
+      ],
+      "note": "Placed right before the word it stresses. Shows surprise or annoyance."
+    }
+  ]
+}

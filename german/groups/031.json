@@ -1,0 +1,162 @@
+{
+  "title": "Verhandeln",
+  "titleEn": "Negotiating",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "jdn. von etw. überzeugen",
+      "en": "to convince sb. of sth.",
+      "examples": [
+        {
+          "de": "Du musst mich nicht *überzeugen*, ich bin sowieso dafür.",
+          "en": "You don't have to convince me, I'm in favour anyway."
+        },
+        {
+          "de": "Die Architektin konnte den Stadtrat *von* ihrem Entwurf *überzeugen*.",
+          "en": "The architect managed to convince the city council of her design."
+        }
+      ],
+      "note": "überreden = to talk sb. into doing sth.; überzeugen = to change what sb. believes."
+    },
+    {
+      "de": "auf etw. bestehen",
+      "en": "to insist on sth.",
+      "forms": "besteht, bestand, hat bestanden",
+      "examples": [
+        {
+          "de": "Ich zahle heute, *darauf bestehe* ich!",
+          "en": "I'm paying today, I insist!"
+        },
+        {
+          "de": "Der Käufer *bestand auf* einer schriftlichen Garantie.",
+          "en": "The buyer insisted on a written guarantee."
+        }
+      ],
+      "note": "auf takes the dative here. aus etw. bestehen = to consist of sth."
+    },
+    {
+      "de": "jdm. entgegenkommen",
+      "en": "to meet sb. halfway; to make concessions to sb.",
+      "forms": "kommt entgegen, kam entgegen, ist entgegengekommen",
+      "examples": [
+        {
+          "de": "Können Sie mir beim Preis ein bisschen *entgegenkommen*?",
+          "en": "Could you come down a little on the price for me?"
+        },
+        {
+          "de": "Der Arbeitgeber *kam* den Beschäftigten bei den Arbeitszeiten *entgegen*.",
+          "en": "The employer made concessions to the staff on working hours."
+        }
+      ],
+      "note": "Also literal: to come towards sb."
+    },
+    {
+      "de": "am längeren Hebel sitzen",
+      "en": "to have the upper hand",
+      "forms": "sitzt, saß, hat gesessen",
+      "examples": [
+        {
+          "de": "Vergiss es, der Vermieter *sitzt* leider *am längeren Hebel*.",
+          "en": "Forget it, unfortunately the landlord has the upper hand."
+        },
+        {
+          "de": "Bei knappen Rohstoffen *sitzen* die Lieferanten *am längeren Hebel*.",
+          "en": "When raw materials are scarce, suppliers have the upper hand."
+        }
+      ],
+      "note": "der Hebel = lever."
+    },
+    {
+      "de": "sich auf etw. einigen",
+      "en": "to agree on sth.; to reach an agreement on sth.",
+      "examples": [
+        {
+          "de": "Können wir *uns auf* einen Film *einigen*, bevor es Mitternacht ist?",
+          "en": "Can we agree on a film before it's midnight?"
+        },
+        {
+          "de": "Beide Seiten haben *sich auf* einen neuen Tarifvertrag *geeinigt*.",
+          "en": "Both sides have agreed on a new collective pay agreement."
+        }
+      ],
+      "note": "auf takes the accusative. sich einigen is the process, sich einig sein the result."
+    },
+    {
+      "de": "einen Rückzieher machen",
+      "en": "to back out",
+      "examples": [
+        {
+          "de": "Du hast es versprochen, jetzt kannst du keinen *Rückzieher machen*!",
+          "en": "You promised, you can't back out now!"
+        },
+        {
+          "de": "Kurz vor der Unterschrift *machte* der Investor *einen Rückzieher*.",
+          "en": "Shortly before signing, the investor backed out."
+        }
+      ],
+      "note": "Colloquial, but common in the news too."
+    },
+    {
+      "de": "auf jdn. Druck ausüben",
+      "en": "to put pressure on sb.",
+      "forms": "übt aus, übte aus, hat ausgeübt",
+      "examples": [
+        {
+          "de": "Ich will keinen *Druck auf* dich *ausüben*, aber wir brauchen bald eine Antwort.",
+          "en": "I don't want to put pressure on you, but we need an answer soon."
+        },
+        {
+          "de": "Umweltverbände *üben Druck auf* die Regierung *aus*.",
+          "en": "Environmental groups are putting pressure on the government."
+        }
+      ],
+      "note": "auf takes the accusative. Casual: jdm. Druck machen."
+    },
+    {
+      "de": "etw. aushandeln",
+      "en": "to negotiate sth.",
+      "forms": "handelt aus, handelte aus, hat ausgehandelt",
+      "examples": [
+        {
+          "de": "Ich habe mit meiner Chefin einen freien Tag *ausgehandelt*.",
+          "en": "I've negotiated a day off with my boss."
+        },
+        {
+          "de": "Die Gewerkschaft hat höhere Löhne *ausgehandelt*.",
+          "en": "The union has negotiated higher wages."
+        }
+      ],
+      "note": "aushandeln focuses on the result. über etw. verhandeln only means that talks take place."
+    },
+    {
+      "de": "unter der Bedingung, dass …",
+      "en": "on condition that …",
+      "examples": [
+        {
+          "de": "Ich komme mit, aber nur *unter der Bedingung, dass* du fährst.",
+          "en": "I'll come along, but only on condition that you drive."
+        },
+        {
+          "de": "Die Zeugin sagte *unter der Bedingung* aus, *dass* ihr Name geheim bleibt.",
+          "en": "The witness testified on condition that her name remain secret."
+        }
+      ],
+      "note": "The verb goes to the end after dass."
+    },
+    {
+      "de": "auf Augenhöhe",
+      "en": "on equal terms; as equals",
+      "examples": [
+        {
+          "de": "Mit meiner neuen Chefin kann ich *auf Augenhöhe* reden.",
+          "en": "I can talk to my new boss as an equal."
+        },
+        {
+          "de": "Die Partner wollen künftig *auf Augenhöhe* zusammenarbeiten.",
+          "en": "The partners want to work together on equal terms in future."
+        }
+      ],
+      "note": "Literally: at eye level."
+    }
+  ]
+}

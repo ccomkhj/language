@@ -1,0 +1,162 @@
+{
+  "title": "Veränderung",
+  "titleEn": "Change",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "mit der Zeit gehen",
+      "en": "to move with the times",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Oma *geht mit der Zeit*, sie schickt jetzt Sprachnachrichten.",
+          "en": "Grandma moves with the times, she sends voice messages now."
+        },
+        {
+          "de": "Auch traditionelle Betriebe müssen *mit der Zeit gehen*.",
+          "en": "Traditional businesses, too, have to move with the times."
+        }
+      ],
+      "note": "mit der Zeit on its own means gradually, over time."
+    },
+    {
+      "de": "sich im Wandel befinden",
+      "en": "to be undergoing change",
+      "forms": "befindet, befand, hat befunden",
+      "examples": [
+        {
+          "de": "Unser Viertel *befindet sich* gerade *im Wandel*, überall neue Cafés.",
+          "en": "Our neighbourhood is changing at the moment, there are new cafés everywhere."
+        },
+        {
+          "de": "Die Arbeitswelt *befindet sich im Wandel*.",
+          "en": "The world of work is undergoing change."
+        }
+      ],
+      "note": "Formal. Simpler: im Wandel sein."
+    },
+    {
+      "de": "noch in den Kinderschuhen stecken",
+      "en": "to still be in its infancy",
+      "examples": [
+        {
+          "de": "Meine Karriere als Bäcker *steckt noch in den Kinderschuhen*.",
+          "en": "My career as a baker is still in its infancy."
+        },
+        {
+          "de": "Die Technologie *steckt noch in den Kinderschuhen*.",
+          "en": "The technology is still in its infancy."
+        }
+      ],
+      "note": "For projects and ideas, not for children."
+    },
+    {
+      "de": "an Bedeutung gewinnen",
+      "en": "to become more important",
+      "forms": "gewinnt, gewann, hat gewonnen",
+      "examples": [
+        {
+          "de": "Seit ich Kinder habe, *gewinnt* Schlaf für mich immer mehr *an Bedeutung*.",
+          "en": "Since I had children, sleep has become more and more important to me."
+        },
+        {
+          "de": "Regionale Produkte *gewinnen* zunehmend *an Bedeutung*.",
+          "en": "Regional products are becoming increasingly important."
+        }
+      ],
+      "note": "The opposite: an Bedeutung verlieren."
+    },
+    {
+      "de": "etw. durch etw. ersetzen",
+      "en": "to replace sth. with sth.",
+      "examples": [
+        {
+          "de": "Ich habe die Butter *durch* Öl *ersetzt*, schmeckt man das?",
+          "en": "I've replaced the butter with oil, can you taste it?"
+        },
+        {
+          "de": "Die alte Brücke wird *durch* einen Neubau *ersetzt*.",
+          "en": "The old bridge is being replaced with a new one."
+        }
+      ],
+      "note": "durch, not mit. It takes the accusative."
+    },
+    {
+      "de": "ins Stocken geraten",
+      "en": "to stall; to grind to a halt",
+      "forms": "gerät, geriet, ist geraten",
+      "examples": [
+        {
+          "de": "Unser Gespräch ist irgendwie *ins Stocken geraten*.",
+          "en": "Our conversation somehow ground to a halt."
+        },
+        {
+          "de": "Die Friedensverhandlungen sind *ins Stocken geraten*.",
+          "en": "The peace negotiations have stalled."
+        }
+      ]
+    },
+    {
+      "de": "auf der Stelle treten",
+      "en": "to make no headway; to be stuck",
+      "forms": "tritt, trat, hat getreten",
+      "examples": [
+        {
+          "de": "Ich lerne jeden Tag, aber ich *trete* gerade *auf der Stelle*.",
+          "en": "I study every day, but I'm making no headway at the moment."
+        },
+        {
+          "de": "Die Ermittlungen *treten* seit Wochen *auf der Stelle*.",
+          "en": "The investigation has made no headway for weeks."
+        }
+      ],
+      "note": "auf der Stelle on its own means immediately."
+    },
+    {
+      "de": "einen Schlussstrich unter etw. ziehen",
+      "en": "to draw a line under sth.",
+      "forms": "zieht, zog, hat gezogen",
+      "examples": [
+        {
+          "de": "Lass uns endlich *einen Schlussstrich unter* den Streit *ziehen*.",
+          "en": "Let's finally draw a line under the argument."
+        },
+        {
+          "de": "Mit dem Vergleich *zogen* beide Firmen *einen Schlussstrich unter* den Rechtsstreit.",
+          "en": "With the settlement, both companies drew a line under the legal dispute."
+        }
+      ],
+      "note": "unter takes the accusative."
+    },
+    {
+      "de": "sich bewähren",
+      "en": "to prove its worth; to prove oneself",
+      "examples": [
+        {
+          "de": "Die billige Regenjacke hat *sich* im Urlaub echt *bewährt*.",
+          "en": "The cheap rain jacket really proved its worth on holiday."
+        },
+        {
+          "de": "Das Verfahren hat *sich* in der Praxis *bewährt*.",
+          "en": "The method has proved its worth in practice."
+        }
+      ],
+      "note": "bewährt as an adjective = tried and tested."
+    },
+    {
+      "de": "etw. auf den Kopf stellen",
+      "en": "to turn sth. upside down",
+      "examples": [
+        {
+          "de": "Ich habe die ganze Wohnung *auf den Kopf gestellt*, aber der Pass ist weg.",
+          "en": "I turned the whole flat upside down, but the passport is gone."
+        },
+        {
+          "de": "Das Internet hat die Musikbranche *auf den Kopf gestellt*.",
+          "en": "The internet turned the music industry upside down."
+        }
+      ],
+      "note": "Both for searching a place and for changing sth. completely."
+    }
+  ]
+}

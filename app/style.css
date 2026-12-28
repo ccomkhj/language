@@ -387,6 +387,7 @@ abbr { text-decoration: none; }
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
   touch-action: pan-y pinch-zoom;
+  overflow-x: clip; /* the arriving expression starts past the edge */
 }
 .card[data-revealed="false"] .stage { cursor: pointer; }
 .stage-inner {

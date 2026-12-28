@@ -1,0 +1,158 @@
+{
+  "title": "Chancen und Risiken",
+  "titleEn": "Opportunities and risks",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "ein Risiko eingehen",
+      "en": "to take a risk",
+      "forms": "geht ein, ging ein, ist eingegangen",
+      "examples": [
+        {
+          "de": "Ich will kein *Risiko eingehen*, wir nehmen lieber den früheren Zug.",
+          "en": "I don't want to take any risks, let's take the earlier train."
+        },
+        {
+          "de": "Wer in junge Firmen investiert, *geht ein* hohes *Risiko ein*.",
+          "en": "Anyone who invests in young companies takes a high risk."
+        }
+      ],
+      "note": "The perfect uses sein: Ich bin ein Risiko eingegangen."
+    },
+    {
+      "de": "die Gelegenheit beim Schopf packen",
+      "en": "to seize the opportunity",
+      "examples": [
+        {
+          "de": "Der Flug war so billig, da habe ich *die Gelegenheit beim Schopf gepackt*.",
+          "en": "The flight was so cheap that I seized the opportunity."
+        },
+        {
+          "de": "Nach dem Ausfall des Favoriten *packte* die Außenseiterin *die Gelegenheit beim Schopf*.",
+          "en": "After the favourite dropped out, the outsider seized her chance."
+        }
+      ],
+      "note": "der Schopf = shock of hair. Also: beim Schopf ergreifen."
+    },
+    {
+      "de": "etw. aufs Spiel setzen",
+      "en": "to put sth. at risk",
+      "examples": [
+        {
+          "de": "Willst du dafür wirklich eure Freundschaft *aufs Spiel setzen*?",
+          "en": "Do you really want to put your friendship at risk for that?"
+        },
+        {
+          "de": "Mit dem Skandal hat der Konzern seinen guten Ruf *aufs Spiel gesetzt*.",
+          "en": "With the scandal, the company put its good reputation at risk."
+        }
+      ]
+    },
+    {
+      "de": "alles auf eine Karte setzen",
+      "en": "to stake everything on one thing",
+      "examples": [
+        {
+          "de": "Ich habe *alles auf eine Karte gesetzt* und meinen Job gekündigt.",
+          "en": "I staked everything on it and quit my job."
+        },
+        {
+          "de": "Anleger sollten nie *alles auf eine Karte setzen*.",
+          "en": "Investors should never put all their eggs in one basket."
+        }
+      ]
+    },
+    {
+      "de": "Gefahr laufen, etw. zu tun",
+      "en": "to run the risk of doing sth.",
+      "forms": "läuft, lief, ist gelaufen",
+      "examples": [
+        {
+          "de": "Wenn wir jetzt nicht buchen, *laufen* wir *Gefahr*, keinen Platz mehr zu bekommen.",
+          "en": "If we don't book now, we run the risk of not getting a seat."
+        },
+        {
+          "de": "Kleine Vereine *laufen Gefahr*, ihre Mitglieder zu verlieren.",
+          "en": "Small clubs run the risk of losing their members."
+        }
+      ],
+      "note": "No article, always followed by zu + infinitive."
+    },
+    {
+      "de": "etw. in Aussicht stellen",
+      "en": "to hold out the prospect of sth.",
+      "examples": [
+        {
+          "de": "Mein Chef hat mir eine Gehaltserhöhung *in Aussicht gestellt*.",
+          "en": "My boss has held out the prospect of a pay rise."
+        },
+        {
+          "de": "Das Ministerium *stellte* betroffenen Landwirten finanzielle Hilfe *in Aussicht*.",
+          "en": "The ministry held out the prospect of financial aid to affected farmers."
+        }
+      ],
+      "note": "Less binding than versprechen."
+    },
+    {
+      "de": "das Für und Wider abwägen",
+      "en": "to weigh up the pros and cons",
+      "forms": "wägt ab, wog ab, hat abgewogen",
+      "examples": [
+        {
+          "de": "Ich habe lange *das Für und Wider abgewogen* und dann zugesagt.",
+          "en": "I weighed up the pros and cons for a long time and then accepted."
+        },
+        {
+          "de": "Vor einer Operation sollten Patienten *das Für und Wider* sorgfältig *abwägen*.",
+          "en": "Before an operation, patients should carefully weigh up the pros and cons."
+        }
+      ],
+      "note": "Wider = against, as in widersprechen."
+    },
+    {
+      "de": "Glück im Unglück haben",
+      "en": "to have a lucky escape; to be lucky that things weren't worse",
+      "examples": [
+        {
+          "de": "Das Fahrrad ist Schrott, aber ich *hatte Glück im Unglück*: nur ein paar Kratzer.",
+          "en": "The bike is a write-off, but I had a lucky escape: just a few scratches."
+        },
+        {
+          "de": "Die Bewohner *hatten Glück im Unglück*, denn das Feuer wurde früh entdeckt.",
+          "en": "The residents had a lucky escape, as the fire was discovered early."
+        }
+      ]
+    },
+    {
+      "de": "auf gut Glück",
+      "en": "on the off chance; trusting to luck",
+      "examples": [
+        {
+          "de": "Wir sind einfach *auf gut Glück* hingefahren und haben noch Karten bekommen.",
+          "en": "We just went there on the off chance and still got tickets."
+        },
+        {
+          "de": "Wer sich *auf gut Glück* bewirbt, hat manchmal überraschend Erfolg.",
+          "en": "People who apply on the off chance are sometimes surprisingly successful."
+        }
+      ],
+      "note": "Not a wish. To wish sb. luck: Viel Glück!"
+    },
+    {
+      "de": "schiefgehen",
+      "en": "to go wrong",
+      "forms": "geht schief, ging schief, ist schiefgegangen",
+      "examples": [
+        {
+          "de": "Keine Angst, was soll denn schon *schiefgehen*?",
+          "en": "Don't worry, what could possibly go wrong?"
+        },
+        {
+          "de": "Bei der Umstellung der Software *ging* einiges *schief*.",
+          "en": "Quite a few things went wrong during the software changeover."
+        }
+      ],
+      "note": "Wird schon schiefgehen! is an ironic way of saying it'll be fine."
+    }
+  ]
+}
