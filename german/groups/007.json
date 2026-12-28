@@ -1,0 +1,158 @@
+{
+  "title": "Freundschaft und Beziehungen",
+  "titleEn": "Friendship and relationships",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "sich mit jdm. gut verstehen",
+      "en": "to get on well with sb.",
+      "forms": "versteht, verstand, hat verstanden",
+      "examples": [
+        {
+          "de": "*Verstehst* du *dich gut mit* deinen neuen Kollegen?",
+          "en": "Do you get on well with your new colleagues?"
+        },
+        {
+          "de": "Trotz der Rivalität *verstehen sich* die beiden Sportlerinnen *gut*.",
+          "en": "Despite their rivalry, the two athletes get on well."
+        }
+      ]
+    },
+    {
+      "de": "in Kontakt bleiben",
+      "en": "to stay in touch",
+      "forms": "bleibt, blieb, ist geblieben",
+      "examples": [
+        {
+          "de": "Lass uns unbedingt *in Kontakt bleiben*, wenn du wegziehst.",
+          "en": "Let's definitely stay in touch when you move away."
+        },
+        {
+          "de": "Viele ehemalige Studierende *bleiben* mit ihrer Universität *in Kontakt*.",
+          "en": "Many former students stay in touch with their university."
+        }
+      ],
+      "note": "With a person: mit jdm. in Kontakt bleiben."
+    },
+    {
+      "de": "sich auf jdn. verlassen",
+      "en": "to rely on sb.",
+      "forms": "verlässt, verließ, hat verlassen",
+      "examples": [
+        {
+          "de": "Keine Sorge, du kannst *dich auf* mich *verlassen*.",
+          "en": "Don't worry, you can rely on me."
+        },
+        {
+          "de": "Ältere Menschen müssen *sich auf* den Bus *verlassen* können.",
+          "en": "Older people have to be able to rely on the bus."
+        }
+      ],
+      "note": "Without sich, jdn. verlassen means to leave sb."
+    },
+    {
+      "de": "zu jdm. Vertrauen haben",
+      "en": "to trust sb.",
+      "examples": [
+        {
+          "de": "Ich *habe* volles *Vertrauen zu* meiner Ärztin.",
+          "en": "I trust my doctor completely."
+        },
+        {
+          "de": "Nur wer *Vertrauen zu* seinen Vorgesetzten *hat*, spricht Fehler offen an.",
+          "en": "Only those who trust their superiors talk openly about mistakes."
+        }
+      ],
+      "note": "Also Vertrauen in jdn./etw. (Akk.) haben."
+    },
+    {
+      "de": "jdn. im Stich lassen",
+      "en": "to let sb. down; to abandon sb.",
+      "forms": "lässt, ließ, hat gelassen",
+      "examples": [
+        {
+          "de": "Du kannst mich doch jetzt nicht *im Stich lassen*!",
+          "en": "You can't let me down now!"
+        },
+        {
+          "de": "Die Flutopfer fühlen sich von der Regierung *im Stich gelassen*.",
+          "en": "The flood victims feel abandoned by the government."
+        }
+      ]
+    },
+    {
+      "de": "für jdn. da sein",
+      "en": "to be there for sb.",
+      "examples": [
+        {
+          "de": "Ruf mich ruhig an, ich *bin* immer *für* dich *da*.",
+          "en": "Do call me, I'm always there for you."
+        },
+        {
+          "de": "Die Beratungsstelle *ist* rund um die Uhr *für* Menschen in Not *da*.",
+          "en": "The advice centre is there for people in need around the clock."
+        }
+      ]
+    },
+    {
+      "de": "sich zu jdm. hingezogen fühlen",
+      "en": "to feel drawn to sb.",
+      "forms": "fühlt, fühlte, hat gefühlt",
+      "examples": [
+        {
+          "de": "Ich habe *mich* vom ersten Moment an *zu* ihm *hingezogen gefühlt*.",
+          "en": "I felt drawn to him from the first moment."
+        },
+        {
+          "de": "Schon als Kind *fühlte* sie *sich zum* Theater *hingezogen*.",
+          "en": "Even as a child she felt drawn to the theatre."
+        }
+      ],
+      "note": "Works for people and for things such as the sea or the theatre."
+    },
+    {
+      "de": "viel gemeinsam haben",
+      "en": "to have a lot in common",
+      "examples": [
+        {
+          "de": "Wir *haben* total *viel gemeinsam*, sogar den gleichen Geburtstag.",
+          "en": "We have so much in common, even the same birthday."
+        },
+        {
+          "de": "Die beiden Städte *haben* auf den ersten Blick nicht *viel gemeinsam*.",
+          "en": "At first glance, the two cities do not have much in common."
+        }
+      ]
+    },
+    {
+      "de": "jdn. ins Herz schließen",
+      "en": "to grow very fond of sb.",
+      "forms": "schließt, schloss, hat geschlossen",
+      "examples": [
+        {
+          "de": "Meine Eltern haben dich sofort *ins Herz geschlossen*.",
+          "en": "My parents took to you straight away."
+        },
+        {
+          "de": "Das Publikum hat die junge Sängerin schnell *ins Herz geschlossen*.",
+          "en": "Audiences quickly grew fond of the young singer."
+        }
+      ]
+    },
+    {
+      "de": "sich auseinanderleben",
+      "en": "to drift apart",
+      "forms": "lebt auseinander, lebte auseinander, hat auseinandergelebt",
+      "examples": [
+        {
+          "de": "Wir haben nicht gestritten, wir haben *uns* einfach *auseinandergelebt*.",
+          "en": "We didn't fight, we just drifted apart."
+        },
+        {
+          "de": "Viele Paare *leben sich* im Laufe der Jahre *auseinander*.",
+          "en": "Many couples drift apart over the years."
+        }
+      ]
+    }
+  ]
+}

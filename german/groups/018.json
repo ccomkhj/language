@@ -1,0 +1,162 @@
+{
+  "title": "Gesundheit",
+  "titleEn": "Health",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "sich nicht wohlfühlen",
+      "en": "not to feel well; to feel uncomfortable",
+      "forms": "fühlt wohl, fühlte wohl, hat wohlgefühlt",
+      "examples": [
+        {
+          "de": "Ich gehe nach Hause, ich *fühle mich nicht wohl*.",
+          "en": "I'm going home, I don't feel well."
+        },
+        {
+          "de": "Patienten, die *sich* nach der Impfung *nicht wohlfühlen*, sollten sich schonen.",
+          "en": "Patients who feel unwell after vaccination should take it easy."
+        }
+      ],
+      "note": "Both physical and social: Ich fühle mich hier nicht wohl."
+    },
+    {
+      "de": "sich etw. einfangen",
+      "en": "to catch sth. (an illness)",
+      "forms": "fängt ein, fing ein, hat eingefangen",
+      "examples": [
+        {
+          "de": "Ich glaube, ich habe *mir* im Zug eine Erkältung *eingefangen*.",
+          "en": "I think I caught a cold on the train."
+        },
+        {
+          "de": "Im Winter *fangen sich* besonders viele Kinder einen Infekt *ein*.",
+          "en": "In winter a particularly large number of children catch an infection."
+        }
+      ],
+      "note": "sich is dative. Colloquial."
+    },
+    {
+      "de": "jdn. krankschreiben",
+      "en": "to sign sb. off sick",
+      "forms": "schreibt krank, schrieb krank, hat krankgeschrieben",
+      "examples": [
+        {
+          "de": "Die Ärztin hat mich für eine Woche *krankgeschrieben*.",
+          "en": "The doctor signed me off sick for a week."
+        },
+        {
+          "de": "Beschäftigte können sich auch per Videosprechstunde *krankschreiben* lassen.",
+          "en": "Employees can also be signed off sick via a video consultation."
+        }
+      ],
+      "note": "Being off sick: krankgeschrieben sein."
+    },
+    {
+      "de": "an etw. leiden",
+      "en": "to suffer from sth.",
+      "forms": "leidet, litt, hat gelitten",
+      "examples": [
+        {
+          "de": "Mein Vater *leidet* seit Jahren *an* Schlafstörungen.",
+          "en": "My father has suffered from a sleep disorder for years."
+        },
+        {
+          "de": "Weltweit *leiden* Millionen Menschen *an* Diabetes.",
+          "en": "Millions of people worldwide suffer from diabetes."
+        }
+      ],
+      "note": "an + dative for illnesses, unter + dative for circumstances such as heat or stress."
+    },
+    {
+      "de": "jdm. gute Besserung wünschen",
+      "en": "to wish sb. a speedy recovery",
+      "examples": [
+        {
+          "de": "Ich *wünsche* dir *gute Besserung*, leg dich ins Bett!",
+          "en": "Get well soon, go to bed!"
+        },
+        {
+          "de": "Das ganze Team *wünscht* der verletzten Spielerin *gute Besserung*.",
+          "en": "The whole team wishes the injured player a speedy recovery."
+        }
+      ],
+      "note": "On its own as a wish: Gute Besserung!"
+    },
+    {
+      "de": "wieder auf die Beine kommen",
+      "en": "to get back on one's feet",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Ruh dich aus, damit du schnell *wieder auf die Beine kommst*.",
+          "en": "Get some rest so you're back on your feet soon."
+        },
+        {
+          "de": "Nach der Krise *kommt* die Wirtschaft langsam *wieder auf die Beine*.",
+          "en": "After the crisis, the economy is slowly getting back on its feet."
+        }
+      ],
+      "note": "For health and for money."
+    },
+    {
+      "de": "sich untersuchen lassen",
+      "en": "to have a medical check-up",
+      "forms": "lässt, ließ, hat untersuchen lassen",
+      "examples": [
+        {
+          "de": "Der Husten geht nicht weg, *lass dich* bitte mal *untersuchen*.",
+          "en": "That cough isn't going away, please get yourself checked."
+        },
+        {
+          "de": "Ab fünfunddreißig sollte man *sich* regelmäßig *untersuchen lassen*.",
+          "en": "From the age of thirty-five, people should have regular check-ups."
+        }
+      ]
+    },
+    {
+      "de": "die Nebenwirkung, die Nebenwirkungen",
+      "en": "side effect",
+      "examples": [
+        {
+          "de": "Hat das Medikament irgendwelche *Nebenwirkungen*?",
+          "en": "Does the medication have any side effects?"
+        },
+        {
+          "de": "Zu Risiken und *Nebenwirkungen* fragen Sie Ihre Ärztin oder Ihre Apotheke.",
+          "en": "For risks and side effects, ask your doctor or pharmacy."
+        }
+      ],
+      "note": "The second sentence echoes the notice at the end of German medicine ads."
+    },
+    {
+      "de": "auf etw. verzichten",
+      "en": "to do without sth.; to give sth. up",
+      "examples": [
+        {
+          "de": "Ich *verzichte* im Januar *auf* Alkohol.",
+          "en": "I'm giving up alcohol in January."
+        },
+        {
+          "de": "Viele Reisende *verzichten* aus Klimaschutzgründen *auf* Flüge.",
+          "en": "Many travellers do without flights to protect the climate."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "sich fit halten",
+      "en": "to keep fit",
+      "forms": "hält, hielt, hat gehalten",
+      "examples": [
+        {
+          "de": "Womit *hältst* du *dich* im Winter *fit*?",
+          "en": "How do you keep fit in winter?"
+        },
+        {
+          "de": "Wer *sich* im Alter *fit hält*, bleibt länger selbstständig.",
+          "en": "People who keep fit in old age stay independent for longer."
+        }
+      ]
+    }
+  ]
+}

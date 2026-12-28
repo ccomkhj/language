@@ -1,0 +1,159 @@
+{
+  "title": "Bewerbung und Karriere",
+  "titleEn": "Applications and career",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "sich um etw. bewerben",
+      "en": "to apply for sth.",
+      "forms": "bewirbt, bewarb, hat beworben",
+      "examples": [
+        {
+          "de": "Ich habe *mich um* die Stelle in München *beworben*.",
+          "en": "I've applied for the job in Munich."
+        },
+        {
+          "de": "Mehr als dreihundert Personen *bewarben sich um* das Stipendium.",
+          "en": "More than three hundred people applied for the scholarship."
+        }
+      ],
+      "note": "Also auf eine Stelle. At a company: sich bei einer Firma bewerben."
+    },
+    {
+      "de": "einen guten Eindruck machen",
+      "en": "to make a good impression",
+      "examples": [
+        {
+          "de": "Zieh dir ein Hemd an, du willst doch *einen guten Eindruck machen*.",
+          "en": "Put a shirt on, you do want to make a good impression."
+        },
+        {
+          "de": "Die Bewerberin *machte* auf die Personalchefin *einen guten Eindruck*.",
+          "en": "The applicant made a good impression on the head of HR."
+        }
+      ],
+      "note": "On sb.: auf jdn. (Akk.)."
+    },
+    {
+      "de": "Erfahrung sammeln",
+      "en": "to gain experience",
+      "examples": [
+        {
+          "de": "Mach doch erst ein Praktikum, um *Erfahrung zu sammeln*.",
+          "en": "Why not do an internship first to gain experience?"
+        },
+        {
+          "de": "Im Ausland konnte er wertvolle *Erfahrungen sammeln*.",
+          "en": "He was able to gain valuable experience abroad."
+        }
+      ],
+      "note": "Erfahrungen machen means to have good or bad experiences: Ich habe gute Erfahrungen damit gemacht."
+    },
+    {
+      "de": "Verantwortung übernehmen",
+      "en": "to take responsibility",
+      "forms": "übernimmt, übernahm, hat übernommen",
+      "examples": [
+        {
+          "de": "In dem neuen Job kann ich endlich mehr *Verantwortung übernehmen*.",
+          "en": "In the new job I can finally take on more responsibility."
+        },
+        {
+          "de": "Der Trainer *übernahm* die *Verantwortung* für die Niederlage.",
+          "en": "The coach took responsibility for the defeat."
+        }
+      ],
+      "note": "For sth.: für etw. (Akk.). übernehmen is not separable."
+    },
+    {
+      "de": "eine Stelle antreten",
+      "en": "to start a job",
+      "forms": "tritt an, trat an, hat angetreten",
+      "examples": [
+        {
+          "de": "Ab März bin ich weg, dann *trete* ich meine neue *Stelle an*.",
+          "en": "I'm gone from March, that's when I start my new job."
+        },
+        {
+          "de": "Die neue Direktorin wird ihre *Stelle* im Januar *antreten*.",
+          "en": "The new director will take up her post in January."
+        }
+      ]
+    },
+    {
+      "de": "die Voraussetzungen erfüllen",
+      "en": "to meet the requirements",
+      "examples": [
+        {
+          "de": "Ich *erfülle* nicht alle *Voraussetzungen*, aber ich bewerbe mich trotzdem.",
+          "en": "I don't meet all the requirements, but I'm applying anyway."
+        },
+        {
+          "de": "Nur Bewerber, die *die Voraussetzungen erfüllen*, werden eingeladen.",
+          "en": "Only applicants who meet the requirements will be invited."
+        }
+      ],
+      "note": "die Voraussetzung = requirement, precondition."
+    },
+    {
+      "de": "über etw. verfügen",
+      "en": "to have sth. at one's disposal; to possess sth.",
+      "examples": [
+        {
+          "de": "Leider *verfüge* ich nicht *über* so viel Geduld wie du.",
+          "en": "Unfortunately I don't have as much patience as you."
+        },
+        {
+          "de": "Sie *verfügen über* sehr gute Deutschkenntnisse und mehrjährige Berufserfahrung.",
+          "en": "You have a very good command of German and several years of professional experience."
+        }
+      ],
+      "note": "Formal for haben, typical of job ads. über takes the accusative."
+    },
+    {
+      "de": "sich beruflich verändern",
+      "en": "to change jobs; to make a career move",
+      "examples": [
+        {
+          "de": "Nach zehn Jahren möchte ich *mich beruflich verändern*.",
+          "en": "After ten years I'd like to make a career move."
+        },
+        {
+          "de": "Die Abteilungsleiterin verlässt das Haus, um *sich beruflich zu verändern*.",
+          "en": "The head of department is leaving to take on a new professional challenge."
+        }
+      ],
+      "note": "A tactful way of saying you want to leave."
+    },
+    {
+      "de": "jdm. kündigen",
+      "en": "to dismiss sb.; to give sb. notice",
+      "examples": [
+        {
+          "de": "Stell dir vor, sie haben ihm einfach *gekündigt*!",
+          "en": "Imagine, they just fired him!"
+        },
+        {
+          "de": "Der Vermieter darf Mietern nicht ohne Grund *kündigen*.",
+          "en": "Landlords may not give tenants notice without a reason."
+        }
+      ],
+      "note": "Dative of the person. Ich habe gekündigt = I resigned."
+    },
+    {
+      "de": "sich hocharbeiten",
+      "en": "to work one's way up",
+      "forms": "arbeitet hoch, arbeitete hoch, hat hochgearbeitet",
+      "examples": [
+        {
+          "de": "Sie hat *sich* von der Praktikantin zur Chefin *hochgearbeitet*.",
+          "en": "She worked her way up from intern to boss."
+        },
+        {
+          "de": "Er begann als Lehrling und *arbeitete sich* bis in den Vorstand *hoch*.",
+          "en": "He started as an apprentice and worked his way up to the board."
+        }
+      ]
+    }
+  ]
+}

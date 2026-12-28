@@ -1,0 +1,158 @@
+{
+  "title": "Umwelt und Klima",
+  "titleEn": "Environment and climate",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "zu etw. beitragen",
+      "en": "to contribute to sth.",
+      "forms": "trägt bei, trug bei, hat beigetragen",
+      "examples": [
+        {
+          "de": "Jeder kann etwas *zum* Umweltschutz *beitragen*.",
+          "en": "Everyone can contribute something to protecting the environment."
+        },
+        {
+          "de": "Der Verkehr *trägt* erheblich *zur* Luftverschmutzung *bei*.",
+          "en": "Traffic contributes considerably to air pollution."
+        }
+      ],
+      "note": "zu takes the dative."
+    },
+    {
+      "de": "Ressourcen schonen",
+      "en": "to conserve resources",
+      "examples": [
+        {
+          "de": "Gebraucht kaufen spart Geld und *schont Ressourcen*.",
+          "en": "Buying second-hand saves money and conserves resources."
+        },
+        {
+          "de": "Neue Verfahren sollen *Ressourcen schonen* und Abfall vermeiden.",
+          "en": "New processes are intended to conserve resources and avoid waste."
+        }
+      ],
+      "note": "sich schonen = to take it easy."
+    },
+    {
+      "de": "vom Aussterben bedroht sein",
+      "en": "to be threatened with extinction",
+      "examples": [
+        {
+          "de": "Wusstest du, dass diese Affen *vom Aussterben bedroht sind*?",
+          "en": "Did you know that these monkeys are threatened with extinction?"
+        },
+        {
+          "de": "Viele heimische Tierarten *sind vom Aussterben bedroht*.",
+          "en": "Many native animal species are threatened with extinction."
+        }
+      ]
+    },
+    {
+      "de": "auf etw. setzen",
+      "en": "to rely on sth.; to bet on sth.",
+      "examples": [
+        {
+          "de": "Beim Heizen *setzen* wir jetzt *auf* eine Wärmepumpe.",
+          "en": "For heating we're now relying on a heat pump."
+        },
+        {
+          "de": "Das Land *setzt* verstärkt *auf* erneuerbare Energien.",
+          "en": "The country is increasingly relying on renewable energy."
+        }
+      ],
+      "note": "auf takes the accusative. Originally from gambling."
+    },
+    {
+      "de": "nachhaltig leben",
+      "en": "to live sustainably",
+      "examples": [
+        {
+          "de": "Ich versuche, *nachhaltiger zu leben*, und fahre kaum noch Auto.",
+          "en": "I'm trying to live more sustainably and hardly drive any more."
+        },
+        {
+          "de": "Immer mehr Verbraucher wollen *nachhaltig leben*, scheuen aber die Kosten.",
+          "en": "More and more consumers want to live sustainably but are put off by the cost."
+        }
+      ],
+      "note": "nachhaltig also means lasting: ein nachhaltiger Eindruck."
+    },
+    {
+      "de": "schwerwiegende Folgen haben",
+      "en": "to have serious consequences",
+      "examples": [
+        {
+          "de": "So ein kleiner Fehler kann *schwerwiegende Folgen haben*.",
+          "en": "A small mistake like that can have serious consequences."
+        },
+        {
+          "de": "Der Anstieg des Meeresspiegels wird *schwerwiegende Folgen* für Küstenstädte *haben*.",
+          "en": "Rising sea levels will have serious consequences for coastal cities."
+        }
+      ],
+      "note": "For sb./sth.: für jdn./etw. (Akk.)."
+    },
+    {
+      "de": "mit gutem Beispiel vorangehen",
+      "en": "to set a good example",
+      "forms": "geht voran, ging voran, ist vorangegangen",
+      "examples": [
+        {
+          "de": "Als Eltern sollten wir *mit gutem Beispiel vorangehen* und das Handy weglegen.",
+          "en": "As parents we should set a good example and put our phones away."
+        },
+        {
+          "de": "Die Verwaltung will *mit gutem Beispiel vorangehen* und Strom sparen.",
+          "en": "The administration wants to set a good example and save electricity."
+        }
+      ]
+    },
+    {
+      "de": "etw. verringern",
+      "en": "to reduce sth.",
+      "examples": [
+        {
+          "de": "Wenn du langsamer fährst, *verringerst* du auch den Verbrauch.",
+          "en": "If you drive more slowly, you also reduce fuel consumption."
+        },
+        {
+          "de": "Bis 2030 soll der Ausstoß von CO₂ deutlich *verringert* werden.",
+          "en": "CO₂ emissions are to be reduced significantly by 2030."
+        }
+      ],
+      "note": "To go down by itself: sich verringern."
+    },
+    {
+      "de": "Alarm schlagen",
+      "en": "to sound the alarm",
+      "forms": "schlägt, schlug, hat geschlagen",
+      "examples": [
+        {
+          "de": "Zum Glück hat der Nachbar sofort *Alarm geschlagen*.",
+          "en": "Luckily the neighbour raised the alarm immediately."
+        },
+        {
+          "de": "Forscher *schlagen Alarm*: Die Gletscher schmelzen schneller als erwartet.",
+          "en": "Researchers are sounding the alarm: glaciers are melting faster than expected."
+        }
+      ]
+    },
+    {
+      "de": "mit etw. im Einklang stehen",
+      "en": "to be in harmony with sth.; to be consistent with sth.",
+      "forms": "steht, stand, hat gestanden",
+      "examples": [
+        {
+          "de": "Mein Job *steht* nicht mehr *im Einklang mit* meinen Werten.",
+          "en": "My job is no longer in line with my values."
+        },
+        {
+          "de": "Die Baupläne müssen *mit* dem Naturschutzrecht *im Einklang stehen*.",
+          "en": "The building plans must be consistent with nature conservation law."
+        }
+      ],
+      "note": "Formal."
+    }
+  ]
+}

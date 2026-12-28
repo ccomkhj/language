@@ -1,0 +1,163 @@
+{
+  "title": "Redewendungen im Alltag",
+  "titleEn": "Everyday idioms",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "ins Fettnäpfchen treten",
+      "en": "to put one's foot in it",
+      "forms": "tritt, trat, ist getreten",
+      "examples": [
+        {
+          "de": "Ich habe nach ihrem Ex gefragt und bin voll *ins Fettnäpfchen getreten*.",
+          "en": "I asked about her ex and really put my foot in it."
+        },
+        {
+          "de": "Wer die Sitten des Landes nicht kennt, *tritt* leicht *ins Fettnäpfchen*.",
+          "en": "Those unfamiliar with the country's customs easily put their foot in it."
+        }
+      ],
+      "note": "Literally: to step into the little pot of grease."
+    },
+    {
+      "de": "Schwein haben",
+      "en": "to be lucky",
+      "examples": [
+        {
+          "de": "Da hast du echt *Schwein gehabt*, der Bus kam genau rechtzeitig.",
+          "en": "You were really lucky there, the bus came just in time."
+        },
+        {
+          "de": "Der Fahrer *hatte Schwein* und blieb trotz des Unfalls unverletzt.",
+          "en": "The driver was lucky and escaped the accident unhurt."
+        }
+      ],
+      "note": "Colloquial. The pig is a German lucky symbol."
+    },
+    {
+      "de": "nur Bahnhof verstehen",
+      "en": "to not understand a thing",
+      "forms": "versteht, verstand, hat verstanden",
+      "examples": [
+        {
+          "de": "Der redet so schnell, ich *verstehe nur Bahnhof*.",
+          "en": "He talks so fast, it's all Greek to me."
+        },
+        {
+          "de": "Beim Kleingedruckten *verstehen* viele Kunden *nur Bahnhof*.",
+          "en": "When it comes to the small print, many customers don't understand a thing."
+        }
+      ],
+      "note": "Literally: to understand only train station."
+    },
+    {
+      "de": "den Nagel auf den Kopf treffen",
+      "en": "to hit the nail on the head",
+      "forms": "trifft, traf, hat getroffen",
+      "examples": [
+        {
+          "de": "Genau das ist es, du hast *den Nagel auf den Kopf getroffen*!",
+          "en": "That's exactly it, you've hit the nail on the head!"
+        },
+        {
+          "de": "Mit ihrer Analyse *trifft* die Journalistin *den Nagel auf den Kopf*.",
+          "en": "With her analysis, the journalist hits the nail on the head."
+        }
+      ]
+    },
+    {
+      "de": "das ist nicht mein Bier",
+      "en": "that's not my problem; that's none of my business",
+      "examples": [
+        {
+          "de": "Wie er das bezahlt, *ist nicht mein Bier*.",
+          "en": "How he pays for it is not my problem."
+        },
+        {
+          "de": "„Das *ist nicht unser Bier*“, hieß es knapp aus dem Rathaus.",
+          "en": "“That's not our problem,” was the curt response from the town hall."
+        }
+      ],
+      "note": "Colloquial and a bit blunt. dein Bier = your problem."
+    },
+    {
+      "de": "ins kalte Wasser springen",
+      "en": "to jump in at the deep end",
+      "forms": "springt, sprang, ist gesprungen",
+      "examples": [
+        {
+          "de": "Ich hatte keine Ahnung vom Job, ich bin einfach *ins kalte Wasser gesprungen*.",
+          "en": "I had no idea about the job, I just jumped in at the deep end."
+        },
+        {
+          "de": "Wer gründet, muss häufig *ins kalte Wasser springen*.",
+          "en": "Anyone starting a business often has to jump in at the deep end."
+        }
+      ],
+      "note": "Being thrown in by others: ins kalte Wasser geworfen werden."
+    },
+    {
+      "de": "zwei Fliegen mit einer Klappe schlagen",
+      "en": "to kill two birds with one stone",
+      "forms": "schlägt, schlug, hat geschlagen",
+      "examples": [
+        {
+          "de": "Mit dem Rad zur Arbeit: So *schlage* ich *zwei Fliegen mit einer Klappe*.",
+          "en": "Cycling to work: that way I kill two birds with one stone."
+        },
+        {
+          "de": "Mit der Begrünung der Dächer *schlägt* die Stadt *zwei Fliegen mit einer Klappe*.",
+          "en": "By greening its roofs, the city is killing two birds with one stone."
+        }
+      ],
+      "note": "die Klappe is the fly swatter (Fliegenklappe)."
+    },
+    {
+      "de": "um den heißen Brei herumreden",
+      "en": "to beat about the bush",
+      "forms": "redet herum, redete herum, hat herumgeredet",
+      "examples": [
+        {
+          "de": "*Red* nicht *um den heißen Brei herum*, sag einfach, was los ist!",
+          "en": "Don't beat about the bush, just say what's going on!"
+        },
+        {
+          "de": "Statt klar zu antworten, *redete* der Sprecher *um den heißen Brei herum*.",
+          "en": "Instead of giving a clear answer, the spokesperson beat about the bush."
+        }
+      ],
+      "note": "der Brei = porridge, mash."
+    },
+    {
+      "de": "alles unter einen Hut bringen",
+      "en": "to juggle everything; to fit everything in",
+      "forms": "bringt, brachte, hat gebracht",
+      "examples": [
+        {
+          "de": "Job, Kinder, Sport: Wie *bringst* du das nur *alles unter einen Hut*?",
+          "en": "Job, kids, sport: how on earth do you juggle it all?"
+        },
+        {
+          "de": "Es ist schwierig, Beruf und Familie *unter einen Hut zu bringen*.",
+          "en": "It is difficult to combine work and family."
+        }
+      ]
+    },
+    {
+      "de": "jdm. reinen Wein einschenken",
+      "en": "to tell sb. the plain truth",
+      "forms": "schenkt ein, schenkte ein, hat eingeschenkt",
+      "examples": [
+        {
+          "de": "Du musst ihr endlich *reinen Wein einschenken*, sie merkt es doch.",
+          "en": "You have to tell her the truth at last, she can tell anyway."
+        },
+        {
+          "de": "Die Regierung sollte den Bürgern *reinen Wein einschenken*.",
+          "en": "The government should tell citizens the plain truth."
+        }
+      ],
+      "note": "rein = pure, so wine that isn't watered down."
+    }
+  ]
+}

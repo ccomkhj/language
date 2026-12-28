@@ -1,0 +1,187 @@
+{
+  "name": "German",
+  "native": "Deutsch",
+  "summary": "Expressions from B1 to B2",
+  "groups": [
+    {
+      "file": "001.json",
+      "title": "Entscheidungen",
+      "titleEn": "Making decisions",
+      "level": "B1"
+    },
+    {
+      "file": "002.json",
+      "title": "Meinung sagen",
+      "titleEn": "Giving your opinion",
+      "level": "B1"
+    },
+    {
+      "file": "003.json",
+      "title": "Zustimmen und widersprechen",
+      "titleEn": "Agreeing and disagreeing",
+      "level": "B1"
+    },
+    {
+      "file": "004.json",
+      "title": "Im Gespräch bleiben",
+      "titleEn": "Keeping a conversation going",
+      "level": "B1"
+    },
+    {
+      "file": "005.json",
+      "title": "Gefühle",
+      "titleEn": "Feelings",
+      "level": "B1"
+    },
+    {
+      "file": "006.json",
+      "title": "Stress und Erholung",
+      "titleEn": "Stress and rest",
+      "level": "B1"
+    },
+    {
+      "file": "007.json",
+      "title": "Freundschaft und Beziehungen",
+      "titleEn": "Friendship and relationships",
+      "level": "B1"
+    },
+    {
+      "file": "008.json",
+      "title": "Streit und Versöhnung",
+      "titleEn": "Arguing and making up",
+      "level": "B1"
+    },
+    {
+      "file": "009.json",
+      "title": "Zeit und Termine",
+      "titleEn": "Time and appointments",
+      "level": "B1"
+    },
+    {
+      "file": "010.json",
+      "title": "Im Büro",
+      "titleEn": "At the office",
+      "level": "B1"
+    },
+    {
+      "file": "011.json",
+      "title": "Besprechungen",
+      "titleEn": "Meetings",
+      "level": "B1–B2"
+    },
+    {
+      "file": "012.json",
+      "title": "Bewerbung und Karriere",
+      "titleEn": "Applications and career",
+      "level": "B1–B2"
+    },
+    {
+      "file": "013.json",
+      "title": "Projekte und Fristen",
+      "titleEn": "Projects and deadlines",
+      "level": "B1–B2"
+    },
+    {
+      "file": "014.json",
+      "title": "Probleme lösen",
+      "titleEn": "Solving problems",
+      "level": "B1–B2"
+    },
+    {
+      "file": "015.json",
+      "title": "Geld",
+      "titleEn": "Money",
+      "level": "B1–B2"
+    },
+    {
+      "file": "016.json",
+      "title": "Wohnen",
+      "titleEn": "Home and housing",
+      "level": "B1–B2"
+    },
+    {
+      "file": "017.json",
+      "title": "Behörden",
+      "titleEn": "Dealing with the authorities",
+      "level": "B1–B2"
+    },
+    {
+      "file": "018.json",
+      "title": "Gesundheit",
+      "titleEn": "Health",
+      "level": "B1–B2"
+    },
+    {
+      "file": "019.json",
+      "title": "Unterwegs",
+      "titleEn": "On the move",
+      "level": "B1–B2"
+    },
+    {
+      "file": "020.json",
+      "title": "Essen und Einladungen",
+      "titleEn": "Food and invitations",
+      "level": "B1–B2"
+    },
+    {
+      "file": "021.json",
+      "title": "Lernen und Wissen",
+      "titleEn": "Learning and knowledge",
+      "level": "B2"
+    },
+    {
+      "file": "022.json",
+      "title": "Digitales",
+      "titleEn": "Digital life",
+      "level": "B2"
+    },
+    {
+      "file": "023.json",
+      "title": "Medien und Nachrichten",
+      "titleEn": "Media and news",
+      "level": "B2"
+    },
+    {
+      "file": "024.json",
+      "title": "Politik und Gesellschaft",
+      "titleEn": "Politics and society",
+      "level": "B2"
+    },
+    {
+      "file": "025.json",
+      "title": "Umwelt und Klima",
+      "titleEn": "Environment and climate",
+      "level": "B2"
+    },
+    {
+      "file": "026.json",
+      "title": "Ursache und Folge",
+      "titleEn": "Cause and effect",
+      "level": "B2"
+    },
+    {
+      "file": "027.json",
+      "title": "Vergleich und Gegensatz",
+      "titleEn": "Comparing and contrasting",
+      "level": "B2"
+    },
+    {
+      "file": "028.json",
+      "title": "Argumentieren und Schreiben",
+      "titleEn": "Arguing and writing",
+      "level": "B2"
+    },
+    {
+      "file": "029.json",
+      "title": "Redewendungen mit Körper",
+      "titleEn": "Idioms with the body",
+      "level": "B2"
+    },
+    {
+      "file": "030.json",
+      "title": "Redewendungen im Alltag",
+      "titleEn": "Everyday idioms",
+      "level": "B2"
+    }
+  ]
+}

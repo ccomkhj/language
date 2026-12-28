@@ -1,0 +1,158 @@
+{
+  "title": "Medien und Nachrichten",
+  "titleEn": "Media and news",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "für Schlagzeilen sorgen",
+      "en": "to make headlines",
+      "examples": [
+        {
+          "de": "Die Hochzeit der beiden hat überall *für Schlagzeilen gesorgt*.",
+          "en": "Their wedding made headlines everywhere."
+        },
+        {
+          "de": "Der Rücktritt der Ministerin *sorgte* europaweit *für Schlagzeilen*.",
+          "en": "The minister's resignation made headlines across Europe."
+        }
+      ],
+      "note": "für … sorgen = to cause: für Ärger, für Aufsehen sorgen."
+    },
+    {
+      "de": "laut etw.",
+      "en": "according to sth.",
+      "examples": [
+        {
+          "de": "*Laut* Wetterbericht soll es am Wochenende schneien.",
+          "en": "According to the forecast it's going to snow at the weekend."
+        },
+        {
+          "de": "*Laut* einer aktuellen Studie schlafen viele Jugendliche zu wenig.",
+          "en": "According to a recent study, many teenagers get too little sleep."
+        }
+      ],
+      "note": "Takes the dative, sometimes the genitive. Often no article: laut Polizei."
+    },
+    {
+      "de": "Aufmerksamkeit erregen",
+      "en": "to attract attention",
+      "examples": [
+        {
+          "de": "Mit dem gelben Mantel *erregst* du auf jeden Fall *Aufmerksamkeit*.",
+          "en": "You'll certainly attract attention in that yellow coat."
+        },
+        {
+          "de": "Die Protestaktion *erregte* bundesweit *Aufmerksamkeit*.",
+          "en": "The protest attracted attention nationwide."
+        }
+      ]
+    },
+    {
+      "de": "sich herausstellen",
+      "en": "to turn out; to emerge",
+      "forms": "stellt heraus, stellte heraus, hat herausgestellt",
+      "examples": [
+        {
+          "de": "Am Ende hat *sich herausgestellt*, dass alles nur ein Missverständnis war.",
+          "en": "In the end it turned out it was all just a misunderstanding."
+        },
+        {
+          "de": "Die Meldung *stellte sich* später *als* falsch *heraus*.",
+          "en": "The report later turned out to be false."
+        }
+      ],
+      "note": "As sth.: sich als etw. herausstellen."
+    },
+    {
+      "de": "an die Öffentlichkeit gehen",
+      "en": "to go public",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Wenn der Vermieter nichts tut, *gehen* wir *an die Öffentlichkeit*.",
+          "en": "If the landlord does nothing, we'll go public."
+        },
+        {
+          "de": "Eine Mitarbeiterin *ging* mit den Vorwürfen *an die Öffentlichkeit*.",
+          "en": "An employee went public with the allegations."
+        }
+      ],
+      "note": "A company going public on the stock market: an die Börse gehen."
+    },
+    {
+      "de": "an jdm./etw. Kritik üben",
+      "en": "to criticise sb./sth.",
+      "examples": [
+        {
+          "de": "*An* meinem Essen darf jeder *Kritik üben*, ich halte das aus.",
+          "en": "Anyone can criticise my cooking, I can take it."
+        },
+        {
+          "de": "Umweltverbände *übten* scharfe *Kritik an* dem Beschluss.",
+          "en": "Environmental groups sharply criticised the decision."
+        }
+      ],
+      "note": "an takes the dative. üben here does not mean to practise."
+    },
+    {
+      "de": "ans Licht kommen",
+      "en": "to come to light",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Irgendwann *kommt* sowieso alles *ans Licht*.",
+          "en": "Everything comes to light sooner or later anyway."
+        },
+        {
+          "de": "Durch die Recherchen *kamen* neue Details *ans Licht*.",
+          "en": "The investigation brought new details to light."
+        }
+      ]
+    },
+    {
+      "de": "etw. nachgehen",
+      "en": "to look into sth.; to pursue sth.",
+      "forms": "geht nach, ging nach, ist nachgegangen",
+      "examples": [
+        {
+          "de": "Danke für den Hinweis, dem *gehe* ich gleich mal *nach*.",
+          "en": "Thanks for the tip, I'll look into it right away."
+        },
+        {
+          "de": "Die Polizei *geht* mehreren Hinweisen *nach*.",
+          "en": "The police are following up several leads."
+        }
+      ],
+      "note": "etw. is dative: einer Frage nachgehen."
+    },
+    {
+      "de": "etw. für bare Münze nehmen",
+      "en": "to take sth. at face value",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Du darfst nicht alles *für bare Münze nehmen*, was er erzählt.",
+          "en": "You mustn't take everything he says at face value."
+        },
+        {
+          "de": "Viele Leser *nahmen* die Satire *für bare Münze*.",
+          "en": "Many readers took the satire at face value."
+        }
+      ]
+    },
+    {
+      "de": "etw. unter den Teppich kehren",
+      "en": "to sweep sth. under the carpet",
+      "examples": [
+        {
+          "de": "Wir müssen darüber reden und dürfen es nicht *unter den Teppich kehren*.",
+          "en": "We have to talk about it and not sweep it under the carpet."
+        },
+        {
+          "de": "Jahrelang wurden die Mängel *unter den Teppich gekehrt*.",
+          "en": "For years, the defects were swept under the carpet."
+        }
+      ]
+    }
+  ]
+}

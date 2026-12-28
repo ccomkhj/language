@@ -1,0 +1,155 @@
+{
+  "title": "Zeit und Termine",
+  "titleEn": "Time and appointments",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "einen Termin vereinbaren",
+      "en": "to make an appointment",
+      "examples": [
+        {
+          "de": "Ich muss dringend *einen Termin* beim Zahnarzt *vereinbaren*.",
+          "en": "I urgently need to make a dentist's appointment."
+        },
+        {
+          "de": "Bitte *vereinbaren* Sie vorab telefonisch *einen Termin*.",
+          "en": "Please make an appointment by phone in advance."
+        }
+      ],
+      "note": "Casual version: einen Termin ausmachen."
+    },
+    {
+      "de": "etw. auf etw. verschieben",
+      "en": "to postpone sth. to sth.",
+      "forms": "verschiebt, verschob, hat verschoben",
+      "examples": [
+        {
+          "de": "Können wir unser Treffen *auf* nächste Woche *verschieben*?",
+          "en": "Can we move our meeting to next week?"
+        },
+        {
+          "de": "Das Konzert wurde wegen Krankheit *auf* den Herbst *verschoben*.",
+          "en": "The concert was postponed until the autumn due to illness."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "es eilig haben",
+      "en": "to be in a hurry",
+      "examples": [
+        {
+          "de": "Tut mir leid, ich *hab's eilig*, mein Zug fährt gleich!",
+          "en": "Sorry, I'm in a hurry, my train is about to leave!"
+        },
+        {
+          "de": "Wer *es* morgens *eilig hat*, verzichtet häufig auf das Frühstück.",
+          "en": "People who are in a hurry in the morning often skip breakfast."
+        }
+      ],
+      "note": "es is fixed and stays in the sentence."
+    },
+    {
+      "de": "im Voraus",
+      "en": "in advance",
+      "examples": [
+        {
+          "de": "Vielen Dank *im Voraus* für deine Hilfe!",
+          "en": "Many thanks in advance for your help!"
+        },
+        {
+          "de": "Die Miete ist monatlich *im Voraus* zu zahlen.",
+          "en": "Rent is payable monthly in advance."
+        }
+      ]
+    },
+    {
+      "de": "auf den letzten Drücker",
+      "en": "at the very last minute",
+      "examples": [
+        {
+          "de": "Du kommst wirklich immer *auf den letzten Drücker*.",
+          "en": "You really do always turn up at the very last minute."
+        },
+        {
+          "de": "Viele geben ihre Steuererklärung erst *auf den letzten Drücker* ab.",
+          "en": "Many people submit their tax return only at the last minute."
+        }
+      ],
+      "note": "Colloquial. Neutral: in letzter Minute."
+    },
+    {
+      "de": "von Zeit zu Zeit",
+      "en": "from time to time",
+      "examples": [
+        {
+          "de": "*Von Zeit zu Zeit* brauche ich einfach einen Abend für mich.",
+          "en": "From time to time I just need an evening to myself."
+        },
+        {
+          "de": "Die Filter sollten *von Zeit zu Zeit* gereinigt werden.",
+          "en": "The filters should be cleaned from time to time."
+        }
+      ]
+    },
+    {
+      "de": "es ist höchste Zeit",
+      "en": "it's high time",
+      "examples": [
+        {
+          "de": "*Es ist höchste Zeit*, dass wir mal wieder zusammen essen gehen.",
+          "en": "It's high time we went out for a meal together again."
+        },
+        {
+          "de": "*Es ist höchste Zeit*, die Brücke zu sanieren, warnen Ingenieure.",
+          "en": "It is high time to repair the bridge, engineers warn."
+        }
+      ],
+      "note": "Followed by dass or by zu + infinitive."
+    },
+    {
+      "de": "jdm. dazwischenkommen",
+      "en": "to come up (and upset sb.'s plans)",
+      "forms": "kommt dazwischen, kam dazwischen, ist dazwischengekommen",
+      "examples": [
+        {
+          "de": "Sorry, mir ist leider etwas *dazwischengekommen*, ich schaffe es heute nicht.",
+          "en": "Sorry, something's come up, I can't make it today."
+        },
+        {
+          "de": "Sofern nichts *dazwischenkommt*, wird die Strecke im Mai eröffnet.",
+          "en": "Unless something comes up, the line will open in May."
+        }
+      ],
+      "note": "The standard polite excuse: Mir ist etwas dazwischengekommen."
+    },
+    {
+      "de": "nach und nach",
+      "en": "little by little; gradually",
+      "examples": [
+        {
+          "de": "*Nach und nach* gewöhne ich mich an das neue Büro.",
+          "en": "Little by little I'm getting used to the new office."
+        },
+        {
+          "de": "Die alten Busse werden *nach und nach* durch elektrische ersetzt.",
+          "en": "The old buses are gradually being replaced by electric ones."
+        }
+      ]
+    },
+    {
+      "de": "in absehbarer Zeit",
+      "en": "in the foreseeable future",
+      "examples": [
+        {
+          "de": "*In absehbarer Zeit* werden wir uns kein Haus kaufen können.",
+          "en": "We won't be able to buy a house in the foreseeable future."
+        },
+        {
+          "de": "Mit einer Einigung ist *in absehbarer Zeit* nicht zu rechnen.",
+          "en": "An agreement is not to be expected in the foreseeable future."
+        }
+      ]
+    }
+  ]
+}

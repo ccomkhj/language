@@ -1,0 +1,160 @@
+{
+  "title": "Probleme lösen",
+  "titleEn": "Solving problems",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "eine Lösung finden",
+      "en": "to find a solution",
+      "forms": "findet, fand, hat gefunden",
+      "examples": [
+        {
+          "de": "Keine Panik, wir *finden* schon *eine Lösung*.",
+          "en": "Don't panic, we'll find a solution."
+        },
+        {
+          "de": "Bund und Länder müssen gemeinsam *eine Lösung finden*.",
+          "en": "The federal and state governments must find a solution together."
+        }
+      ],
+      "note": "For sth.: eine Lösung für etw. (Akk.)."
+    },
+    {
+      "de": "etw. in den Griff bekommen",
+      "en": "to get sth. under control",
+      "forms": "bekommt, bekam, hat bekommen",
+      "examples": [
+        {
+          "de": "Ich *bekomme* meinen Schlafrhythmus einfach nicht *in den Griff*.",
+          "en": "I just can't get my sleep pattern under control."
+        },
+        {
+          "de": "Die Feuerwehr *bekam* den Brand schnell *in den Griff*.",
+          "en": "The fire service quickly got the blaze under control."
+        }
+      ],
+      "note": "Casual: in den Griff kriegen."
+    },
+    {
+      "de": "mit etw. klarkommen",
+      "en": "to cope with sth.; to manage sth.",
+      "forms": "kommt klar, kam klar, ist klargekommen",
+      "examples": [
+        {
+          "de": "*Kommst* du *mit* der neuen Kaffeemaschine *klar*?",
+          "en": "Are you managing with the new coffee machine?"
+        },
+        {
+          "de": "Nicht alle Kunden *kommen mit* der digitalen Anmeldung *klar*.",
+          "en": "Not all customers can cope with digital registration."
+        }
+      ],
+      "note": "With people it means to get along. Colloquial."
+    },
+    {
+      "de": "auf Schwierigkeiten stoßen",
+      "en": "to run into difficulties",
+      "forms": "stößt, stieß, ist gestoßen",
+      "examples": [
+        {
+          "de": "Sag Bescheid, wenn du *auf Schwierigkeiten stößt*.",
+          "en": "Let me know if you run into difficulties."
+        },
+        {
+          "de": "Bei der Umsetzung *stieß* das Team *auf* unerwartete *Schwierigkeiten*.",
+          "en": "The team ran into unexpected difficulties during implementation."
+        }
+      ]
+    },
+    {
+      "de": "sich etw. einfallen lassen",
+      "en": "to come up with sth.",
+      "forms": "lässt, ließ, hat einfallen lassen",
+      "examples": [
+        {
+          "de": "Für ihren Geburtstag müssen wir *uns* etwas Besonderes *einfallen lassen*.",
+          "en": "We have to come up with something special for her birthday."
+        },
+        {
+          "de": "Um Kunden zu gewinnen, *lassen sich* Händler einiges *einfallen*.",
+          "en": "Retailers think up all sorts of ideas to win customers."
+        }
+      ],
+      "note": "sich is dative. Without lassen: Mir fällt nichts ein = I can't think of anything."
+    },
+    {
+      "de": "den Kopf in den Sand stecken",
+      "en": "to bury one's head in the sand",
+      "examples": [
+        {
+          "de": "Es bringt nichts, *den Kopf in den Sand zu stecken*.",
+          "en": "There's no point burying your head in the sand."
+        },
+        {
+          "de": "Angesichts der Krise dürfe man nicht *den Kopf in den Sand stecken*, mahnte sie.",
+          "en": "In view of the crisis, one must not bury one's head in the sand, she warned."
+        }
+      ]
+    },
+    {
+      "de": "an etw. scheitern",
+      "en": "to fail because of sth.",
+      "examples": [
+        {
+          "de": "Der Urlaub ist mal wieder *am* Geld *gescheitert*.",
+          "en": "Once again the holiday fell through because of money."
+        },
+        {
+          "de": "Das Projekt *scheiterte an* mangelnder Unterstützung.",
+          "en": "The project failed due to a lack of support."
+        }
+      ],
+      "note": "an takes the dative. The perfect uses sein."
+    },
+    {
+      "de": "etw. auf den Grund gehen",
+      "en": "to get to the bottom of sth.",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Hier riecht es komisch, dem muss ich *auf den Grund gehen*.",
+          "en": "It smells funny in here, I have to get to the bottom of it."
+        },
+        {
+          "de": "Eine Kommission soll den Vorwürfen *auf den Grund gehen*.",
+          "en": "A commission is to get to the bottom of the allegations."
+        }
+      ],
+      "note": "etw. is dative: dem Problem auf den Grund gehen."
+    },
+    {
+      "de": "etw. in Ordnung bringen",
+      "en": "to put sth. right; to fix sth.",
+      "forms": "bringt, brachte, hat gebracht",
+      "examples": [
+        {
+          "de": "Ich habe Mist gebaut, aber ich *bringe* das wieder *in Ordnung*.",
+          "en": "I messed up, but I'll put it right."
+        },
+        {
+          "de": "Der Schaden wurde noch am selben Tag *in Ordnung gebracht*.",
+          "en": "The damage was repaired the same day."
+        }
+      ]
+    },
+    {
+      "de": "auf Anhieb",
+      "en": "right away; at the first attempt",
+      "examples": [
+        {
+          "de": "Das Rezept hat *auf Anhieb* geklappt!",
+          "en": "The recipe worked first time!"
+        },
+        {
+          "de": "Nur jeder Zweite besteht die Prüfung *auf Anhieb*.",
+          "en": "Only one in two people passes the exam at the first attempt."
+        }
+      ]
+    }
+  ]
+}

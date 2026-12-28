@@ -1,0 +1,157 @@
+{
+  "title": "Vergleich und Gegensatz",
+  "titleEn": "Comparing and contrasting",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "im Vergleich zu etw.",
+      "en": "compared to sth.",
+      "examples": [
+        {
+          "de": "*Im Vergleich zu* Berlin ist es hier richtig ruhig.",
+          "en": "Compared to Berlin it's really quiet here."
+        },
+        {
+          "de": "*Im Vergleich zum* Vorjahr sind die Exporte um fünf Prozent gestiegen.",
+          "en": "Compared with the previous year, exports have risen by five per cent."
+        }
+      ],
+      "note": "zu takes the dative."
+    },
+    {
+      "de": "im Gegensatz zu jdm./etw.",
+      "en": "unlike sb./sth.; in contrast to sb./sth.",
+      "examples": [
+        {
+          "de": "*Im Gegensatz zu* mir kann mein Bruder richtig gut kochen.",
+          "en": "Unlike me, my brother is a really good cook."
+        },
+        {
+          "de": "*Im Gegensatz zu* früheren Studien wurden auch Kinder befragt.",
+          "en": "In contrast to earlier studies, children were also surveyed."
+        }
+      ]
+    },
+    {
+      "de": "einerseits … andererseits",
+      "en": "on the one hand … on the other hand",
+      "examples": [
+        {
+          "de": "*Einerseits* will ich verreisen, *andererseits* muss ich sparen.",
+          "en": "On the one hand I want to travel, on the other I need to save."
+        },
+        {
+          "de": "*Einerseits* schafft die Fabrik Arbeitsplätze, *andererseits* belastet sie die Umwelt.",
+          "en": "On the one hand the factory creates jobs, on the other it harms the environment."
+        }
+      ],
+      "note": "The verb follows each part directly."
+    },
+    {
+      "de": "dennoch",
+      "en": "nevertheless; still",
+      "examples": [
+        {
+          "de": "Es war teuer, aber *dennoch* bereue ich den Kauf nicht.",
+          "en": "It was expensive, but I still don't regret buying it."
+        },
+        {
+          "de": "Die Risiken sind bekannt, *dennoch* fehlt es an klaren Regeln.",
+          "en": "The risks are known; nevertheless, clear rules are lacking."
+        }
+      ],
+      "note": "More formal than trotzdem. The verb follows directly."
+    },
+    {
+      "de": "je … desto",
+      "en": "the more … the more",
+      "examples": [
+        {
+          "de": "*Je* länger ich hier wohne, *desto* besser gefällt es mir.",
+          "en": "The longer I live here, the more I like it."
+        },
+        {
+          "de": "*Je* höher das Einkommen ist, *desto* größer ist oft die Wohnfläche.",
+          "en": "The higher the income, the larger the living space tends to be."
+        }
+      ],
+      "note": "Verb at the end after je, right after the comparative with desto."
+    },
+    {
+      "de": "zwar …, aber",
+      "en": "it's true that …, but; admittedly …, but",
+      "examples": [
+        {
+          "de": "Die Wohnung ist *zwar* klein, *aber* super gelegen.",
+          "en": "The flat may be small, but it's in a great location."
+        },
+        {
+          "de": "Die Arbeitslosigkeit sinkt *zwar*, *aber* viele Stellen bleiben befristet.",
+          "en": "Unemployment is falling, it is true, but many jobs remain temporary."
+        }
+      ],
+      "note": "und zwar means something else: namely, to be precise."
+    },
+    {
+      "de": "sich von etw. unterscheiden",
+      "en": "to differ from sth.",
+      "forms": "unterscheidet, unterschied, hat unterschieden",
+      "examples": [
+        {
+          "de": "Wodurch *unterscheidet sich* das neue Modell *vom* alten?",
+          "en": "How does the new model differ from the old one?"
+        },
+        {
+          "de": "Die Dialekte *unterscheiden sich* deutlich *von* der Standardsprache.",
+          "en": "The dialects differ markedly from the standard language."
+        }
+      ],
+      "note": "Without sich: zwischen A und B unterscheiden."
+    },
+    {
+      "de": "es sei denn",
+      "en": "unless",
+      "examples": [
+        {
+          "de": "Wir gehen wandern, *es sei denn*, es regnet.",
+          "en": "We're going hiking, unless it rains."
+        },
+        {
+          "de": "Eine Rückgabe ist ausgeschlossen, *es sei denn*, die Ware ist beschädigt.",
+          "en": "Returns are excluded unless the goods are damaged."
+        }
+      ],
+      "note": "Followed by a main clause, or by dass with the verb at the end."
+    },
+    {
+      "de": "stattdessen",
+      "en": "instead",
+      "examples": [
+        {
+          "de": "Das Kino war voll, *stattdessen* sind wir essen gegangen.",
+          "en": "The cinema was full, so we went for a meal instead."
+        },
+        {
+          "de": "Die Steuer wurde nicht gesenkt; *stattdessen* stiegen die Abgaben.",
+          "en": "The tax was not lowered; instead, charges rose."
+        }
+      ],
+      "note": "Stands alone. With a noun: statt des Kinos."
+    },
+    {
+      "de": "weder … noch",
+      "en": "neither … nor",
+      "examples": [
+        {
+          "de": "Ich habe *weder* Zeit *noch* Lust, das heute zu machen.",
+          "en": "I have neither the time nor the inclination to do it today."
+        },
+        {
+          "de": "Der Bericht nennt *weder* Ursachen *noch* Lösungen.",
+          "en": "The report gives neither causes nor solutions."
+        }
+      ],
+      "note": "Already negative, so add no nicht or kein."
+    }
+  ]
+}

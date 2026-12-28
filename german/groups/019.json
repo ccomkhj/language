@@ -1,0 +1,156 @@
+{
+  "title": "Unterwegs",
+  "titleEn": "On the move",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "sich auf den Weg machen",
+      "en": "to set off",
+      "examples": [
+        {
+          "de": "Es ist schon spät, ich *mache mich* mal *auf den Weg*.",
+          "en": "It's late, I'd better be on my way."
+        },
+        {
+          "de": "Tausende Pilger *machten sich auf den Weg* nach Santiago.",
+          "en": "Thousands of pilgrims set off for Santiago."
+        }
+      ]
+    },
+    {
+      "de": "den Anschluss verpassen",
+      "en": "to miss one's connection; to be left behind",
+      "examples": [
+        {
+          "de": "Der Zug hatte zwanzig Minuten Verspätung, und ich habe *den Anschluss verpasst*.",
+          "en": "The train was twenty minutes late and I missed my connection."
+        },
+        {
+          "de": "Europa dürfe bei neuen Technologien nicht *den Anschluss verpassen*, warnte sie.",
+          "en": "Europe must not be left behind in new technologies, she warned."
+        }
+      ],
+      "note": "Literal for trains, figurative for progress."
+    },
+    {
+      "de": "im Stau stehen",
+      "en": "to be stuck in traffic",
+      "forms": "steht, stand, hat gestanden",
+      "examples": [
+        {
+          "de": "Fangt schon mal an, wir *stehen* noch *im Stau*.",
+          "en": "Go ahead and start, we're still stuck in traffic."
+        },
+        {
+          "de": "Autofahrer *standen* am Wochenende stundenlang *im Stau*.",
+          "en": "Drivers were stuck in traffic for hours at the weekend."
+        }
+      ],
+      "note": "der Stau = traffic jam."
+    },
+    {
+      "de": "auf dem Sprung sein",
+      "en": "to be about to leave; to be in a rush",
+      "examples": [
+        {
+          "de": "Ich kann nicht lange reden, ich *bin auf dem Sprung*.",
+          "en": "I can't talk for long, I'm just on my way out."
+        },
+        {
+          "de": "Die Diplomatin *ist* ständig *auf dem Sprung* zum nächsten Termin.",
+          "en": "The diplomat is constantly rushing off to her next appointment."
+        }
+      ]
+    },
+    {
+      "de": "mit etw. rechnen",
+      "en": "to expect sth.; to reckon with sth.",
+      "examples": [
+        {
+          "de": "*Mit* so viel Schnee habe ich echt nicht *gerechnet*.",
+          "en": "I really didn't expect this much snow."
+        },
+        {
+          "de": "Fahrgäste müssen am Montag *mit* Verspätungen *rechnen*.",
+          "en": "Passengers should expect delays on Monday."
+        }
+      ],
+      "note": "Typical announcement: Es ist mit Verspätungen zu rechnen."
+    },
+    {
+      "de": "einen Umweg machen",
+      "en": "to make a detour",
+      "examples": [
+        {
+          "de": "Wir können dich mitnehmen, dafür müssen wir nur *einen* kleinen *Umweg machen*.",
+          "en": "We can give you a lift, we'd only have to make a small detour."
+        },
+        {
+          "de": "Wegen der gesperrten Brücke müssen Pendler *einen* weiten *Umweg machen*.",
+          "en": "Because the bridge is closed, commuters have to make a long detour."
+        }
+      ]
+    },
+    {
+      "de": "sich verlaufen",
+      "en": "to get lost (on foot)",
+      "forms": "verläuft, verlief, hat verlaufen",
+      "examples": [
+        {
+          "de": "Ich glaube, wir haben *uns verlaufen*, hier waren wir schon mal.",
+          "en": "I think we're lost, we've been here before."
+        },
+        {
+          "de": "Zwei Wanderer *verliefen sich* im Nebel und wurden erst nachts gefunden.",
+          "en": "Two hikers got lost in the fog and were only found at night."
+        }
+      ],
+      "note": "By car: sich verfahren."
+    },
+    {
+      "de": "etw. stornieren",
+      "en": "to cancel sth. (a booking)",
+      "examples": [
+        {
+          "de": "Kann ich das Hotel noch kostenlos *stornieren*?",
+          "en": "Can I still cancel the hotel free of charge?"
+        },
+        {
+          "de": "Tickets können bis zu 24 Stunden vor Abflug *storniert* werden.",
+          "en": "Tickets can be cancelled up to 24 hours before departure."
+        }
+      ],
+      "note": "For bookings and orders. An event is cancelled with absagen."
+    },
+    {
+      "de": "Fernweh haben",
+      "en": "to long for faraway places",
+      "examples": [
+        {
+          "de": "Immer wenn ich ein Flugzeug höre, *habe* ich *Fernweh*.",
+          "en": "Whenever I hear a plane, I long to be far away."
+        },
+        {
+          "de": "Wer *Fernweh hat*, findet in der Ausstellung Bilder aus aller Welt.",
+          "en": "Those longing to travel will find pictures from all over the world in the exhibition."
+        }
+      ],
+      "note": "The opposite is das Heimweh."
+    },
+    {
+      "de": "eine Reise wert sein",
+      "en": "to be worth a trip",
+      "examples": [
+        {
+          "de": "Leipzig *ist* auf jeden Fall *eine Reise wert*.",
+          "en": "Leipzig is definitely worth a trip."
+        },
+        {
+          "de": "Die Insel *ist* auch außerhalb der Saison *eine Reise wert*.",
+          "en": "The island is worth a visit outside the season as well."
+        }
+      ],
+      "note": "wert follows an accusative: einen Umweg wert."
+    }
+  ]
+}

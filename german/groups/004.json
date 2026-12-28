@@ -1,0 +1,159 @@
+{
+  "title": "Im Gespräch bleiben",
+  "titleEn": "Keeping a conversation going",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "mit jdm. ins Gespräch kommen",
+      "en": "to get talking to sb.",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Auf der Party bin ich *mit* einer Nachbarin *ins Gespräch gekommen*.",
+          "en": "At the party I got talking to a neighbour."
+        },
+        {
+          "de": "Auf der Messe *kommen* Studierende direkt *mit* Arbeitgebern *ins Gespräch*.",
+          "en": "At the fair, students get to talk directly to employers."
+        }
+      ]
+    },
+    {
+      "de": "zur Sache kommen",
+      "en": "to get to the point",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Können wir bitte *zur Sache kommen*? Ich habe nur zehn Minuten.",
+          "en": "Can we get to the point, please? I only have ten minutes."
+        },
+        {
+          "de": "Nach einer kurzen Begrüßung *kam* der Redner sofort *zur Sache*.",
+          "en": "After a brief welcome, the speaker got straight to the point."
+        }
+      ]
+    },
+    {
+      "de": "das Thema wechseln",
+      "en": "to change the subject",
+      "examples": [
+        {
+          "de": "Immer wenn ich ihn nach Geld frage, *wechselt* er *das Thema*.",
+          "en": "Whenever I ask him about money, he changes the subject."
+        },
+        {
+          "de": "Auf die Frage nach dem Skandal *wechselte* der Politiker rasch *das Thema*.",
+          "en": "Asked about the scandal, the politician quickly changed the subject."
+        }
+      ]
+    },
+    {
+      "de": "jdm. ins Wort fallen",
+      "en": "to interrupt sb.; to cut sb. off",
+      "forms": "fällt, fiel, ist gefallen",
+      "examples": [
+        {
+          "de": "*Fall* mir doch nicht ständig *ins Wort*!",
+          "en": "Stop interrupting me all the time!"
+        },
+        {
+          "de": "Im Fernsehduell *fielen* sich die Kandidaten mehrfach *ins Wort*.",
+          "en": "In the TV debate, the candidates interrupted each other several times."
+        }
+      ],
+      "note": "Dative of the person: Er fällt mir ins Wort."
+    },
+    {
+      "de": "auf etw. zurückkommen",
+      "en": "to come back to sth.",
+      "forms": "kommt zurück, kam zurück, ist zurückgekommen",
+      "examples": [
+        {
+          "de": "Darf ich noch mal kurz *auf* deine Frage von vorhin *zurückkommen*?",
+          "en": "May I briefly come back to your question from earlier?"
+        },
+        {
+          "de": "Wir *kommen auf* Ihr Angebot gern zu einem späteren Zeitpunkt *zurück*.",
+          "en": "We will be happy to come back to your offer at a later date."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "etw. zur Sprache bringen",
+      "en": "to bring sth. up; to raise sth.",
+      "forms": "bringt, brachte, hat gebracht",
+      "examples": [
+        {
+          "de": "Beim Abendessen hat sie endlich das Thema Umzug *zur Sprache gebracht*.",
+          "en": "At dinner she finally brought up the subject of moving."
+        },
+        {
+          "de": "Die Elternvertreter *brachten* den Lehrermangel *zur Sprache*.",
+          "en": "The parents' representatives raised the shortage of teachers."
+        }
+      ]
+    },
+    {
+      "de": "jdn. auf dem Laufenden halten",
+      "en": "to keep sb. up to date",
+      "forms": "hält, hielt, hat gehalten",
+      "examples": [
+        {
+          "de": "*Halt* mich bitte *auf dem Laufenden*, wie es deiner Mutter geht.",
+          "en": "Please keep me posted on how your mother is doing."
+        },
+        {
+          "de": "Der Newsletter *hält* Mitglieder über neue Kurse *auf dem Laufenden*.",
+          "en": "The newsletter keeps members up to date on new courses."
+        }
+      ]
+    },
+    {
+      "de": "sich kurzfassen",
+      "en": "to be brief; to keep it short",
+      "forms": "fasst kurz, fasste kurz, hat kurzgefasst",
+      "examples": [
+        {
+          "de": "*Fass dich* bitte *kurz*, mein Akku ist fast leer.",
+          "en": "Please keep it short, my battery is almost dead."
+        },
+        {
+          "de": "Die Vortragenden werden gebeten, *sich kurzzufassen*.",
+          "en": "Speakers are asked to be brief."
+        }
+      ]
+    },
+    {
+      "de": "aneinander vorbeireden",
+      "en": "to talk at cross purposes",
+      "forms": "redet vorbei, redete vorbei, hat vorbeigeredet",
+      "examples": [
+        {
+          "de": "Ich glaube, wir *reden* gerade völlig *aneinander vorbei*.",
+          "en": "I think we're talking completely at cross purposes."
+        },
+        {
+          "de": "Ohne klare Begriffe *reden* die Fachleute leicht *aneinander vorbei*.",
+          "en": "Without clear terms, experts easily end up talking at cross purposes."
+        }
+      ]
+    },
+    {
+      "de": "jdm. Bescheid geben",
+      "en": "to let sb. know",
+      "forms": "gibt, gab, hat gegeben",
+      "examples": [
+        {
+          "de": "*Gib* mir einfach *Bescheid*, wenn du losfährst.",
+          "en": "Just let me know when you set off."
+        },
+        {
+          "de": "Bitte *geben* Sie uns bis Freitag *Bescheid*, ob Sie teilnehmen.",
+          "en": "Please let us know by Friday whether you will attend."
+        }
+      ],
+      "note": "Bescheid sagen means the same and is more casual."
+    }
+  ]
+}

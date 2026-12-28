@@ -1,0 +1,161 @@
+{
+  "title": "Streit und Versöhnung",
+  "titleEn": "Arguing and making up",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "sich mit jdm. anlegen",
+      "en": "to pick a fight with sb.",
+      "forms": "legt an, legte an, hat angelegt",
+      "examples": [
+        {
+          "de": "*Mit* dem Hausmeister solltest du *dich* besser nicht *anlegen*.",
+          "en": "You'd better not pick a fight with the caretaker."
+        },
+        {
+          "de": "Die kleine Partei *legt sich* gern *mit* mächtigen Konzernen *an*.",
+          "en": "The small party likes to take on powerful corporations."
+        }
+      ]
+    },
+    {
+      "de": "jdm. etw. übel nehmen",
+      "en": "to hold sth. against sb.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Sie *nimmt* mir immer noch *übel*, dass ich ihren Geburtstag vergessen habe.",
+          "en": "She still holds it against me that I forgot her birthday."
+        },
+        {
+          "de": "Die Wähler haben der Partei den Wortbruch *übel genommen*.",
+          "en": "Voters held the broken promise against the party."
+        }
+      ]
+    },
+    {
+      "de": "jdm. aus dem Weg gehen",
+      "en": "to avoid sb.",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Seit dem Streit *geht* er mir *aus dem Weg*.",
+          "en": "He's been avoiding me since the argument."
+        },
+        {
+          "de": "Unangenehmen Fragen *ging* der Minister geschickt *aus dem Weg*.",
+          "en": "The minister skilfully avoided awkward questions."
+        }
+      ],
+      "note": "Also for things: einem Problem aus dem Weg gehen."
+    },
+    {
+      "de": "jdm. die Meinung sagen",
+      "en": "to give sb. a piece of one's mind",
+      "examples": [
+        {
+          "de": "Jetzt reicht's, dem werde ich mal *die Meinung sagen*!",
+          "en": "That's enough, I'm going to give him a piece of my mind!"
+        },
+        {
+          "de": "Auf der Versammlung *sagten* die Mieter dem Vermieter deutlich *die Meinung*.",
+          "en": "At the meeting, the tenants gave the landlord a piece of their mind."
+        }
+      ],
+      "note": "Stronger than it looks: you are annoyed, not just sharing a view."
+    },
+    {
+      "de": "einen Kompromiss schließen",
+      "en": "to reach a compromise",
+      "forms": "schließt, schloss, hat geschlossen",
+      "examples": [
+        {
+          "de": "Komm, wir *schließen einen Kompromiss*: Du kochst, und ich spüle.",
+          "en": "Come on, let's compromise: you cook and I'll do the dishes."
+        },
+        {
+          "de": "Nach monatelangen Verhandlungen *schlossen* beide Seiten *einen Kompromiss*.",
+          "en": "After months of negotiations, the two sides reached a compromise."
+        }
+      ]
+    },
+    {
+      "de": "sich wieder vertragen",
+      "en": "to make up (after an argument)",
+      "forms": "verträgt, vertrug, hat vertragen",
+      "examples": [
+        {
+          "de": "Habt ihr *euch wieder vertragen*, oder seid ihr noch böse aufeinander?",
+          "en": "Have you two made up, or are you still angry with each other?"
+        },
+        {
+          "de": "Nach jahrelangem Streit *vertrugen sich* die Brüder *wieder*.",
+          "en": "After years of quarrelling, the brothers made up."
+        }
+      ],
+      "note": "Without sich: Ich vertrage keine Milch = milk doesn't agree with me."
+    },
+    {
+      "de": "aus einer Mücke einen Elefanten machen",
+      "en": "to make a mountain out of a molehill",
+      "examples": [
+        {
+          "de": "Es ist nur ein Kratzer, *mach* doch nicht *aus einer Mücke einen Elefanten*!",
+          "en": "It's only a scratch, don't make a mountain out of a molehill!"
+        },
+        {
+          "de": "Der Sprecher warf den Medien vor, *aus einer Mücke einen Elefanten zu machen*.",
+          "en": "The spokesperson accused the media of making a mountain out of a molehill."
+        }
+      ],
+      "note": "die Mücke = mosquito."
+    },
+    {
+      "de": "nachgeben",
+      "en": "to give in",
+      "forms": "gibt nach, gab nach, hat nachgegeben",
+      "examples": [
+        {
+          "de": "Immer muss ich *nachgeben*, heute bist du mal dran!",
+          "en": "I'm always the one who has to give in, today it's your turn!"
+        },
+        {
+          "de": "Unter dem Druck der Öffentlichkeit *gab* die Regierung schließlich *nach*.",
+          "en": "Under public pressure, the government finally gave in."
+        }
+      ],
+      "note": "With a dative object: dem Druck nachgeben."
+    },
+    {
+      "de": "die Schuld auf jdn. schieben",
+      "en": "to put the blame on sb.",
+      "forms": "schiebt, schob, hat geschoben",
+      "examples": [
+        {
+          "de": "*Schieb* nicht immer *die Schuld auf* deinen kleinen Bruder.",
+          "en": "Don't always put the blame on your little brother."
+        },
+        {
+          "de": "Die Bahn *schiebt die Schuld auf* veraltete Technik.",
+          "en": "The railway company puts the blame on outdated technology."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "ein Auge zudrücken",
+      "en": "to turn a blind eye",
+      "forms": "drückt zu, drückte zu, hat zugedrückt",
+      "examples": [
+        {
+          "de": "Können Sie nicht *ein Auge zudrücken*? Ich war nur fünf Minuten weg.",
+          "en": "Couldn't you turn a blind eye? I was only gone five minutes."
+        },
+        {
+          "de": "Bei kleineren Verstößen *drückten* die Kontrolleure *ein Auge zu*.",
+          "en": "The inspectors turned a blind eye to minor violations."
+        }
+      ]
+    }
+  ]
+}

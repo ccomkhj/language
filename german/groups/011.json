@@ -1,0 +1,161 @@
+{
+  "title": "Besprechungen",
+  "titleEn": "Meetings",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "an etw. teilnehmen",
+      "en": "to take part in sth.; to attend sth.",
+      "forms": "nimmt teil, nahm teil, hat teilgenommen",
+      "examples": [
+        {
+          "de": "Kannst du heute *an* der Besprechung *teilnehmen*?",
+          "en": "Can you attend the meeting today?"
+        },
+        {
+          "de": "*An* der Umfrage *nahmen* rund zweitausend Personen *teil*.",
+          "en": "Around two thousand people took part in the survey."
+        }
+      ],
+      "note": "an takes the dative."
+    },
+    {
+      "de": "auf der Tagesordnung stehen",
+      "en": "to be on the agenda",
+      "forms": "steht, stand, hat gestanden",
+      "examples": [
+        {
+          "de": "Was *steht* heute eigentlich *auf der Tagesordnung*?",
+          "en": "What's actually on the agenda today?"
+        },
+        {
+          "de": "Der Klimaschutz *steht* ganz oben *auf der Tagesordnung* des Gipfels.",
+          "en": "Climate protection is at the top of the summit's agenda."
+        }
+      ],
+      "note": "an der Tagesordnung sein means to be an everyday thing."
+    },
+    {
+      "de": "einen Vorschlag machen",
+      "en": "to make a suggestion",
+      "examples": [
+        {
+          "de": "Darf ich *einen Vorschlag machen*? Wir bestellen einfach Pizza.",
+          "en": "May I make a suggestion? Let's just order pizza."
+        },
+        {
+          "de": "Die Kommission wird im Herbst *einen Vorschlag* zur Reform *machen*.",
+          "en": "The commission will put forward a reform proposal in the autumn."
+        }
+      ],
+      "note": "Formal writing prefers einen Vorschlag unterbreiten."
+    },
+    {
+      "de": "etw. auf den Punkt bringen",
+      "en": "to put sth. in a nutshell",
+      "forms": "bringt, brachte, hat gebracht",
+      "examples": [
+        {
+          "de": "Genau so ist es, du hast es *auf den Punkt gebracht*.",
+          "en": "That's exactly it, you've summed it up perfectly."
+        },
+        {
+          "de": "Der Bericht *bringt* die Schwächen des Systems *auf den Punkt*.",
+          "en": "The report pinpoints the weaknesses of the system."
+        }
+      ]
+    },
+    {
+      "de": "das Wort ergreifen",
+      "en": "to begin to speak; to take the floor",
+      "forms": "ergreift, ergriff, hat ergriffen",
+      "examples": [
+        {
+          "de": "Keiner sagte etwas, also habe ich *das Wort ergriffen*.",
+          "en": "Nobody said anything, so I spoke up."
+        },
+        {
+          "de": "Nach der Pause *ergriff* die Vorsitzende erneut *das Wort*.",
+          "en": "After the break, the chairwoman took the floor again."
+        }
+      ],
+      "note": "Formal, or slightly ironic in everyday speech."
+    },
+    {
+      "de": "Protokoll führen",
+      "en": "to take the minutes",
+      "examples": [
+        {
+          "de": "Wer *führt* heute *Protokoll*? Ich war letztes Mal dran.",
+          "en": "Who's taking the minutes today? It was my turn last time."
+        },
+        {
+          "de": "Bei jeder Sitzung ist *Protokoll zu führen*.",
+          "en": "Minutes must be taken at every meeting."
+        }
+      ],
+      "note": "das Protokoll = the minutes."
+    },
+    {
+      "de": "zu einem Ergebnis kommen",
+      "en": "to reach a conclusion",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Wir reden seit zwei Stunden und *kommen* einfach *zu* keinem *Ergebnis*.",
+          "en": "We've been talking for two hours and just aren't getting anywhere."
+        },
+        {
+          "de": "Die Studie *kommt zu* dem *Ergebnis*, dass Homeoffice die Zufriedenheit erhöht.",
+          "en": "The study concludes that working from home increases satisfaction."
+        }
+      ],
+      "note": "In reports: zu dem Ergebnis kommen, dass …"
+    },
+    {
+      "de": "etw. festhalten",
+      "en": "to record sth.; to put sth. on record",
+      "forms": "hält fest, hielt fest, hat festgehalten",
+      "examples": [
+        {
+          "de": "*Halten* wir *fest*: Du kaufst ein, und ich koche.",
+          "en": "So to sum up: you do the shopping and I'll cook."
+        },
+        {
+          "de": "Die Ergebnisse werden schriftlich *festgehalten*.",
+          "en": "The results are recorded in writing."
+        }
+      ],
+      "note": "Also literal: to hold on to sth."
+    },
+    {
+      "de": "etw. klären",
+      "en": "to clarify sth.; to sort sth. out",
+      "examples": [
+        {
+          "de": "Das *kläre* ich kurz mit meinem Chef und melde mich dann.",
+          "en": "I'll quickly sort that out with my boss and get back to you."
+        },
+        {
+          "de": "Die Ursache des Unfalls ist bislang nicht *geklärt*.",
+          "en": "The cause of the accident has not yet been established."
+        }
+      ]
+    },
+    {
+      "de": "den Rahmen sprengen",
+      "en": "to go beyond the scope",
+      "examples": [
+        {
+          "de": "Die ganze Geschichte würde jetzt *den Rahmen sprengen*.",
+          "en": "Telling the whole story now would take far too long."
+        },
+        {
+          "de": "Eine ausführliche Darstellung würde *den Rahmen* dieser Arbeit *sprengen*.",
+          "en": "A detailed account would go beyond the scope of this paper."
+        }
+      ],
+      "note": "Handy in essays and presentations, usually with würde."
+    }
+  ]
+}

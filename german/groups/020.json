@@ -1,0 +1,162 @@
+{
+  "title": "Essen und Einladungen",
+  "titleEn": "Food and invitations",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "jdm. einen ausgeben",
+      "en": "to buy sb. a drink",
+      "forms": "gibt aus, gab aus, hat ausgegeben",
+      "examples": [
+        {
+          "de": "Ich habe Geburtstag, heute *gebe* ich euch *einen aus*!",
+          "en": "It's my birthday, drinks are on me today!"
+        },
+        {
+          "de": "Nach dem Sieg *gab* der Vereinspräsident der Mannschaft *einen aus*.",
+          "en": "After the win, the club president bought the team a round."
+        }
+      ],
+      "note": "Colloquial. einen stands for a drink."
+    },
+    {
+      "de": "bei jdm. vorbeischauen",
+      "en": "to drop in on sb.",
+      "forms": "schaut vorbei, schaute vorbei, hat vorbeigeschaut",
+      "examples": [
+        {
+          "de": "*Schau* doch am Sonntag mal *bei* uns *vorbei*!",
+          "en": "Why don't you drop in on us on Sunday?"
+        },
+        {
+          "de": "Zur Eröffnung *schaute* auch die Bürgermeisterin *vorbei*.",
+          "en": "The mayor also dropped by for the opening."
+        }
+      ]
+    },
+    {
+      "de": "auf den Geschmack kommen",
+      "en": "to acquire a taste for it",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Früher mochte ich keine Oliven, aber ich bin *auf den Geschmack gekommen*.",
+          "en": "I never used to like olives, but I've acquired a taste for them."
+        },
+        {
+          "de": "Immer mehr Städter *kommen* beim Gärtnern *auf den Geschmack*.",
+          "en": "More and more city dwellers are getting a taste for gardening."
+        }
+      ]
+    },
+    {
+      "de": "etw. zu sich nehmen",
+      "en": "to consume sth.; to eat or drink sth.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Ich habe seit gestern Abend nichts mehr *zu mir genommen*.",
+          "en": "I haven't had anything to eat or drink since last night."
+        },
+        {
+          "de": "Vor der Operation dürfen Sie keine Nahrung *zu sich nehmen*.",
+          "en": "You must not consume any food before the operation."
+        }
+      ],
+      "note": "Formal, typical in medical contexts."
+    },
+    {
+      "de": "auf etw. Heißhunger haben",
+      "en": "to have a craving for sth.",
+      "examples": [
+        {
+          "de": "Ich *habe* gerade totalen *Heißhunger auf* Schokolade.",
+          "en": "I've got a massive craving for chocolate right now."
+        },
+        {
+          "de": "Wer zu wenig isst, *hat* abends oft *Heißhunger auf* Süßes.",
+          "en": "People who eat too little often crave sweets in the evening."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "sich etw. schmecken lassen",
+      "en": "to enjoy one's food",
+      "forms": "lässt, ließ, hat schmecken lassen",
+      "examples": [
+        {
+          "de": "Hier ist der Kuchen, *lasst* ihn *euch schmecken*!",
+          "en": "Here's the cake, enjoy!"
+        },
+        {
+          "de": "Die Gäste *ließen sich* das Menü sichtlich *schmecken*.",
+          "en": "The guests visibly enjoyed the meal."
+        }
+      ],
+      "note": "Lass es dir schmecken! is a warmer Guten Appetit."
+    },
+    {
+      "de": "auf jdn./etw. anstoßen",
+      "en": "to drink a toast to sb./sth.",
+      "forms": "stößt an, stieß an, hat angestoßen",
+      "examples": [
+        {
+          "de": "Lasst uns *auf* das neue Jahr *anstoßen*!",
+          "en": "Let's drink to the new year!"
+        },
+        {
+          "de": "Nach der Unterzeichnung *stießen* beide Seiten *auf* die Zusammenarbeit *an*.",
+          "en": "After the signing, both sides drank to their cooperation."
+        }
+      ],
+      "note": "Say Prost! or, with wine, Zum Wohl!"
+    },
+    {
+      "de": "pappsatt sein",
+      "en": "to be stuffed; to be completely full",
+      "examples": [
+        {
+          "de": "Nein danke, kein Nachtisch, ich *bin pappsatt*.",
+          "en": "No thanks, no dessert, I'm stuffed."
+        },
+        {
+          "de": "Nach fünf Gängen *waren* die Tester *pappsatt* und zufrieden.",
+          "en": "After five courses the reviewers were stuffed and satisfied."
+        }
+      ],
+      "note": "Colloquial. Careful with ich bin voll: it can also mean I'm drunk."
+    },
+    {
+      "de": "sich bedienen",
+      "en": "to help oneself",
+      "examples": [
+        {
+          "de": "*Bedient euch*, es ist genug für alle da!",
+          "en": "Help yourselves, there's enough for everyone!"
+        },
+        {
+          "de": "Am Buffet können *sich* die Gäste selbst *bedienen*.",
+          "en": "Guests can help themselves at the buffet."
+        }
+      ],
+      "note": "Without sich: jdn. bedienen = to serve sb."
+    },
+    {
+      "de": "jdm. läuft das Wasser im Mund zusammen",
+      "en": "sb.'s mouth is watering",
+      "forms": "läuft zusammen, lief zusammen, ist zusammengelaufen",
+      "examples": [
+        {
+          "de": "Hör auf, mir *läuft* schon *das Wasser im Mund zusammen*!",
+          "en": "Stop it, my mouth is already watering!"
+        },
+        {
+          "de": "Beim Duft von frischem Brot *läuft* vielen *das Wasser im Mund zusammen*.",
+          "en": "The smell of fresh bread makes many people's mouths water."
+        }
+      ],
+      "note": "Das Wasser is the subject: Mir läuft das Wasser im Mund zusammen."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "title": "Zustimmen und widersprechen",
+  "titleEn": "Agreeing and disagreeing",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "jdm. recht geben",
+      "en": "to admit that sb. is right; to agree with sb.",
+      "forms": "gibt, gab, hat gegeben",
+      "examples": [
+        {
+          "de": "Da muss ich dir leider *recht geben*, das war mein Fehler.",
+          "en": "I have to admit you're right there, it was my mistake."
+        },
+        {
+          "de": "Das Gericht *gab* der Klägerin in allen Punkten *recht*.",
+          "en": "The court found in the plaintiff's favour on all points."
+        }
+      ]
+    },
+    {
+      "de": "mit etw. einverstanden sein",
+      "en": "to agree with sth.; to be fine with sth.",
+      "examples": [
+        {
+          "de": "*Bist* du *damit einverstanden*, dass wir später essen?",
+          "en": "Are you OK with us eating later?"
+        },
+        {
+          "de": "Die Anwohner *sind mit* den Bauplänen nicht *einverstanden*.",
+          "en": "The residents do not agree with the building plans."
+        }
+      ],
+      "note": "For permission and approval, not for sharing an opinion."
+    },
+    {
+      "de": "da ist etwas dran",
+      "en": "there's some truth in that",
+      "examples": [
+        {
+          "de": "Er sagt, ich arbeite zu viel, und *da ist* leider *was dran*.",
+          "en": "He says I work too much, and unfortunately there's some truth in that."
+        },
+        {
+          "de": "*An* der Kritik *ist* durchaus *etwas dran*, räumte der Sprecher ein.",
+          "en": "There is certainly some truth in the criticism, the spokesperson admitted."
+        }
+      ],
+      "note": "Colloquial, usually with was: Da ist was dran."
+    },
+    {
+      "de": "etw. infrage stellen",
+      "en": "to call sth. into question",
+      "examples": [
+        {
+          "de": "Warum *stellst* du immer alles *infrage*, was ich vorschlage?",
+          "en": "Why do you always question everything I suggest?"
+        },
+        {
+          "de": "Neue Daten *stellen* die bisherige Theorie *infrage*.",
+          "en": "New data call the existing theory into question."
+        }
+      ],
+      "note": "Also written in Frage stellen."
+    },
+    {
+      "de": "ganz im Gegenteil",
+      "en": "quite the opposite",
+      "examples": [
+        {
+          "de": "Bist du sauer? – Nein, *ganz im Gegenteil*, ich freue mich.",
+          "en": "Are you angry? – No, quite the opposite, I'm happy."
+        },
+        {
+          "de": "Die Preise sind nicht gesunken, *ganz im Gegenteil*: Sie steigen weiter.",
+          "en": "Prices have not fallen, quite the opposite: they continue to rise."
+        }
+      ]
+    },
+    {
+      "de": "auf keinen Fall",
+      "en": "under no circumstances; no way",
+      "examples": [
+        {
+          "de": "Das zahle ich *auf keinen Fall*, das ist viel zu teuer!",
+          "en": "No way am I paying that, it's far too expensive!"
+        },
+        {
+          "de": "Die Tabletten dürfen *auf keinen Fall* zusammen mit Alkohol eingenommen werden.",
+          "en": "Under no circumstances may the tablets be taken with alcohol."
+        }
+      ],
+      "note": "The opposite is auf jeden Fall."
+    },
+    {
+      "de": "etw. anders sehen",
+      "en": "to see sth. differently; to disagree",
+      "forms": "sieht, sah, hat gesehen",
+      "examples": [
+        {
+          "de": "Das *sehe* ich ganz *anders*, aber lass uns nicht streiten.",
+          "en": "I see that quite differently, but let's not argue."
+        },
+        {
+          "de": "Die Gewerkschaft *sieht* die Lage *anders* als der Arbeitgeber.",
+          "en": "The union sees the situation differently from the employer."
+        }
+      ],
+      "note": "A polite way to disagree: Das sehe ich anders."
+    },
+    {
+      "de": "sich einig sein",
+      "en": "to agree; to be of one mind",
+      "examples": [
+        {
+          "de": "Beim Urlaub *sind* wir *uns* endlich mal *einig*: Wir fahren ans Meer.",
+          "en": "For once we agree about the holiday: we're going to the sea."
+        },
+        {
+          "de": "Die Parteien *sind sich* darüber *einig*, dass schnell gehandelt werden muss.",
+          "en": "The parties agree that swift action is needed."
+        }
+      ],
+      "note": "sich is dative: Ich bin mir mit ihr einig."
+    },
+    {
+      "de": "von mir aus",
+      "en": "fine by me; if you like",
+      "examples": [
+        {
+          "de": "*Von mir aus* können wir auch zu Hause bleiben.",
+          "en": "We can stay at home too, it's fine by me."
+        },
+        {
+          "de": "„*Von mir aus* kann es morgen losgehen“, sagte die Trainerin vor dem Spiel.",
+          "en": "“As far as I'm concerned we can start tomorrow,” said the coach before the match."
+        }
+      ],
+      "note": "Can sound indifferent, so watch your tone."
+    },
+    {
+      "de": "jdm. widersprechen",
+      "en": "to contradict sb.; to disagree with sb.",
+      "forms": "widerspricht, widersprach, hat widersprochen",
+      "examples": [
+        {
+          "de": "Ich *widerspreche* dir ungern, aber das stimmt so nicht.",
+          "en": "I don't like to contradict you, but that's not right."
+        },
+        {
+          "de": "Die beiden Zeugenaussagen *widersprechen* einander in wichtigen Punkten.",
+          "en": "The two witness statements contradict each other on important points."
+        }
+      ],
+      "note": "Takes the dative. Not separable, and spelled wider, not wieder."
+    }
+  ]
+}

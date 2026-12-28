@@ -1,0 +1,160 @@
+{
+  "title": "Geld",
+  "titleEn": "Money",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "sich etw. leisten können",
+      "en": "to be able to afford sth.",
+      "examples": [
+        {
+          "de": "So ein teures Auto *kann* ich *mir* nicht *leisten*.",
+          "en": "I can't afford such an expensive car."
+        },
+        {
+          "de": "Immer weniger Familien *können sich* eine Wohnung in der Innenstadt *leisten*.",
+          "en": "Fewer and fewer families can afford a flat in the city centre."
+        }
+      ],
+      "note": "sich is dative: Ich kann mir das leisten."
+    },
+    {
+      "de": "pleite sein",
+      "en": "to be broke",
+      "examples": [
+        {
+          "de": "Lädst du mich ein? Ich *bin* gerade total *pleite*.",
+          "en": "Can you treat me? I'm completely broke right now."
+        },
+        {
+          "de": "Nach nur zwei Jahren *war* das Start-up *pleite*.",
+          "en": "After only two years the start-up was bankrupt."
+        }
+      ],
+      "note": "To go bust: pleitegehen."
+    },
+    {
+      "de": "etw. auf die hohe Kante legen",
+      "en": "to put sth. aside; to save sth.",
+      "examples": [
+        {
+          "de": "Ich versuche, jeden Monat hundert Euro *auf die hohe Kante zu legen*.",
+          "en": "I try to put aside a hundred euros every month."
+        },
+        {
+          "de": "Viele Haushalte können am Monatsende nichts *auf die hohe Kante legen*.",
+          "en": "Many households cannot put anything aside at the end of the month."
+        }
+      ],
+      "note": "Only used for money."
+    },
+    {
+      "de": "über die Runden kommen",
+      "en": "to make ends meet; to get by",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Als Studentin bin ich mit achthundert Euro *über die Runden gekommen*.",
+          "en": "As a student I got by on eight hundred euros."
+        },
+        {
+          "de": "Ohne Nebenjob *kommen* manche Rentner kaum noch *über die Runden*.",
+          "en": "Without a side job, some pensioners can barely make ends meet."
+        }
+      ],
+      "note": "From boxing: to make it through the rounds."
+    },
+    {
+      "de": "sich etw. von jdm. leihen",
+      "en": "to borrow sth. from sb.",
+      "forms": "leiht, lieh, hat geliehen",
+      "examples": [
+        {
+          "de": "Kann ich *mir* bis morgen dein Ladekabel *leihen*?",
+          "en": "Can I borrow your charging cable until tomorrow?"
+        },
+        {
+          "de": "Das Museum hat *sich* mehrere Gemälde *von* privaten Sammlern *geliehen*.",
+          "en": "The museum borrowed several paintings from private collectors."
+        }
+      ],
+      "note": "With sich you borrow. Without it you lend: Ich leihe dir das Buch."
+    },
+    {
+      "de": "die Kosten übernehmen",
+      "en": "to cover the costs",
+      "forms": "übernimmt, übernahm, hat übernommen",
+      "examples": [
+        {
+          "de": "Keine Sorge, meine Firma *übernimmt die Kosten* für den Kurs.",
+          "en": "Don't worry, my company is covering the cost of the course."
+        },
+        {
+          "de": "Die Krankenkasse *übernimmt die Kosten* nur teilweise.",
+          "en": "The health insurer covers only part of the costs."
+        }
+      ]
+    },
+    {
+      "de": "ins Geld gehen",
+      "en": "to get expensive; to add up",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Jeden Tag Kaffee zum Mitnehmen, das *geht* echt *ins Geld*.",
+          "en": "Takeaway coffee every day, that really adds up."
+        },
+        {
+          "de": "Häufige Reparaturen können schnell *ins Geld gehen*.",
+          "en": "Frequent repairs can quickly become expensive."
+        }
+      ]
+    },
+    {
+      "de": "Schulden machen",
+      "en": "to get into debt",
+      "examples": [
+        {
+          "de": "Für eine Hochzeit würde ich keine *Schulden machen*.",
+          "en": "I wouldn't get into debt for a wedding."
+        },
+        {
+          "de": "Um die Krise zu bewältigen, *machte* der Staat neue *Schulden*.",
+          "en": "To cope with the crisis, the state took on new debt."
+        }
+      ],
+      "note": "die Schulden (Pl.) = debts. die Schuld = guilt."
+    },
+    {
+      "de": "auf seine Kosten kommen",
+      "en": "to get one's money's worth; to enjoy oneself",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Auf dem Festival *kommt* wirklich jeder *auf seine Kosten*.",
+          "en": "There really is something for everyone at the festival."
+        },
+        {
+          "de": "Auch Naturfreunde *kommen* in der Region *auf ihre Kosten*.",
+          "en": "Nature lovers, too, will find plenty to enjoy in the region."
+        }
+      ],
+      "note": "The possessive changes: Ich komme auf meine Kosten."
+    },
+    {
+      "de": "sich auszahlen",
+      "en": "to pay off",
+      "forms": "zahlt aus, zahlte aus, hat ausgezahlt",
+      "examples": [
+        {
+          "de": "Das frühe Aufstehen hat *sich ausgezahlt*, wir haben den Strand für uns.",
+          "en": "Getting up early paid off, we've got the beach to ourselves."
+        },
+        {
+          "de": "Investitionen in Bildung *zahlen sich* langfristig *aus*.",
+          "en": "Investment in education pays off in the long term."
+        }
+      ]
+    }
+  ]
+}

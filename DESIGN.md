@@ -1,0 +1,81 @@
+---
+name: Language
+description: One expression at a time, set like a German object poster in two flat inks.
+colors:
+  oxblood: "#4a1522"
+  oxblood-letter: "#f6b73c"
+  petrol: "#0f3f46"
+  petrol-letter: "#f9b69b"
+  mustard: "#efb32b"
+  mustard-letter: "#3e1018"
+  ultramarine: "#1f2e78"
+  ultramarine-letter: "#ffc07f"
+  vermilion: "#b12e18"
+  vermilion-letter: "#ffe9d2"
+  bottle: "#24452f"
+  bottle-letter: "#f2d06b"
+  wall: "#eef1f2"
+  wall-text: "#182126"
+typography:
+  poster:
+    fontFamily: "Paytone One"
+    fontSize: "2rem to 4.25rem"
+  text:
+    fontFamily: "Rubik"
+    fontSize: "1rem to 1.375rem"
+rounded:
+  control: "0.625rem"
+spacing:
+  edge: "1.25rem"
+---
+
+# Design
+
+## Overview
+
+The model is Plakatstil, the German object poster of around 1910: one word, one flat colour, nothing
+else. The app shows one expression at a time, so the expression is the poster. The style supplies
+colour, lettering and one signature move. Layout and controls stay ordinary.
+
+## Colors
+
+- Six ink pairs, a ground and a lettering colour. A group keeps its pair everywhere:
+  `(group - 1) % 6`. A card uses its two inks and nothing else, no greys and no extra accent.
+- Revealing the meaning swaps the inks: lettering colour becomes the ground of the answer.
+- In dark mode the swap would light up a dark room, so the answer sits on a slightly lighter shade
+  of the same ground, and the two bright grounds get dark versions.
+- The group list sits on a cool neutral wall. Ink runs across a row as the group progresses.
+- Every pair has a contrast of at least 5.4:1. Keep new pairs above 4.5:1 in both modes.
+
+## Typography
+
+- Paytone One: expressions, page titles, group numbers. Nothing else.
+- Rubik: everything else. Smallest size 0.9375rem.
+- Placeholders (`jdm.`, `etw.`) are set in light Rubik inside the poster lettering, so the words worth
+  learning stand out.
+- An expression is as large as its longest word allows. It is never hyphenated or cut off.
+- In examples the expression is bold. Translations are smaller, never paler.
+
+## Elevation
+
+None. Flat colour only: no shadows, gradients, glass or outlines around cards.
+
+## Components
+
+- **Primary button:** always at the bottom, always in the same place. First "Show meaning", then "Next".
+- **Repeat:** outlined, left of the primary button, appears with the answer.
+- **Steps:** one bar per card. The current one is taller, repeat cards are hollow, so state never
+  depends on colour alone.
+- **Icons:** drawn in `app/dom.js` with one stroke weight.
+
+## Motion
+
+Two movements: the answer rises (320 ms) and the next expression arrives (220 ms). Both disappear
+with reduced motion.
+
+## Do's and Don'ts
+
+- Do keep one obvious next action.
+- Do test at 320 px, in both colour schemes, with the longest expression in the set.
+- Don't add streaks, points, badges or settings.
+- Don't put a second colour pair on a card.

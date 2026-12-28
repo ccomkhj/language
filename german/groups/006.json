@@ -1,0 +1,160 @@
+{
+  "title": "Stress und Erholung",
+  "titleEn": "Stress and rest",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "unter Stress stehen",
+      "en": "to be under stress",
+      "forms": "steht, stand, hat gestanden",
+      "examples": [
+        {
+          "de": "Lass ihn in Ruhe, er *steht* gerade ziemlich *unter Stress*.",
+          "en": "Leave him alone, he's under quite a lot of stress right now."
+        },
+        {
+          "de": "Wer dauerhaft *unter Stress steht*, schläft oft schlechter.",
+          "en": "People who are under constant stress often sleep worse."
+        }
+      ]
+    },
+    {
+      "de": "abschalten",
+      "en": "to switch off; to unwind",
+      "forms": "schaltet ab, schaltete ab, hat abgeschaltet",
+      "examples": [
+        {
+          "de": "Beim Kochen kann ich am besten *abschalten*.",
+          "en": "Cooking is how I unwind best."
+        },
+        {
+          "de": "Vielen Beschäftigten fällt es schwer, nach der Arbeit *abzuschalten*.",
+          "en": "Many employees find it hard to switch off after work."
+        }
+      ],
+      "note": "Also literal: to switch off a machine."
+    },
+    {
+      "de": "sich für etw. Zeit nehmen",
+      "en": "to make time for sth.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Danke, dass du *dir* heute *Zeit für* mich *genommen* hast.",
+          "en": "Thanks for making time for me today."
+        },
+        {
+          "de": "Ärzte sollten *sich* mehr *Zeit für* das Gespräch mit Patienten *nehmen*.",
+          "en": "Doctors should take more time to talk with patients."
+        }
+      ],
+      "note": "sich is dative: Ich nehme mir Zeit."
+    },
+    {
+      "de": "eine Pause einlegen",
+      "en": "to take a break",
+      "forms": "legt ein, legte ein, hat eingelegt",
+      "examples": [
+        {
+          "de": "Lass uns kurz *eine Pause einlegen*, mir tun die Füße weh.",
+          "en": "Let's take a short break, my feet hurt."
+        },
+        {
+          "de": "Autofahrer sollten spätestens alle zwei Stunden *eine Pause einlegen*.",
+          "en": "Drivers should take a break at least every two hours."
+        }
+      ]
+    },
+    {
+      "de": "zur Ruhe kommen",
+      "en": "to calm down; to find some peace",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Seit das Baby da ist, *komme* ich kaum noch *zur Ruhe*.",
+          "en": "Since the baby arrived I hardly get a moment's peace."
+        },
+        {
+          "de": "Nach den Protesten ist die Stadt wieder *zur Ruhe gekommen*.",
+          "en": "After the protests, the city has calmed down again."
+        }
+      ]
+    },
+    {
+      "de": "mit den Nerven am Ende sein",
+      "en": "to be at the end of one's tether",
+      "examples": [
+        {
+          "de": "Nach drei Nächten ohne Schlaf *bin* ich *mit den Nerven am Ende*.",
+          "en": "After three nights without sleep I'm at the end of my tether."
+        },
+        {
+          "de": "Viele Eltern *waren* nach den Schulschließungen *mit den Nerven am Ende*.",
+          "en": "After the school closures, many parents were at their wits' end."
+        }
+      ]
+    },
+    {
+      "de": "mit etw. überfordert sein",
+      "en": "to be overwhelmed by sth.; to be out of one's depth",
+      "examples": [
+        {
+          "de": "Ich *bin* gerade ein bisschen *überfordert*, kannst du mir helfen?",
+          "en": "I'm a bit overwhelmed right now, can you help me?"
+        },
+        {
+          "de": "Die Behörden *waren mit* der großen Zahl der Anträge *überfordert*.",
+          "en": "The authorities were overwhelmed by the large number of applications."
+        }
+      ],
+      "note": "The opposite, unterfordert, means not challenged enough."
+    },
+    {
+      "de": "einen klaren Kopf bekommen",
+      "en": "to clear one's head",
+      "forms": "bekommt, bekam, hat bekommen",
+      "examples": [
+        {
+          "de": "Ich gehe eine Runde spazieren, um *einen klaren Kopf zu bekommen*.",
+          "en": "I'm going for a walk to clear my head."
+        },
+        {
+          "de": "Bewegung an der frischen Luft hilft, wieder *einen klaren Kopf zu bekommen*.",
+          "en": "Exercise in the fresh air helps to clear your head."
+        }
+      ],
+      "note": "To keep a cool head: einen klaren Kopf behalten."
+    },
+    {
+      "de": "die Seele baumeln lassen",
+      "en": "to relax and do nothing",
+      "forms": "lässt, ließ, hat baumeln lassen",
+      "examples": [
+        {
+          "de": "Im Urlaub will ich einfach nur *die Seele baumeln lassen*.",
+          "en": "On holiday I just want to relax and do nothing."
+        },
+        {
+          "de": "In den Gärten am See können Gäste *die Seele baumeln lassen*.",
+          "en": "In the gardens by the lake, guests can relax and unwind."
+        }
+      ],
+      "note": "Literally: to let the soul dangle. Common in travel ads."
+    },
+    {
+      "de": "neue Kraft tanken",
+      "en": "to recharge one's batteries",
+      "examples": [
+        {
+          "de": "Nach dem Projekt brauche ich eine Woche, um *neue Kraft zu tanken*.",
+          "en": "After the project I need a week to recharge my batteries."
+        },
+        {
+          "de": "In der Winterpause konnten die Spieler *neue Kraft tanken*.",
+          "en": "During the winter break the players were able to recharge."
+        }
+      ],
+      "note": "tanken is what you do at a petrol station."
+    }
+  ]
+}

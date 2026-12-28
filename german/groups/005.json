@@ -1,0 +1,162 @@
+{
+  "title": "Gefühle",
+  "titleEn": "Feelings",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "sich etw. nicht anmerken lassen",
+      "en": "not to let sth. show",
+      "forms": "lässt, ließ, hat anmerken lassen",
+      "examples": [
+        {
+          "de": "Ich war total nervös, aber ich habe *mir nichts anmerken lassen*.",
+          "en": "I was really nervous, but I didn't let it show."
+        },
+        {
+          "de": "Trotz der Niederlage *ließ sich* die Spielerin ihre Enttäuschung *nicht anmerken*.",
+          "en": "Despite the defeat, the player did not let her disappointment show."
+        }
+      ],
+      "note": "sich is dative: Ich lasse mir nichts anmerken."
+    },
+    {
+      "de": "guter Dinge sein",
+      "en": "to be in good spirits",
+      "examples": [
+        {
+          "de": "Oma ist noch im Krankenhaus, *ist* aber schon wieder *guter Dinge*.",
+          "en": "Grandma is still in hospital, but she's in good spirits again."
+        },
+        {
+          "de": "Vor dem Finale *ist* die Mannschaft *guter Dinge*.",
+          "en": "The team is in good spirits ahead of the final."
+        }
+      ],
+      "note": "A fixed genitive phrase, so it never changes."
+    },
+    {
+      "de": "von etw. die Nase voll haben",
+      "en": "to be fed up with sth.",
+      "examples": [
+        {
+          "de": "Ich *habe die Nase voll von* diesem Regenwetter.",
+          "en": "I'm fed up with this rainy weather."
+        },
+        {
+          "de": "Viele Pendler *haben von* den ständigen Verspätungen *die Nase voll*.",
+          "en": "Many commuters are fed up with the constant delays."
+        }
+      ],
+      "note": "Colloquial. Ruder version: die Schnauze voll haben."
+    },
+    {
+      "de": "jdm. auf die Nerven gehen",
+      "en": "to get on sb.'s nerves",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Die Baustelle vor dem Haus *geht* mir langsam *auf die Nerven*.",
+          "en": "The building site outside the house is starting to get on my nerves."
+        },
+        {
+          "de": "Nichts *geht* Kunden so sehr *auf die Nerven* wie lange Warteschleifen.",
+          "en": "Nothing gets on customers' nerves as much as being kept on hold."
+        }
+      ],
+      "note": "Dative of the person: Du gehst mir auf die Nerven."
+    },
+    {
+      "de": "sich etw. zu Herzen nehmen",
+      "en": "to take sth. to heart",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "*Nimm dir* seine Worte nicht so *zu Herzen*, er war nur müde.",
+          "en": "Don't take his words to heart, he was just tired."
+        },
+        {
+          "de": "Die Firma hat *sich* die Kritik *zu Herzen genommen* und den Service verbessert.",
+          "en": "The company took the criticism to heart and improved its service."
+        }
+      ],
+      "note": "Both to be hurt by sth. and to learn from it."
+    },
+    {
+      "de": "jdm. fällt ein Stein vom Herzen",
+      "en": "sb. is hugely relieved",
+      "forms": "fällt, fiel, ist gefallen",
+      "examples": [
+        {
+          "de": "Als der Arzt anrief, ist mir *ein Stein vom Herzen gefallen*.",
+          "en": "When the doctor called, it was a huge weight off my mind."
+        },
+        {
+          "de": "Den Angehörigen *fiel* nach der Rettung *ein Stein vom Herzen*.",
+          "en": "After the rescue, the relatives were hugely relieved."
+        }
+      ],
+      "note": "The stone is the subject: Mir fällt ein Stein vom Herzen."
+    },
+    {
+      "de": "von jdm./etw. enttäuscht sein",
+      "en": "to be disappointed in/with sb./sth.",
+      "examples": [
+        {
+          "de": "Ich *bin* echt *enttäuscht von* dir, du hattest es versprochen.",
+          "en": "I'm really disappointed in you, you had promised."
+        },
+        {
+          "de": "Die Anleger *sind von* den Quartalszahlen *enttäuscht*.",
+          "en": "Investors are disappointed with the quarterly figures."
+        }
+      ],
+      "note": "von takes the dative."
+    },
+    {
+      "de": "aus allen Wolken fallen",
+      "en": "to be flabbergasted",
+      "forms": "fällt, fiel, ist gefallen",
+      "examples": [
+        {
+          "de": "Ich bin *aus allen Wolken gefallen*, als sie von der Trennung erzählte.",
+          "en": "I was flabbergasted when she told me about the break-up."
+        },
+        {
+          "de": "Die Beschäftigten *fielen aus allen Wolken*, als die Schließung bekannt wurde.",
+          "en": "The staff were stunned when the closure was announced."
+        }
+      ],
+      "note": "Usually about unpleasant surprises."
+    },
+    {
+      "de": "mit jdm. Mitleid haben",
+      "en": "to feel sorry for sb.",
+      "examples": [
+        {
+          "de": "*Hab* doch ein bisschen *Mitleid mit* mir, ich bin krank!",
+          "en": "Have a little pity on me, I'm ill!"
+        },
+        {
+          "de": "Selbst seine Gegner *hatten Mitleid mit* dem gestürzten Präsidenten.",
+          "en": "Even his opponents felt sorry for the ousted president."
+        }
+      ]
+    },
+    {
+      "de": "jdm. nichts ausmachen",
+      "en": "not to bother sb.; not to mind",
+      "forms": "macht aus, machte aus, hat ausgemacht",
+      "examples": [
+        {
+          "de": "Kannst du das Fenster aufmachen? Kälte *macht* mir *nichts aus*.",
+          "en": "Can you open the window? I don't mind the cold."
+        },
+        {
+          "de": "Den Tieren *macht* der strenge Frost *nichts aus*.",
+          "en": "The severe frost does not bother the animals."
+        }
+      ],
+      "note": "Polite question: Würde es Ihnen etwas ausmachen, …?"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "title": "Projekte und Fristen",
+  "titleEn": "Projects and deadlines",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "eine Frist einhalten",
+      "en": "to meet a deadline",
+      "forms": "hält ein, hielt ein, hat eingehalten",
+      "examples": [
+        {
+          "de": "Wenn wir *die Frist einhalten* wollen, müssen wir heute anfangen.",
+          "en": "If we want to meet the deadline, we have to start today."
+        },
+        {
+          "de": "Unterlagen werden nur bearbeitet, wenn *die Frist eingehalten* wurde.",
+          "en": "Documents will only be processed if the deadline has been met."
+        }
+      ],
+      "note": "To miss it: eine Frist versäumen."
+    },
+    {
+      "de": "in Verzug geraten",
+      "en": "to fall behind schedule",
+      "forms": "gerät, geriet, ist geraten",
+      "examples": [
+        {
+          "de": "Durch den Urlaub sind wir total *in Verzug geraten*.",
+          "en": "Because of our holiday we've fallen way behind."
+        },
+        {
+          "de": "Wegen fehlender Teile *geriet* die Produktion *in Verzug*.",
+          "en": "Production fell behind schedule due to missing parts."
+        }
+      ],
+      "note": "Already behind: in Verzug sein."
+    },
+    {
+      "de": "etw. in Angriff nehmen",
+      "en": "to tackle sth.; to get started on sth.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Am Wochenende *nehme* ich endlich den Keller *in Angriff*.",
+          "en": "This weekend I'm finally going to tackle the basement."
+        },
+        {
+          "de": "Die neue Regierung will die Rentenreform zügig *in Angriff nehmen*.",
+          "en": "The new government intends to tackle pension reform swiftly."
+        }
+      ]
+    },
+    {
+      "de": "Fortschritte machen",
+      "en": "to make progress",
+      "examples": [
+        {
+          "de": "Dein Deutsch ist super, du hast echt *Fortschritte gemacht*!",
+          "en": "Your German is great, you've really made progress!"
+        },
+        {
+          "de": "Die Forschung hat in diesem Bereich große *Fortschritte gemacht*.",
+          "en": "Research has made great progress in this field."
+        }
+      ],
+      "note": "Usually plural in German."
+    },
+    {
+      "de": "etw. in die Wege leiten",
+      "en": "to get sth. under way; to arrange sth.",
+      "examples": [
+        {
+          "de": "Ich habe schon alles für den Umzug *in die Wege geleitet*.",
+          "en": "I've already set everything in motion for the move."
+        },
+        {
+          "de": "Die Stadt hat die nötigen Schritte *in die Wege geleitet*.",
+          "en": "The city has initiated the necessary steps."
+        }
+      ]
+    },
+    {
+      "de": "den Überblick behalten",
+      "en": "to keep track; to keep an overview",
+      "forms": "behält, behielt, hat behalten",
+      "examples": [
+        {
+          "de": "Bei so vielen Nachrichten kann ich kaum *den Überblick behalten*.",
+          "en": "With so many messages I can hardly keep track."
+        },
+        {
+          "de": "Eine Software hilft, *den Überblick* über die Ausgaben *zu behalten*.",
+          "en": "Software helps to keep track of spending."
+        }
+      ],
+      "note": "To lose track: den Überblick verlieren."
+    },
+    {
+      "de": "etw. auf die lange Bank schieben",
+      "en": "to put sth. off",
+      "forms": "schiebt, schob, hat geschoben",
+      "examples": [
+        {
+          "de": "Ruf endlich beim Arzt an und *schieb* es nicht länger *auf die lange Bank*.",
+          "en": "Call the doctor and stop putting it off."
+        },
+        {
+          "de": "Die Sanierung wurde jahrelang *auf die lange Bank geschoben*.",
+          "en": "The renovation was put off for years."
+        }
+      ]
+    },
+    {
+      "de": "zustande kommen",
+      "en": "to come about; to be achieved",
+      "forms": "kommt, kam, ist gekommen",
+      "examples": [
+        {
+          "de": "Das Treffen ist leider nie *zustande gekommen*.",
+          "en": "Unfortunately the meeting never came about."
+        },
+        {
+          "de": "Eine Einigung *kam* erst nach langen Verhandlungen *zustande*.",
+          "en": "An agreement was reached only after long negotiations."
+        }
+      ],
+      "note": "Also written zu Stande kommen."
+    },
+    {
+      "de": "im Zeitplan liegen",
+      "en": "to be on schedule",
+      "forms": "liegt, lag, hat gelegen",
+      "examples": [
+        {
+          "de": "Super, wir *liegen* genau *im Zeitplan*.",
+          "en": "Great, we're right on schedule."
+        },
+        {
+          "de": "Laut Bauleitung *liegen* die Arbeiten *im Zeitplan*.",
+          "en": "According to the site management, work is on schedule."
+        }
+      ]
+    },
+    {
+      "de": "etw. zum Abschluss bringen",
+      "en": "to bring sth. to a close; to complete sth.",
+      "forms": "bringt, brachte, hat gebracht",
+      "examples": [
+        {
+          "de": "Lass uns das heute noch *zum Abschluss bringen*.",
+          "en": "Let's get this finished today."
+        },
+        {
+          "de": "Die Verhandlungen konnten erfolgreich *zum Abschluss gebracht* werden.",
+          "en": "The negotiations were successfully concluded."
+        }
+      ],
+      "note": "Formal. Everyday: etw. fertig machen."
+    }
+  ]
+}

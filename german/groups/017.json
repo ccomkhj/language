@@ -1,0 +1,162 @@
+{
+  "title": "Behörden",
+  "titleEn": "Dealing with the authorities",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "einen Antrag stellen",
+      "en": "to submit an application",
+      "examples": [
+        {
+          "de": "Für das Kindergeld musst du *einen Antrag stellen*.",
+          "en": "You have to apply for child benefit."
+        },
+        {
+          "de": "*Anträge* können ab sofort auch online *gestellt* werden.",
+          "en": "Applications can now also be submitted online."
+        }
+      ],
+      "note": "For sth.: einen Antrag auf etw. (Akk.) stellen."
+    },
+    {
+      "de": "etw. vorlegen",
+      "en": "to present sth.; to produce sth. (a document)",
+      "forms": "legt vor, legte vor, hat vorgelegt",
+      "examples": [
+        {
+          "de": "Am Schalter musste ich meinen Pass *vorlegen*.",
+          "en": "At the counter I had to show my passport."
+        },
+        {
+          "de": "Bitte *legen* Sie bei der Abholung einen gültigen Ausweis *vor*.",
+          "en": "Please present valid identification when collecting."
+        }
+      ]
+    },
+    {
+      "de": "sich ummelden",
+      "en": "to register a change of address",
+      "forms": "meldet um, meldete um, hat umgemeldet",
+      "examples": [
+        {
+          "de": "Hast du *dich* nach dem Umzug schon *umgemeldet*?",
+          "en": "Have you registered your new address since you moved?"
+        },
+        {
+          "de": "Wer umzieht, muss *sich* innerhalb von zwei Wochen *ummelden*.",
+          "en": "Anyone who moves must register the change of address within two weeks."
+        }
+      ],
+      "note": "First registration in Germany: sich anmelden."
+    },
+    {
+      "de": "auf etw. Anspruch haben",
+      "en": "to be entitled to sth.",
+      "examples": [
+        {
+          "de": "Du *hast Anspruch auf* dreißig Tage Urlaub, also nimm sie auch!",
+          "en": "You're entitled to thirty days' leave, so take them!"
+        },
+        {
+          "de": "Arbeitnehmer *haben* bei Krankheit *Anspruch auf* Lohnfortzahlung.",
+          "en": "Employees are entitled to continued pay when ill."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "Einspruch einlegen",
+      "en": "to lodge an objection; to appeal",
+      "forms": "legt ein, legte ein, hat eingelegt",
+      "examples": [
+        {
+          "de": "Der Bescheid ist falsch, da würde ich *Einspruch einlegen*.",
+          "en": "The notice is wrong, I'd lodge an objection."
+        },
+        {
+          "de": "Gegen den Steuerbescheid kann innerhalb eines Monats *Einspruch eingelegt* werden.",
+          "en": "An objection to the tax assessment may be lodged within one month."
+        }
+      ],
+      "note": "Against sth.: gegen etw. (Akk.)."
+    },
+    {
+      "de": "einen Nachweis erbringen",
+      "en": "to provide proof",
+      "forms": "erbringt, erbrachte, hat erbracht",
+      "examples": [
+        {
+          "de": "Für den Rabatt musst du *einen Nachweis erbringen*, dass du studierst.",
+          "en": "To get the discount you have to provide proof that you're a student."
+        },
+        {
+          "de": "Der *Nachweis* über die Deutschkenntnisse ist vor der Einbürgerung *zu erbringen*.",
+          "en": "Proof of German language skills must be provided before naturalisation."
+        }
+      ],
+      "note": "Official language. In speech: etw. nachweisen."
+    },
+    {
+      "de": "sich an jdn. wenden",
+      "en": "to contact sb.; to turn to sb.",
+      "forms": "wendet, wandte/wendete, hat gewandt/gewendet",
+      "examples": [
+        {
+          "de": "*Wende dich* am besten direkt *an* die Personalabteilung.",
+          "en": "It's best to contact HR directly."
+        },
+        {
+          "de": "Bei Fragen *wenden* Sie *sich* bitte *an* unseren Kundenservice.",
+          "en": "If you have any questions, please contact our customer service."
+        }
+      ],
+      "note": "an takes the accusative."
+    },
+    {
+      "de": "etw. nachreichen",
+      "en": "to hand sth. in later",
+      "forms": "reicht nach, reichte nach, hat nachgereicht",
+      "examples": [
+        {
+          "de": "Das Foto fehlt noch, aber ich kann es *nachreichen*.",
+          "en": "The photo is still missing, but I can hand it in later."
+        },
+        {
+          "de": "Fehlende Unterlagen können bis Monatsende *nachgereicht* werden.",
+          "en": "Missing documents may be submitted by the end of the month."
+        }
+      ],
+      "note": "nach- adds the idea of later or afterwards."
+    },
+    {
+      "de": "die Bearbeitungszeit, die Bearbeitungszeiten",
+      "en": "processing time",
+      "examples": [
+        {
+          "de": "Bei einer *Bearbeitungszeit* von acht Wochen wird das knapp.",
+          "en": "With a processing time of eight weeks, that's going to be tight."
+        },
+        {
+          "de": "Die *Bearbeitungszeit* beträgt derzeit etwa sechs Wochen.",
+          "en": "The processing time is currently around six weeks."
+        }
+      ]
+    },
+    {
+      "de": "jdm. etw. mitteilen",
+      "en": "to inform sb. of sth.",
+      "forms": "teilt mit, teilte mit, hat mitgeteilt",
+      "examples": [
+        {
+          "de": "Mir hat niemand *mitgeteilt*, dass das Amt heute zu ist.",
+          "en": "Nobody informed me that the office is closed today."
+        },
+        {
+          "de": "Änderungen der Adresse sind der Behörde unverzüglich *mitzuteilen*.",
+          "en": "The authority must be informed of changes of address without delay."
+        }
+      ],
+      "note": "More formal than sagen."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "title": "Argumentieren und Schreiben",
+  "titleEn": "Arguing and writing",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "im Großen und Ganzen",
+      "en": "by and large; on the whole",
+      "examples": [
+        {
+          "de": "*Im Großen und Ganzen* war der Urlaub echt schön.",
+          "en": "On the whole the holiday was really nice."
+        },
+        {
+          "de": "*Im Großen und Ganzen* hat sich das neue System bewährt.",
+          "en": "By and large, the new system has proved its worth."
+        }
+      ],
+      "note": "Both words take a capital."
+    },
+    {
+      "de": "in Bezug auf etw.",
+      "en": "with regard to sth.",
+      "examples": [
+        {
+          "de": "*In Bezug auf* Essen bin ich ziemlich unkompliziert.",
+          "en": "When it comes to food, I'm pretty easy-going."
+        },
+        {
+          "de": "*In Bezug auf* den Datenschutz bestehen weiterhin Bedenken.",
+          "en": "There are still concerns with regard to data protection."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "ein Beispiel anführen",
+      "en": "to give an example; to cite an example",
+      "forms": "führt an, führte an, hat angeführt",
+      "examples": [
+        {
+          "de": "Kannst du dafür mal *ein* konkretes *Beispiel anführen*?",
+          "en": "Can you give a concrete example of that?"
+        },
+        {
+          "de": "Die Autorin *führt* mehrere *Beispiele* aus der Praxis *an*.",
+          "en": "The author cites several practical examples."
+        }
+      ]
+    },
+    {
+      "de": "im Hinblick auf etw.",
+      "en": "in view of sth.; with a view to sth.",
+      "examples": [
+        {
+          "de": "*Im Hinblick auf* den Winter sollten wir die Fenster abdichten.",
+          "en": "With winter coming, we should seal the windows."
+        },
+        {
+          "de": "*Im Hinblick auf* die steigenden Kosten wurde das Budget angepasst.",
+          "en": "In view of rising costs, the budget was adjusted."
+        }
+      ],
+      "note": "Formal. auf takes the accusative."
+    },
+    {
+      "de": "die Auffassung vertreten, dass …",
+      "en": "to take the view that …",
+      "forms": "vertritt, vertrat, hat vertreten",
+      "examples": [
+        {
+          "de": "Mein Vater *vertritt die Auffassung, dass* früher alles besser war.",
+          "en": "My father takes the view that everything used to be better."
+        },
+        {
+          "de": "Das Gericht *vertrat die Auffassung, dass* die Klausel unwirksam sei.",
+          "en": "The court took the view that the clause was invalid."
+        }
+      ],
+      "note": "Reported views often use the subjunctive: … unwirksam sei."
+    },
+    {
+      "de": "zusammenfassend lässt sich sagen",
+      "en": "in summary, it can be said",
+      "examples": [
+        {
+          "de": "*Zusammenfassend lässt sich sagen*: Der Abend war ein voller Erfolg.",
+          "en": "To sum up: the evening was a complete success."
+        },
+        {
+          "de": "*Zusammenfassend lässt sich sagen*, dass die Vorteile überwiegen.",
+          "en": "In summary, it can be said that the advantages outweigh the disadvantages."
+        }
+      ],
+      "note": "A reliable opening for the last paragraph of an essay."
+    },
+    {
+      "de": "für etw. sprechen",
+      "en": "to speak in favour of sth.; to suggest sth.",
+      "forms": "spricht, sprach, hat gesprochen",
+      "examples": [
+        {
+          "de": "Was *spricht* denn *dafür*, jetzt schon umzuziehen?",
+          "en": "What are the arguments for moving now?"
+        },
+        {
+          "de": "Mehrere Gründe *sprechen für* eine längere Schulzeit.",
+          "en": "There are several reasons in favour of longer schooling."
+        }
+      ],
+      "note": "The opposite: gegen etw. sprechen. Was spricht dagegen?"
+    },
+    {
+      "de": "in erster Linie",
+      "en": "primarily; first and foremost",
+      "examples": [
+        {
+          "de": "Mir geht es *in erster Linie* um den Spaß.",
+          "en": "For me it's first and foremost about having fun."
+        },
+        {
+          "de": "Das Angebot richtet sich *in erster Linie* an Familien.",
+          "en": "The offer is aimed primarily at families."
+        }
+      ]
+    },
+    {
+      "de": "aus etw. Schlüsse ziehen",
+      "en": "to draw conclusions from sth.",
+      "forms": "zieht, zog, hat gezogen",
+      "examples": [
+        {
+          "de": "*Zieh* keine voreiligen *Schlüsse*, frag ihn doch erst mal!",
+          "en": "Don't jump to conclusions, ask him first!"
+        },
+        {
+          "de": "*Aus* den Daten lassen sich noch keine *Schlüsse ziehen*.",
+          "en": "No conclusions can be drawn from the data yet."
+        }
+      ],
+      "note": "der Schluss, die Schlüsse = conclusion; also end."
+    },
+    {
+      "de": "etw. berücksichtigen",
+      "en": "to take sth. into account",
+      "examples": [
+        {
+          "de": "Hast du *berücksichtigt*, dass am Montag Feiertag ist?",
+          "en": "Have you taken into account that Monday is a public holiday?"
+        },
+        {
+          "de": "Bei der Planung wurden die Wünsche der Anwohner *berücksichtigt*.",
+          "en": "The residents' wishes were taken into account in the planning."
+        }
+      ]
+    }
+  ]
+}

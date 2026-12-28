@@ -1,0 +1,162 @@
+{
+  "title": "Lernen und Wissen",
+  "titleEn": "Learning and knowledge",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "sich etw. aneignen",
+      "en": "to acquire sth. (knowledge, a skill)",
+      "forms": "eignet an, eignete an, hat angeeignet",
+      "examples": [
+        {
+          "de": "Das Programmieren habe ich *mir* selbst *angeeignet*.",
+          "en": "I taught myself to program."
+        },
+        {
+          "de": "In dem Kurs *eignen sich* die Teilnehmenden solide Grundkenntnisse *an*.",
+          "en": "In the course, participants acquire a solid grounding."
+        }
+      ],
+      "note": "sich is dative."
+    },
+    {
+      "de": "sich etw. merken",
+      "en": "to remember sth.; to make a mental note of sth.",
+      "examples": [
+        {
+          "de": "Ich kann *mir* einfach keine Namen *merken*.",
+          "en": "I just can't remember names."
+        },
+        {
+          "de": "Wörter *merkt* man *sich* leichter, wenn man sie im Satz lernt.",
+          "en": "Words are easier to remember if you learn them in a sentence."
+        }
+      ],
+      "note": "merken = put into memory. sich erinnern = call back from memory."
+    },
+    {
+      "de": "sich mit etw. beschäftigen",
+      "en": "to deal with sth.; to spend time on sth.",
+      "examples": [
+        {
+          "de": "Zurzeit *beschäftige* ich *mich* viel *mit* gesunder Ernährung.",
+          "en": "I'm spending a lot of time on healthy eating at the moment."
+        },
+        {
+          "de": "Die Autorin *beschäftigt sich* seit Jahren *mit* der Geschichte Berlins.",
+          "en": "The author has been working on the history of Berlin for years."
+        }
+      ]
+    },
+    {
+      "de": "sich in etw. vertiefen",
+      "en": "to become absorbed in sth.",
+      "examples": [
+        {
+          "de": "Er war so *in* sein Buch *vertieft*, dass er mich nicht gehört hat.",
+          "en": "He was so absorbed in his book that he didn't hear me."
+        },
+        {
+          "de": "Studierende können *sich* im Master *in* ein Spezialgebiet *vertiefen*.",
+          "en": "In the master's programme, students can explore a specialist field in depth."
+        }
+      ],
+      "note": "in takes the accusative."
+    },
+    {
+      "de": "den Faden verlieren",
+      "en": "to lose one's train of thought",
+      "forms": "verliert, verlor, hat verloren",
+      "examples": [
+        {
+          "de": "Moment, jetzt habe ich *den Faden verloren*. Wo war ich?",
+          "en": "Wait, I've lost my train of thought. Where was I?"
+        },
+        {
+          "de": "Mitten in der Rede *verlor* der Kanzler kurz *den Faden*.",
+          "en": "In the middle of the speech, the chancellor briefly lost his thread."
+        }
+      ],
+      "note": "der Faden = thread."
+    },
+    {
+      "de": "sich mit etw. auskennen",
+      "en": "to know a lot about sth.",
+      "forms": "kennt aus, kannte aus, hat ausgekannt",
+      "examples": [
+        {
+          "de": "*Kennst* du *dich mit* Computern *aus*? Meiner spinnt schon wieder.",
+          "en": "Do you know about computers? Mine's acting up again."
+        },
+        {
+          "de": "Gesucht wird jemand, der *sich mit* dem Steuerrecht *auskennt*.",
+          "en": "We are looking for someone who knows their way around tax law."
+        }
+      ],
+      "note": "For places use in: Ich kenne mich in Bonn aus."
+    },
+    {
+      "de": "jdm. auf der Zunge liegen",
+      "en": "to be on the tip of sb.'s tongue",
+      "forms": "liegt, lag, hat gelegen",
+      "examples": [
+        {
+          "de": "Wie heißt der noch mal? Der Name *liegt* mir *auf der Zunge*.",
+          "en": "What's his name again? It's on the tip of my tongue."
+        },
+        {
+          "de": "Die richtige Antwort *lag* der Kandidatin bereits *auf der Zunge*.",
+          "en": "The contestant already had the right answer on the tip of her tongue."
+        }
+      ]
+    },
+    {
+      "de": "etw. in Erfahrung bringen",
+      "en": "to find sth. out",
+      "forms": "bringt, brachte, hat gebracht",
+      "examples": [
+        {
+          "de": "Kannst du *in Erfahrung bringen*, wann der Chef wiederkommt?",
+          "en": "Can you find out when the boss is coming back?"
+        },
+        {
+          "de": "Näheres war bis Redaktionsschluss nicht *in Erfahrung zu bringen*.",
+          "en": "No further details could be obtained by press time."
+        }
+      ],
+      "note": "Formal for herausfinden."
+    },
+    {
+      "de": "durch eine Prüfung fallen",
+      "en": "to fail an exam",
+      "forms": "fällt, fiel, ist gefallen",
+      "examples": [
+        {
+          "de": "Ich bin zweimal *durch die* Fahrprüfung *gefallen*.",
+          "en": "I failed my driving test twice."
+        },
+        {
+          "de": "Fast ein Drittel der Studierenden *fällt durch die* erste *Prüfung*.",
+          "en": "Almost a third of students fail the first exam."
+        }
+      ],
+      "note": "Also durchfallen: Ich bin durchgefallen."
+    },
+    {
+      "de": "jdm. etw. beibringen",
+      "en": "to teach sb. sth.; to break sth. to sb.",
+      "forms": "bringt bei, brachte bei, hat beigebracht",
+      "examples": [
+        {
+          "de": "Mein Opa hat mir das Schwimmen *beigebracht*.",
+          "en": "My grandpa taught me to swim."
+        },
+        {
+          "de": "Programmieren sollte Kindern schon in der Grundschule *beigebracht* werden.",
+          "en": "Children should be taught programming as early as primary school."
+        }
+      ],
+      "note": "Also for bad news: Wie bringe ich ihr das bei?"
+    }
+  ]
+}

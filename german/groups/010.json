@@ -1,0 +1,157 @@
+{
+  "title": "Im Büro",
+  "titleEn": "At the office",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "Feierabend machen",
+      "en": "to finish work for the day",
+      "examples": [
+        {
+          "de": "Ich *mache* heute früher *Feierabend*, die Sonne scheint.",
+          "en": "I'm finishing work early today, the sun is shining."
+        },
+        {
+          "de": "Am Freitag *machen* viele Beschäftigte schon am Mittag *Feierabend*.",
+          "en": "On Fridays, many employees finish work as early as midday."
+        }
+      ],
+      "note": "der Feierabend is the free time after work."
+    },
+    {
+      "de": "Überstunden machen",
+      "en": "to work overtime",
+      "examples": [
+        {
+          "de": "Diese Woche habe ich schon wieder acht *Überstunden gemacht*.",
+          "en": "I've worked eight hours of overtime again this week."
+        },
+        {
+          "de": "Pflegekräfte *machen* besonders häufig *Überstunden*.",
+          "en": "Nursing and care staff work overtime particularly often."
+        }
+      ],
+      "note": "Taking time off for it: Überstunden abbauen."
+    },
+    {
+      "de": "sich um etw. kümmern",
+      "en": "to take care of sth.",
+      "examples": [
+        {
+          "de": "*Kümmerst* du *dich um* die Getränke? Ich mache den Salat.",
+          "en": "Will you take care of the drinks? I'll make the salad."
+        },
+        {
+          "de": "Eine externe Firma *kümmert sich um* die Wartung der Server.",
+          "en": "An external company takes care of maintaining the servers."
+        }
+      ],
+      "note": "um takes the accusative. Also for people: sich um die Kinder kümmern."
+    },
+    {
+      "de": "etw. erledigen",
+      "en": "to get sth. done; to deal with sth.",
+      "examples": [
+        {
+          "de": "Ich muss noch schnell ein paar Sachen *erledigen*.",
+          "en": "I still have to get a few things done quickly."
+        },
+        {
+          "de": "Viele Behördengänge lassen sich inzwischen bequem online *erledigen*.",
+          "en": "Many dealings with the authorities can now be handled conveniently online."
+        }
+      ],
+      "note": "Hat sich erledigt! = Never mind, it's sorted."
+    },
+    {
+      "de": "für jdn. einspringen",
+      "en": "to stand in for sb.",
+      "forms": "springt ein, sprang ein, ist eingesprungen",
+      "examples": [
+        {
+          "de": "Kannst du morgen *für* mich *einspringen*? Ich bin krank.",
+          "en": "Can you stand in for me tomorrow? I'm ill."
+        },
+        {
+          "de": "Kurzfristig *sprang* eine Kollegin *für* den erkrankten Moderator *ein*.",
+          "en": "At short notice, a colleague stood in for the presenter, who was ill."
+        }
+      ]
+    },
+    {
+      "de": "viel um die Ohren haben",
+      "en": "to have a lot on one's plate",
+      "examples": [
+        {
+          "de": "Sorry für die späte Antwort, ich *hab* gerade *viel um die Ohren*.",
+          "en": "Sorry for the late reply, I've got a lot on my plate right now."
+        },
+        {
+          "de": "Kurz vor dem Jahresende *haben* Steuerberater besonders *viel um die Ohren*.",
+          "en": "Tax advisers have an awful lot on just before the end of the year."
+        }
+      ],
+      "note": "Colloquial."
+    },
+    {
+      "de": "sich krankmelden",
+      "en": "to call in sick",
+      "forms": "meldet krank, meldete krank, hat krankgemeldet",
+      "examples": [
+        {
+          "de": "Ich habe Fieber, ich *melde mich* heute *krank*.",
+          "en": "I've got a temperature, I'm calling in sick today."
+        },
+        {
+          "de": "Wer *sich krankmeldet*, sollte dies vor Arbeitsbeginn tun.",
+          "en": "Anyone calling in sick should do so before the start of work."
+        }
+      ],
+      "note": "You do this yourself. The doctor's part is krankschreiben."
+    },
+    {
+      "de": "für etw. zuständig sein",
+      "en": "to be responsible for sth.; to be in charge of sth.",
+      "examples": [
+        {
+          "de": "Wer *ist* hier eigentlich *für* den Drucker *zuständig*?",
+          "en": "Who's actually in charge of the printer here?"
+        },
+        {
+          "de": "*Für* Baugenehmigungen *ist* das Bauamt der Stadt *zuständig*.",
+          "en": "The city's planning office is responsible for building permits."
+        }
+      ],
+      "note": "About whose job it is. verantwortlich is about who is accountable."
+    },
+    {
+      "de": "jdm. über die Schulter schauen",
+      "en": "to look over sb.'s shoulder; to watch sb. work",
+      "examples": [
+        {
+          "de": "Ich kann nicht arbeiten, wenn mir jemand *über die Schulter schaut*.",
+          "en": "I can't work when someone's looking over my shoulder."
+        },
+        {
+          "de": "Am Tag der offenen Tür darf man den Handwerkern *über die Schulter schauen*.",
+          "en": "On the open day, visitors may watch the craftspeople at work."
+        }
+      ],
+      "note": "Can be annoying or a friendly way to learn."
+    },
+    {
+      "de": "Hand in Hand arbeiten",
+      "en": "to work closely together",
+      "examples": [
+        {
+          "de": "Wenn alle *Hand in Hand arbeiten*, sind wir in einer Stunde fertig.",
+          "en": "If everyone works together, we'll be done in an hour."
+        },
+        {
+          "de": "Polizei und Feuerwehr *arbeiteten* beim Einsatz *Hand in Hand*.",
+          "en": "Police and fire services worked hand in hand during the operation."
+        }
+      ]
+    }
+  ]
+}

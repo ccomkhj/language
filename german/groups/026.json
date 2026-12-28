@@ -1,0 +1,160 @@
+{
+  "title": "Ursache und Folge",
+  "titleEn": "Cause and effect",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "aufgrund + Gen.",
+      "en": "because of; due to",
+      "examples": [
+        {
+          "de": "*Aufgrund* des schlechten Wetters bleiben wir heute lieber drinnen.",
+          "en": "Because of the bad weather we'd rather stay in today."
+        },
+        {
+          "de": "*Aufgrund* der hohen Nachfrage kommt es zu Lieferverzögerungen.",
+          "en": "Due to high demand, there are delays in delivery."
+        }
+      ],
+      "note": "Before a noun with no article or adjective use von: aufgrund von Bauarbeiten."
+    },
+    {
+      "de": "etw. zur Folge haben",
+      "en": "to result in sth.",
+      "examples": [
+        {
+          "de": "Zu wenig Schlaf *hat* bei mir sofort Kopfschmerzen *zur Folge*.",
+          "en": "Too little sleep gives me a headache straight away."
+        },
+        {
+          "de": "Der Streik *hatte* zahlreiche Zugausfälle *zur Folge*.",
+          "en": "The strike resulted in numerous train cancellations."
+        }
+      ],
+      "note": "The result is the object: Das hat Probleme zur Folge."
+    },
+    {
+      "de": "zu etw. führen",
+      "en": "to lead to sth.",
+      "examples": [
+        {
+          "de": "Das *führt* doch *zu* nichts, lass uns morgen weiterreden.",
+          "en": "This is leading nowhere, let's carry on talking tomorrow."
+        },
+        {
+          "de": "Übermäßiger Stress kann *zu* gesundheitlichen Problemen *führen*.",
+          "en": "Excessive stress can lead to health problems."
+        }
+      ],
+      "note": "With a clause: Das führt dazu, dass …"
+    },
+    {
+      "de": "infolgedessen",
+      "en": "as a result; consequently",
+      "examples": [
+        {
+          "de": "Ich hatte den Wecker nicht gehört und *infolgedessen* den Bus verpasst.",
+          "en": "I hadn't heard the alarm and as a result I missed the bus."
+        },
+        {
+          "de": "Die Zinsen stiegen; *infolgedessen* wurden weniger Häuser gebaut.",
+          "en": "Interest rates rose; as a result, fewer houses were built."
+        }
+      ],
+      "note": "An adverb, so the verb follows directly. Formal."
+    },
+    {
+      "de": "sich auf etw. auswirken",
+      "en": "to affect sth.; to have an effect on sth.",
+      "forms": "wirkt aus, wirkte aus, hat ausgewirkt",
+      "examples": [
+        {
+          "de": "Der viele Kaffee *wirkt sich* langsam *auf* meinen Schlaf *aus*.",
+          "en": "All that coffee is starting to affect my sleep."
+        },
+        {
+          "de": "Der Klimawandel *wirkt sich* negativ *auf* die Landwirtschaft *aus*.",
+          "en": "Climate change has a negative effect on agriculture."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "an etw. liegen",
+      "en": "to be due to sth.; to be because of sth.",
+      "forms": "liegt, lag, hat gelegen",
+      "examples": [
+        {
+          "de": "Das Internet ist so langsam. *Liegt* das *am* WLAN?",
+          "en": "The internet is so slow. Is it the Wi-Fi?"
+        },
+        {
+          "de": "Der Umsatzrückgang *liegt* vor allem *an* der schwachen Konjunktur.",
+          "en": "The drop in sales is mainly due to the weak economy."
+        }
+      ],
+      "note": "an takes the dative. Es liegt an dir = it's up to you, or it's because of you."
+    },
+    {
+      "de": "aus diesem Grund",
+      "en": "for this reason",
+      "examples": [
+        {
+          "de": "Ich vertrage keine Milch, *aus diesem Grund* trinke ich Hafermilch.",
+          "en": "I can't digest milk, that's why I drink oat milk."
+        },
+        {
+          "de": "*Aus diesem Grund* bitten wir Sie, die Rechnung zeitnah zu begleichen.",
+          "en": "For this reason, we ask you to settle the invoice promptly."
+        }
+      ],
+      "note": "A stronger, more formal deshalb."
+    },
+    {
+      "de": "auf etw. zurückzuführen sein",
+      "en": "to be attributable to sth.",
+      "examples": [
+        {
+          "de": "Seine schlechte Laune *ist* bestimmt *auf* den Hunger *zurückzuführen*.",
+          "en": "His bad mood is surely down to hunger."
+        },
+        {
+          "de": "Der Unfall *ist auf* menschliches Versagen *zurückzuführen*.",
+          "en": "The accident is attributable to human error."
+        }
+      ],
+      "note": "Formal, typical in reports. auf takes the accusative."
+    },
+    {
+      "de": "von etw. abhängen",
+      "en": "to depend on sth.",
+      "forms": "hängt ab, hing ab, hat abgehangen",
+      "examples": [
+        {
+          "de": "Ob wir grillen, *hängt vom* Wetter *ab*.",
+          "en": "Whether we have a barbecue depends on the weather."
+        },
+        {
+          "de": "Der Erfolg der Therapie *hängt* maßgeblich *von* der Mitarbeit *ab*.",
+          "en": "The success of the therapy depends largely on cooperation."
+        }
+      ],
+      "note": "Compare abhängig von etw. sein."
+    },
+    {
+      "de": "dank + Gen./Dat.",
+      "en": "thanks to",
+      "examples": [
+        {
+          "de": "*Dank* deiner Hilfe bin ich endlich fertig.",
+          "en": "Thanks to your help I'm finally done."
+        },
+        {
+          "de": "*Dank* moderner Technik können Krankheiten früher erkannt werden.",
+          "en": "Thanks to modern technology, diseases can be detected earlier."
+        }
+      ],
+      "note": "For good causes. For neutral or bad ones, use wegen or aufgrund."
+    }
+  ]
+}

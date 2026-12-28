@@ -1,0 +1,162 @@
+{
+  "title": "Entscheidungen",
+  "titleEn": "Making decisions",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "eine Entscheidung treffen",
+      "en": "to make a decision",
+      "forms": "trifft, traf, hat getroffen",
+      "examples": [
+        {
+          "de": "Wir müssen heute noch eine *Entscheidung treffen*, sonst ist die Wohnung weg.",
+          "en": "We have to make a decision today, or the flat will be gone."
+        },
+        {
+          "de": "Der Vorstand hat die *Entscheidung* erst nach langer Beratung *getroffen*.",
+          "en": "The board made the decision only after long deliberation."
+        }
+      ],
+      "note": "The verb is treffen, not machen."
+    },
+    {
+      "de": "sich für etw. entscheiden",
+      "en": "to decide on sth.; to choose sth.",
+      "forms": "entscheidet, entschied, hat entschieden",
+      "examples": [
+        {
+          "de": "Ich habe *mich* am Ende doch *für* das blaue Fahrrad *entschieden*.",
+          "en": "In the end I went for the blue bike after all."
+        },
+        {
+          "de": "Viele junge Menschen *entscheiden sich für* eine Ausbildung statt für ein Studium.",
+          "en": "Many young people choose vocational training over a degree."
+        }
+      ],
+      "note": "Against something: sich gegen etw. (Akk.) entscheiden."
+    },
+    {
+      "de": "hin- und hergerissen sein",
+      "en": "to be torn (between two options)",
+      "examples": [
+        {
+          "de": "Ich *bin* total *hin- und hergerissen*: Berlin oder doch lieber Hamburg?",
+          "en": "I'm completely torn: Berlin, or Hamburg after all?"
+        },
+        {
+          "de": "Viele Wähler *sind* zwischen den beiden Kandidatinnen *hin- und hergerissen*.",
+          "en": "Many voters are torn between the two candidates."
+        }
+      ]
+    },
+    {
+      "de": "es kommt darauf an",
+      "en": "it depends",
+      "forms": "kommt an, kam an, ist angekommen",
+      "examples": [
+        {
+          "de": "Kommst du am Samstag mit? – *Es kommt darauf an*, wie lange ich arbeiten muss.",
+          "en": "Are you coming along on Saturday? – It depends how long I have to work."
+        },
+        {
+          "de": "Ob sich der Umbau lohnt, *kommt* vor allem *auf* die Kosten *an*.",
+          "en": "Whether the conversion is worth it depends above all on the costs."
+        }
+      ],
+      "note": "es kommt auf etw. (Akk.) an. In speech often just: Kommt drauf an."
+    },
+    {
+      "de": "die Qual der Wahl haben",
+      "en": "to be spoilt for choice",
+      "examples": [
+        {
+          "de": "Bei über vierzig Eissorten *hat* man wirklich *die Qual der Wahl*.",
+          "en": "With more than forty ice cream flavours you really are spoilt for choice."
+        },
+        {
+          "de": "Wer heute einen Stromanbieter sucht, *hat die Qual der Wahl*.",
+          "en": "Anyone looking for an electricity provider today is spoilt for choice."
+        }
+      ],
+      "note": "Literally: to have the agony of choice."
+    },
+    {
+      "de": "etw. in Betracht ziehen",
+      "en": "to consider sth.; to take sth. into consideration",
+      "forms": "zieht, zog, hat gezogen",
+      "examples": [
+        {
+          "de": "Hast du schon mal *in Betracht gezogen*, einfach weniger zu arbeiten?",
+          "en": "Have you ever considered simply working less?"
+        },
+        {
+          "de": "Die Stadt *zieht* auch einen Neubau der Schule *in Betracht*.",
+          "en": "The city is also considering building a new school."
+        }
+      ],
+      "note": "More formal than an etw. (Akk.) denken."
+    },
+    {
+      "de": "eine Nacht über etw. schlafen",
+      "en": "to sleep on sth.",
+      "forms": "schläft, schlief, hat geschlafen",
+      "examples": [
+        {
+          "de": "Ich sage dir morgen Bescheid, ich muss erst *eine Nacht darüber schlafen*.",
+          "en": "I'll let you know tomorrow, I have to sleep on it first."
+        },
+        {
+          "de": "Vor größeren Anschaffungen empfiehlt es sich, *eine Nacht darüber zu schlafen*.",
+          "en": "Before making larger purchases, it is advisable to sleep on it."
+        }
+      ],
+      "note": "über takes the accusative here: über die Sache, darüber."
+    },
+    {
+      "de": "sich etw. gut überlegen",
+      "en": "to think sth. over carefully",
+      "examples": [
+        {
+          "de": "*Überleg dir* das *gut*, so ein Hund macht richtig viel Arbeit.",
+          "en": "Think it over carefully, a dog like that is a lot of work."
+        },
+        {
+          "de": "Einen Wechsel der Krankenkasse sollte man *sich gut überlegen*.",
+          "en": "One should think carefully about switching health insurers."
+        }
+      ],
+      "note": "sich is dative: Ich überlege mir das."
+    },
+    {
+      "de": "auf Nummer sicher gehen",
+      "en": "to play it safe",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Nimm lieber einen Schirm mit, dann *gehst* du *auf Nummer sicher*.",
+          "en": "Better take an umbrella, then you're on the safe side."
+        },
+        {
+          "de": "Um *auf Nummer sicher zu gehen*, ließ die Firma das Gerät erneut prüfen.",
+          "en": "To play it safe, the company had the device tested again."
+        }
+      ]
+    },
+    {
+      "de": "sich auf etw. festlegen",
+      "en": "to commit to sth.; to pin oneself down",
+      "forms": "legt fest, legte fest, hat festgelegt",
+      "examples": [
+        {
+          "de": "Ich will *mich* noch nicht *auf* einen Termin *festlegen*.",
+          "en": "I don't want to commit to a date yet."
+        },
+        {
+          "de": "Die Ministerin wollte *sich* nicht *auf* einen genauen Zeitplan *festlegen*.",
+          "en": "The minister did not want to commit to a precise timetable."
+        }
+      ],
+      "note": "auf takes the accusative."
+    }
+  ]
+}

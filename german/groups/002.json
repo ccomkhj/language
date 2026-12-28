@@ -1,0 +1,160 @@
+{
+  "title": "Meinung sagen",
+  "titleEn": "Giving your opinion",
+  "level": "B1",
+  "expressions": [
+    {
+      "de": "meiner Meinung nach",
+      "en": "in my opinion",
+      "examples": [
+        {
+          "de": "*Meiner Meinung nach* ist der Film viel zu lang.",
+          "en": "In my opinion the film is far too long."
+        },
+        {
+          "de": "*Meiner Meinung nach* sollte der öffentliche Nahverkehr stärker gefördert werden.",
+          "en": "In my opinion, public transport should receive more support."
+        }
+      ],
+      "note": "nach comes last, and the verb follows directly: Meiner Meinung nach ist …"
+    },
+    {
+      "de": "der Meinung sein, dass …",
+      "en": "to be of the opinion that …",
+      "examples": [
+        {
+          "de": "Ich *bin der Meinung, dass* wir uns erst einmal ausruhen sollten.",
+          "en": "I think we should have a rest first."
+        },
+        {
+          "de": "Viele Fachleute *sind der Meinung, dass* die Reform zu spät kommt.",
+          "en": "Many experts are of the opinion that the reform comes too late."
+        }
+      ],
+      "note": "der Meinung is genitive, so there is no preposition."
+    },
+    {
+      "de": "jdn./etw. für etw. halten",
+      "en": "to consider sb./sth. to be sth.",
+      "forms": "hält, hielt, hat gehalten",
+      "examples": [
+        {
+          "de": "Ich *halte* das ehrlich gesagt *für* keine gute Idee.",
+          "en": "To be honest, I don't think that's a good idea."
+        },
+        {
+          "de": "Kritiker *halten* das geplante Gesetz *für* überflüssig.",
+          "en": "Critics consider the planned law unnecessary."
+        }
+      ],
+      "note": "Not to be confused with halten von: Was hältst du davon?"
+    },
+    {
+      "de": "den Eindruck haben, dass …",
+      "en": "to have the impression that …",
+      "examples": [
+        {
+          "de": "Ich *habe den Eindruck, dass* er uns gar nicht zuhört.",
+          "en": "I get the impression that he isn't listening to us at all."
+        },
+        {
+          "de": "Besucher *hatten den Eindruck, dass* die Ausstellung noch nicht fertig war.",
+          "en": "Visitors had the impression that the exhibition was not finished yet."
+        }
+      ]
+    },
+    {
+      "de": "offen gestanden",
+      "en": "to be frank; frankly",
+      "examples": [
+        {
+          "de": "*Offen gestanden* habe ich das Buch nie zu Ende gelesen.",
+          "en": "Frankly, I never finished the book."
+        },
+        {
+          "de": "Das Ergebnis hat uns, *offen gestanden*, selbst überrascht.",
+          "en": "To be frank, the result surprised us as well."
+        }
+      ],
+      "note": "A little more formal than ehrlich gesagt."
+    },
+    {
+      "de": "was mich betrifft",
+      "en": "as far as I'm concerned; as for me",
+      "forms": "betrifft, betraf, hat betroffen",
+      "examples": [
+        {
+          "de": "*Was mich betrifft*, können wir sofort losfahren.",
+          "en": "As far as I'm concerned, we can leave right away."
+        },
+        {
+          "de": "*Was* die Finanzierung *betrifft*, sind noch viele Fragen offen.",
+          "en": "As far as the funding is concerned, many questions are still open."
+        }
+      ],
+      "note": "Works with any topic: was die Kosten betrifft."
+    },
+    {
+      "de": "davon ausgehen, dass …",
+      "en": "to assume that …",
+      "forms": "geht aus, ging aus, ist ausgegangen",
+      "examples": [
+        {
+          "de": "Ich *gehe davon aus, dass* du am Freitag auch kommst.",
+          "en": "I assume you're coming on Friday as well."
+        },
+        {
+          "de": "Die Polizei *geht davon aus, dass* das Feuer absichtlich gelegt wurde.",
+          "en": "The police assume that the fire was started deliberately."
+        }
+      ],
+      "note": "Very common in news reports and at work."
+    },
+    {
+      "de": "zu etw. Stellung nehmen",
+      "en": "to comment on sth.; to state one's position on sth.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Kannst du bitte kurz *zu* den Vorwürfen *Stellung nehmen*?",
+          "en": "Could you briefly comment on the accusations, please?"
+        },
+        {
+          "de": "Das Unternehmen wollte *zu* dem Vorfall nicht *Stellung nehmen*.",
+          "en": "The company did not wish to comment on the incident."
+        }
+      ],
+      "note": "zu takes the dative."
+    },
+    {
+      "de": "aus meiner Sicht",
+      "en": "from my point of view",
+      "examples": [
+        {
+          "de": "*Aus meiner Sicht* hast du alles richtig gemacht.",
+          "en": "From my point of view you did everything right."
+        },
+        {
+          "de": "*Aus Sicht* der Verbraucher sind die neuen Regeln ein Fortschritt.",
+          "en": "From the consumers' point of view, the new rules are a step forward."
+        }
+      ],
+      "note": "Before a genitive the article is optional: aus (der) Sicht der Eltern."
+    },
+    {
+      "de": "soviel ich weiß",
+      "en": "as far as I know",
+      "examples": [
+        {
+          "de": "*Soviel ich weiß*, hat der Laden montags geschlossen.",
+          "en": "As far as I know, the shop is closed on Mondays."
+        },
+        {
+          "de": "*Soviel* wir *wissen*, liegt bisher keine Genehmigung vor.",
+          "en": "As far as we know, no permit has been issued so far."
+        }
+      ],
+      "note": "Also soweit ich weiß. The verb goes to the end of this clause."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "title": "Wohnen",
+  "titleEn": "Home and housing",
+  "level": "B1–B2",
+  "expressions": [
+    {
+      "de": "zur Miete wohnen",
+      "en": "to rent; to live in rented accommodation",
+      "examples": [
+        {
+          "de": "Wir *wohnen* immer noch *zur Miete*, kaufen ist zu teuer.",
+          "en": "We're still renting, buying is too expensive."
+        },
+        {
+          "de": "Mehr als die Hälfte der Deutschen *wohnt zur Miete*.",
+          "en": "More than half of all Germans live in rented accommodation."
+        }
+      ]
+    },
+    {
+      "de": "mit jdm. zusammenziehen",
+      "en": "to move in with sb.",
+      "forms": "zieht zusammen, zog zusammen, ist zusammengezogen",
+      "examples": [
+        {
+          "de": "Nächsten Monat *ziehe* ich *mit* meiner Freundin *zusammen*.",
+          "en": "I'm moving in with my girlfriend next month."
+        },
+        {
+          "de": "Paare *ziehen* heute oft *zusammen*, lange bevor sie heiraten.",
+          "en": "Couples today often move in together long before they marry."
+        }
+      ]
+    },
+    {
+      "de": "die Nebenkosten (Pl.)",
+      "en": "additional costs; utilities (on top of rent)",
+      "examples": [
+        {
+          "de": "Sind die *Nebenkosten* in der Miete schon drin?",
+          "en": "Are utilities already included in the rent?"
+        },
+        {
+          "de": "Die *Nebenkosten* sind im vergangenen Jahr deutlich gestiegen.",
+          "en": "Additional housing costs rose considerably last year."
+        }
+      ],
+      "note": "Kaltmiete is without them, Warmmiete includes them."
+    },
+    {
+      "de": "einen Vertrag abschließen",
+      "en": "to sign a contract; to enter into a contract",
+      "forms": "schließt ab, schloss ab, hat abgeschlossen",
+      "examples": [
+        {
+          "de": "Lies alles genau, bevor du *den Vertrag abschließt*.",
+          "en": "Read everything carefully before you sign the contract."
+        },
+        {
+          "de": "Der Mietvertrag wird auf unbestimmte Zeit *abgeschlossen*.",
+          "en": "The tenancy agreement is concluded for an indefinite period."
+        }
+      ],
+      "note": "Also for insurance: eine Versicherung abschließen."
+    },
+    {
+      "de": "sich einleben",
+      "en": "to settle in",
+      "forms": "lebt ein, lebte ein, hat eingelebt",
+      "examples": [
+        {
+          "de": "Hast du *dich* in Köln schon gut *eingelebt*?",
+          "en": "Have you settled in well in Cologne yet?"
+        },
+        {
+          "de": "Neue Mitarbeitende brauchen Zeit, um *sich einzuleben*.",
+          "en": "New employees need time to settle in."
+        }
+      ]
+    },
+    {
+      "de": "auf jdn./etw. Rücksicht nehmen",
+      "en": "to be considerate of sb./sth.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "*Nehmt* bitte *Rücksicht auf* die Nachbarn und macht die Musik leiser.",
+          "en": "Please be considerate of the neighbours and turn the music down."
+        },
+        {
+          "de": "Autofahrer müssen besonders *auf* Kinder *Rücksicht nehmen*.",
+          "en": "Drivers must be particularly considerate of children."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "etw. reparieren lassen",
+      "en": "to have sth. repaired",
+      "forms": "lässt, ließ, hat reparieren lassen",
+      "examples": [
+        {
+          "de": "Ich muss endlich die Heizung *reparieren lassen*.",
+          "en": "I finally have to get the heating repaired."
+        },
+        {
+          "de": "Der Vermieter ist verpflichtet, den Aufzug *reparieren zu lassen*.",
+          "en": "The landlord is obliged to have the lift repaired."
+        }
+      ],
+      "note": "lassen + infinitive: someone else does the work."
+    },
+    {
+      "de": "die Kaution, die Kautionen",
+      "en": "(security) deposit",
+      "examples": [
+        {
+          "de": "Wann bekomme ich eigentlich meine *Kaution* zurück?",
+          "en": "When do I actually get my deposit back?"
+        },
+        {
+          "de": "Die *Kaution* darf höchstens drei Monatsmieten betragen.",
+          "en": "The deposit may not exceed three months' rent."
+        }
+      ],
+      "note": "For a bottle or a cup the word is das Pfand."
+    },
+    {
+      "de": "den Müll trennen",
+      "en": "to separate one's rubbish; to sort waste",
+      "examples": [
+        {
+          "de": "In Deutschland *trennt* man *den Müll* wirklich sehr genau.",
+          "en": "In Germany people really do sort their rubbish very carefully."
+        },
+        {
+          "de": "Alle Mieter sind verpflichtet, *den Müll zu trennen*.",
+          "en": "All tenants are required to separate their waste."
+        }
+      ]
+    },
+    {
+      "de": "ein Dach über dem Kopf haben",
+      "en": "to have a roof over one's head",
+      "examples": [
+        {
+          "de": "Hauptsache, wir *haben* heute Nacht *ein Dach über dem Kopf*.",
+          "en": "The main thing is that we have a roof over our heads tonight."
+        },
+        {
+          "de": "Nach dem Erdbeben *haben* Tausende kein *Dach* mehr *über dem Kopf*.",
+          "en": "After the earthquake, thousands no longer have a roof over their heads."
+        }
+      ]
+    }
+  ]
+}

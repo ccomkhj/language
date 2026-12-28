@@ -1,0 +1,160 @@
+{
+  "title": "Politik und Gesellschaft",
+  "titleEn": "Politics and society",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "sich für jdn./etw. einsetzen",
+      "en": "to stand up for sb./sth.; to campaign for sth.",
+      "forms": "setzt ein, setzte ein, hat eingesetzt",
+      "examples": [
+        {
+          "de": "Danke, dass du *dich* so *für* mich *eingesetzt* hast.",
+          "en": "Thank you for standing up for me like that."
+        },
+        {
+          "de": "Der Verein *setzt sich für* die Rechte von Geflüchteten *ein*.",
+          "en": "The association campaigns for the rights of refugees."
+        }
+      ],
+      "note": "für takes the accusative."
+    },
+    {
+      "de": "ein Gesetz verabschieden",
+      "en": "to pass a law",
+      "examples": [
+        {
+          "de": "Haben die *das Gesetz* jetzt eigentlich *verabschiedet* oder nicht?",
+          "en": "So have they actually passed the law now or not?"
+        },
+        {
+          "de": "Der Bundestag *verabschiedete das Gesetz* mit großer Mehrheit.",
+          "en": "The Bundestag passed the law by a large majority."
+        }
+      ],
+      "note": "sich verabschieden means to say goodbye."
+    },
+    {
+      "de": "in Kraft treten",
+      "en": "to come into force",
+      "forms": "tritt, trat, ist getreten",
+      "examples": [
+        {
+          "de": "Wann *tritt* die neue Regel eigentlich *in Kraft*?",
+          "en": "When does the new rule actually come into force?"
+        },
+        {
+          "de": "Die Verordnung *tritt* am ersten Januar *in Kraft*.",
+          "en": "The regulation comes into force on the first of January."
+        }
+      ],
+      "note": "The opposite is außer Kraft treten."
+    },
+    {
+      "de": "Maßnahmen ergreifen",
+      "en": "to take measures",
+      "forms": "ergreift, ergriff, hat ergriffen",
+      "examples": [
+        {
+          "de": "Wenn das so weitergeht, müssen wir *Maßnahmen ergreifen*.",
+          "en": "If this goes on, we'll have to take action."
+        },
+        {
+          "de": "Die Regierung hat *Maßnahmen* gegen die Inflation *ergriffen*.",
+          "en": "The government has taken measures against inflation."
+        }
+      ]
+    },
+    {
+      "de": "Widerstand leisten",
+      "en": "to put up resistance",
+      "examples": [
+        {
+          "de": "Mein Sohn *leistet* jeden Abend *Widerstand* beim Zähneputzen.",
+          "en": "My son puts up resistance to brushing his teeth every evening."
+        },
+        {
+          "de": "Die Anwohner *leisten Widerstand* gegen den Ausbau des Flughafens.",
+          "en": "Residents are resisting the airport's expansion."
+        }
+      ],
+      "note": "Against sth.: gegen etw. (Akk.)."
+    },
+    {
+      "de": "etw. in Kauf nehmen",
+      "en": "to accept sth. (as an unwelcome side effect)",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Für die ruhige Lage *nehme* ich den langen Arbeitsweg gern *in Kauf*.",
+          "en": "I'm happy to put up with the long commute for the quiet location."
+        },
+        {
+          "de": "Das Unternehmen *nahm* Umweltschäden bewusst *in Kauf*.",
+          "en": "The company knowingly accepted environmental damage."
+        }
+      ]
+    },
+    {
+      "de": "auf die Straße gehen",
+      "en": "to take to the streets; to protest",
+      "forms": "geht, ging, ist gegangen",
+      "examples": [
+        {
+          "de": "Am Freitag *gehen* wir wieder für das Klima *auf die Straße*.",
+          "en": "On Friday we're taking to the streets for the climate again."
+        },
+        {
+          "de": "Zehntausende *gingen* gegen die Reform *auf die Straße*.",
+          "en": "Tens of thousands took to the streets against the reform."
+        }
+      ]
+    },
+    {
+      "de": "auf etw. Einfluss nehmen",
+      "en": "to influence sth.; to exert influence on sth.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "*Auf* das Wetter können wir leider keinen *Einfluss nehmen*.",
+          "en": "Unfortunately we have no influence over the weather."
+        },
+        {
+          "de": "Lobbyisten versuchen, *Einfluss auf* die Gesetzgebung *zu nehmen*.",
+          "en": "Lobbyists try to influence legislation."
+        }
+      ],
+      "note": "auf takes the accusative. Suggests acting on purpose."
+    },
+    {
+      "de": "zur Debatte stehen",
+      "en": "to be up for discussion",
+      "forms": "steht, stand, hat gestanden",
+      "examples": [
+        {
+          "de": "Ob du aufräumst, *steht* nicht *zur Debatte*.",
+          "en": "Whether you tidy up is not up for discussion."
+        },
+        {
+          "de": "Derzeit *steht* ein Verbot von Einwegverpackungen *zur Debatte*.",
+          "en": "A ban on single-use packaging is currently under discussion."
+        }
+      ]
+    },
+    {
+      "de": "jdn. benachteiligen",
+      "en": "to put sb. at a disadvantage; to discriminate against sb.",
+      "examples": [
+        {
+          "de": "Ich fühle mich gegenüber meiner Schwester *benachteiligt*.",
+          "en": "I feel I get a worse deal than my sister."
+        },
+        {
+          "de": "Niemand darf wegen seiner Herkunft *benachteiligt* werden.",
+          "en": "No one may be discriminated against because of their origin."
+        }
+      ],
+      "note": "The opposite is jdn. bevorzugen."
+    }
+  ]
+}

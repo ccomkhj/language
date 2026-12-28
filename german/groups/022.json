@@ -1,0 +1,159 @@
+{
+  "title": "Digitales",
+  "titleEn": "Digital life",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "etw. zum Laufen bringen",
+      "en": "to get sth. working",
+      "forms": "bringt, brachte, hat gebracht",
+      "examples": [
+        {
+          "de": "Kannst du mir helfen, den Drucker *zum Laufen zu bringen*?",
+          "en": "Can you help me get the printer working?"
+        },
+        {
+          "de": "Erst nach Stunden *brachten* die Techniker das System wieder *zum Laufen*.",
+          "en": "It took hours for the technicians to get the system running again."
+        }
+      ]
+    },
+    {
+      "de": "auf dem neuesten Stand sein",
+      "en": "to be up to date",
+      "examples": [
+        {
+          "de": "*Ist* die App auf deinem Handy *auf dem neuesten Stand*?",
+          "en": "Is the app on your phone up to date?"
+        },
+        {
+          "de": "Die technische Ausstattung der Klinik *ist auf dem neuesten Stand*.",
+          "en": "The clinic's technical equipment is state of the art."
+        }
+      ]
+    },
+    {
+      "de": "abstürzen",
+      "en": "to crash",
+      "forms": "stürzt ab, stürzte ab, ist abgestürzt",
+      "examples": [
+        {
+          "de": "Mein Laptop ist schon wieder *abgestürzt*, und nichts war gespeichert.",
+          "en": "My laptop has crashed again, and nothing was saved."
+        },
+        {
+          "de": "Nach dem Update *stürzte* das Programm bei vielen Nutzern *ab*.",
+          "en": "After the update, the program crashed for many users."
+        }
+      ],
+      "note": "Used for computers and for planes."
+    },
+    {
+      "de": "auf etw. Zugriff haben",
+      "en": "to have access to sth. (data, files)",
+      "examples": [
+        {
+          "de": "Ich *habe* von zu Hause keinen *Zugriff auf* meine Dateien.",
+          "en": "I don't have access to my files from home."
+        },
+        {
+          "de": "Nur wenige Beschäftigte *haben Zugriff auf* die Kundendaten.",
+          "en": "Only a few employees have access to the customer data."
+        }
+      ],
+      "note": "For places and services, use Zugang zu."
+    },
+    {
+      "de": "sich mit etw. vertraut machen",
+      "en": "to familiarise oneself with sth.",
+      "examples": [
+        {
+          "de": "*Mach dich* erst mal *mit* dem neuen Programm *vertraut*.",
+          "en": "Familiarise yourself with the new program first."
+        },
+        {
+          "de": "Bitte *machen* Sie *sich* vorab *mit* den Sicherheitsregeln *vertraut*.",
+          "en": "Please familiarise yourself with the safety rules beforehand."
+        }
+      ]
+    },
+    {
+      "de": "etw. einrichten",
+      "en": "to set sth. up; to furnish sth.",
+      "forms": "richtet ein, richtete ein, hat eingerichtet",
+      "examples": [
+        {
+          "de": "Hilfst du mir, das neue Handy *einzurichten*?",
+          "en": "Will you help me set up the new phone?"
+        },
+        {
+          "de": "Die Stadt hat eine Hotline für Betroffene *eingerichtet*.",
+          "en": "The city has set up a hotline for those affected."
+        }
+      ],
+      "note": "Also for rooms: eine Wohnung einrichten."
+    },
+    {
+      "de": "den Geist aufgeben",
+      "en": "to give up the ghost; to stop working",
+      "forms": "gibt auf, gab auf, hat aufgegeben",
+      "examples": [
+        {
+          "de": "Meine Waschmaschine hat gestern *den Geist aufgegeben*.",
+          "en": "My washing machine gave up the ghost yesterday."
+        },
+        {
+          "de": "Ausgerechnet kurz vor dem Start *gab* der Motor *den Geist auf*.",
+          "en": "Just before the start, of all times, the engine gave up the ghost."
+        }
+      ],
+      "note": "Colloquial, for machines."
+    },
+    {
+      "de": "etw. auf dem Schirm haben",
+      "en": "to be aware of sth.; to have sth. on one's radar",
+      "examples": [
+        {
+          "de": "Oh nein, den Termin *hatte* ich überhaupt nicht *auf dem Schirm*.",
+          "en": "Oh no, I'd completely forgotten about that appointment."
+        },
+        {
+          "de": "Dieses Risiko *hatten* selbst Fachleute nicht *auf dem Schirm*.",
+          "en": "Even experts did not have this risk on their radar."
+        }
+      ],
+      "note": "Colloquial. The image is a radar screen."
+    },
+    {
+      "de": "etw. an jdn. weiterleiten",
+      "en": "to forward sth. to sb.",
+      "forms": "leitet weiter, leitete weiter, hat weitergeleitet",
+      "examples": [
+        {
+          "de": "Kannst du mir die Mail bitte *weiterleiten*?",
+          "en": "Can you forward me the email, please?"
+        },
+        {
+          "de": "Ihre Anfrage wurde *an* die zuständige Abteilung *weitergeleitet*.",
+          "en": "Your enquiry has been forwarded to the relevant department."
+        }
+      ],
+      "note": "Also with a plain dative: jdm. etw. weiterleiten."
+    },
+    {
+      "de": "jdm. etw. zur Verfügung stellen",
+      "en": "to provide sb. with sth.; to make sth. available to sb.",
+      "examples": [
+        {
+          "de": "Mein Chef hat mir einen Laptop *zur Verfügung gestellt*.",
+          "en": "My boss provided me with a laptop."
+        },
+        {
+          "de": "Die Bibliothek *stellt* ihren Nutzern kostenloses WLAN *zur Verfügung*.",
+          "en": "The library provides its users with free Wi-Fi."
+        }
+      ],
+      "note": "To be available: zur Verfügung stehen."
+    }
+  ]
+}

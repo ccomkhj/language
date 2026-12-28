@@ -1,0 +1,159 @@
+{
+  "title": "Redewendungen mit Körper",
+  "titleEn": "Idioms with the body",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "jdm. die Daumen drücken",
+      "en": "to keep one's fingers crossed for sb.",
+      "examples": [
+        {
+          "de": "Morgen ist meine Prüfung, *drück* mir *die Daumen*!",
+          "en": "My exam is tomorrow, keep your fingers crossed for me!"
+        },
+        {
+          "de": "Millionen Fans *drückten* der Nationalmannschaft *die Daumen*.",
+          "en": "Millions of fans kept their fingers crossed for the national team."
+        }
+      ],
+      "note": "Germans press their thumbs instead of crossing their fingers."
+    },
+    {
+      "de": "sich den Kopf zerbrechen",
+      "en": "to rack one's brains",
+      "forms": "zerbricht, zerbrach, hat zerbrochen",
+      "examples": [
+        {
+          "de": "*Zerbrich dir* nicht *den Kopf* darüber, das klappt schon.",
+          "en": "Don't rack your brains over it, it'll work out."
+        },
+        {
+          "de": "Fachleute *zerbrechen sich den Kopf*, wie das Defizit gedeckt werden kann.",
+          "en": "Experts are racking their brains over how to cover the deficit."
+        }
+      ],
+      "note": "sich is dative. About sth.: über etw. (Akk.)."
+    },
+    {
+      "de": "jdn. auf den Arm nehmen",
+      "en": "to pull sb.'s leg",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Im Lotto gewonnen? Willst du mich *auf den Arm nehmen*?",
+          "en": "You won the lottery? Are you pulling my leg?"
+        },
+        {
+          "de": "In seinem Programm *nimmt* der Kabarettist die Politik *auf den Arm*.",
+          "en": "In his show, the satirist pokes fun at politics."
+        }
+      ],
+      "note": "Literally: to pick sb. up, as you would a child."
+    },
+    {
+      "de": "kalte Füße bekommen",
+      "en": "to get cold feet",
+      "forms": "bekommt, bekam, hat bekommen",
+      "examples": [
+        {
+          "de": "Kurz vor der Hochzeit hat er *kalte Füße bekommen*.",
+          "en": "Just before the wedding he got cold feet."
+        },
+        {
+          "de": "Der Investor *bekam kalte Füße* und zog sein Angebot zurück.",
+          "en": "The investor got cold feet and withdrew the offer."
+        }
+      ]
+    },
+    {
+      "de": "Hals über Kopf",
+      "en": "head over heels; in a mad rush",
+      "examples": [
+        {
+          "de": "Sie hat sich *Hals über Kopf* in ihn verliebt.",
+          "en": "She fell head over heels in love with him."
+        },
+        {
+          "de": "Die Familie musste das Land *Hals über Kopf* verlassen.",
+          "en": "The family had to leave the country in a great hurry."
+        }
+      ]
+    },
+    {
+      "de": "etw. auf dem Herzen haben",
+      "en": "to have sth. on one's mind",
+      "examples": [
+        {
+          "de": "Du bist so still. *Hast* du etwas *auf dem Herzen*?",
+          "en": "You're so quiet. Is something on your mind?"
+        },
+        {
+          "de": "In der Sprechstunde kann jeder vorbringen, was er *auf dem Herzen hat*.",
+          "en": "During office hours, anyone can raise whatever is on their mind."
+        }
+      ]
+    },
+    {
+      "de": "mit dem linken Fuß aufstehen",
+      "en": "to get out of bed on the wrong side",
+      "forms": "steht auf, stand auf, ist aufgestanden",
+      "examples": [
+        {
+          "de": "Was ist los? Bist du heute *mit dem linken Fuß aufgestanden*?",
+          "en": "What's the matter? Did you get out of bed on the wrong side today?"
+        },
+        {
+          "de": "Der Moderator wirkte, als sei er *mit dem linken Fuß aufgestanden*.",
+          "en": "The presenter seemed to have got out of bed on the wrong side."
+        }
+      ],
+      "note": "Also mit dem falschen Fuß or dem linken Bein."
+    },
+    {
+      "de": "unter vier Augen",
+      "en": "in private; one to one",
+      "examples": [
+        {
+          "de": "Kann ich dich kurz *unter vier Augen* sprechen?",
+          "en": "Can I speak to you in private for a moment?"
+        },
+        {
+          "de": "Die beiden Präsidenten berieten sich *unter vier Augen*.",
+          "en": "The two presidents conferred in private."
+        }
+      ],
+      "note": "Literally: under four eyes, so exactly two people."
+    },
+    {
+      "de": "Tomaten auf den Augen haben",
+      "en": "to be blind to the obvious",
+      "examples": [
+        {
+          "de": "Der Schlüssel liegt direkt vor dir, *hast* du *Tomaten auf den Augen*?",
+          "en": "The key's right in front of you, are you blind?"
+        },
+        {
+          "de": "„Der Schiedsrichter *hatte* wohl *Tomaten auf den Augen*“, schimpfte der Trainer.",
+          "en": "“The referee must have been blind,” the coach complained."
+        }
+      ],
+      "note": "Colloquial and teasing. Only for friends."
+    },
+    {
+      "de": "jdm. unter die Arme greifen",
+      "en": "to help sb. out",
+      "forms": "greift, griff, hat gegriffen",
+      "examples": [
+        {
+          "de": "Meine Eltern haben mir beim Umzug finanziell *unter die Arme gegriffen*.",
+          "en": "My parents helped me out financially with the move."
+        },
+        {
+          "de": "Der Staat will kleinen Betrieben *unter die Arme greifen*.",
+          "en": "The state wants to help small businesses out."
+        }
+      ],
+      "note": "Often about money."
+    }
+  ]
+}
