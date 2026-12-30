@@ -212,6 +212,36 @@
       "title": "Kleine Wörter",
       "titleEn": "Small words that matter",
       "level": "B2"
+    },
+    {
+      "file": "036.json",
+      "title": "Charakter",
+      "titleEn": "Character",
+      "level": "B2"
+    },
+    {
+      "file": "037.json",
+      "title": "Zweifel und Vermutungen",
+      "titleEn": "Doubts and guesses",
+      "level": "B2"
+    },
+    {
+      "file": "038.json",
+      "title": "Erfolg und Ehrgeiz",
+      "titleEn": "Success and ambition",
+      "level": "B2"
+    },
+    {
+      "file": "039.json",
+      "title": "E-Mail und Telefon",
+      "titleEn": "Emails and phone calls",
+      "level": "B2"
+    },
+    {
+      "file": "040.json",
+      "title": "Redewendungen mit Tieren",
+      "titleEn": "Idioms with animals",
+      "level": "B2"
     }
   ]
 }

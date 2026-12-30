@@ -1,0 +1,159 @@
+{
+  "title": "Charakter",
+  "titleEn": "Character",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "sich etw. zutrauen",
+      "en": "to believe one is capable of sth.",
+      "forms": "traut zu, traute zu, hat zugetraut",
+      "examples": [
+        {
+          "de": "Ich *traue mir* die Prüfung noch nicht *zu*.",
+          "en": "I don't feel ready for the exam yet."
+        },
+        {
+          "de": "Viele Bewerberinnen *trauen sich* eine Führungsrolle *zu*.",
+          "en": "Many female applicants feel capable of taking on a leadership role."
+        }
+      ],
+      "note": "sich is dative. Also about others: Das hätte ich dir nicht zugetraut!"
+    },
+    {
+      "de": "auf etw. Wert legen",
+      "en": "to attach importance to sth.",
+      "examples": [
+        {
+          "de": "Meine Oma *legt* großen *Wert auf* Pünktlichkeit.",
+          "en": "Punctuality is very important to my grandma."
+        },
+        {
+          "de": "Der Betrieb *legt Wert auf* eine gründliche Ausbildung.",
+          "en": "The company attaches importance to thorough training."
+        }
+      ],
+      "note": "auf takes the accusative. Often with großen or keinen: Darauf lege ich keinen Wert."
+    },
+    {
+      "de": "ein dickes Fell haben",
+      "en": "to be thick-skinned",
+      "examples": [
+        {
+          "de": "Als Lehrer musst du *ein dickes Fell haben*.",
+          "en": "As a teacher you have to be thick-skinned."
+        },
+        {
+          "de": "Wer in der Politik arbeitet, sollte *ein dickes Fell haben*.",
+          "en": "Anyone working in politics should have a thick skin."
+        }
+      ],
+      "note": "das Fell = an animal's coat."
+    },
+    {
+      "de": "kein Blatt vor den Mund nehmen",
+      "en": "not to mince one's words",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Meine Schwester *nimmt kein Blatt vor den Mund*, das kann anstrengend sein.",
+          "en": "My sister doesn't mince her words, which can be tiring."
+        },
+        {
+          "de": "In dem Interview *nahm* die Trainerin *kein Blatt vor den Mund*.",
+          "en": "In the interview, the coach did not mince her words."
+        }
+      ]
+    },
+    {
+      "de": "es gut mit jdm. meinen",
+      "en": "to mean well by sb.",
+      "examples": [
+        {
+          "de": "Sei nicht sauer, sie *meint es* nur *gut mit* dir.",
+          "en": "Don't be angry, she only means well."
+        },
+        {
+          "de": "Viele Eltern *meinen es gut mit* ihren Kindern und helfen ihnen zu viel.",
+          "en": "Many parents mean well and help their children too much."
+        }
+      ],
+      "note": "es is fixed. gut gemeint often hints that the result was not so good."
+    },
+    {
+      "de": "aus sich herausgehen",
+      "en": "to come out of one's shell",
+      "forms": "geht heraus, ging heraus, ist herausgegangen",
+      "examples": [
+        {
+          "de": "Auf der Party ist er endlich mal *aus sich herausgegangen*.",
+          "en": "At the party he finally came out of his shell."
+        },
+        {
+          "de": "In der Theatergruppe lernen schüchterne Kinder, *aus sich herauszugehen*.",
+          "en": "In the drama group, shy children learn to come out of their shells."
+        }
+      ],
+      "note": "sich changes with the person: Ich gehe aus mir heraus."
+    },
+    {
+      "de": "sich auf etw. einlassen",
+      "en": "to get involved in sth.; to be open to sth.",
+      "forms": "lässt ein, ließ ein, hat eingelassen",
+      "examples": [
+        {
+          "de": "*Lass dich* einfach mal *auf* etwas Neues *ein*!",
+          "en": "Just be open to something new for once!"
+        },
+        {
+          "de": "Die Firma *ließ sich auf* ein riskantes Geschäft *ein*.",
+          "en": "The company got involved in a risky deal."
+        }
+      ],
+      "note": "auf takes the accusative. It can sound brave or careless."
+    },
+    {
+      "de": "jdm. etw. gönnen",
+      "en": "not to begrudge sb. sth.; to be glad for sb.",
+      "examples": [
+        {
+          "de": "Du hast so viel gearbeitet, ich *gönne* dir den Urlaub.",
+          "en": "You've worked so hard, you deserve this holiday."
+        },
+        {
+          "de": "Selbst die Konkurrenz *gönnte* dem kleinen Verein den Erfolg.",
+          "en": "Even its rivals were glad for the small club's success."
+        }
+      ],
+      "note": "With sich: Ich gönne mir ein Eis = I treat myself to an ice cream."
+    },
+    {
+      "de": "nachtragend sein",
+      "en": "to bear grudges",
+      "examples": [
+        {
+          "de": "Keine Sorge, ich *bin* nicht *nachtragend*.",
+          "en": "Don't worry, I don't bear grudges."
+        },
+        {
+          "de": "Wer *nachtragend ist*, schadet oft vor allem sich selbst.",
+          "en": "People who bear grudges often harm themselves most of all."
+        }
+      ]
+    },
+    {
+      "de": "seinen eigenen Kopf haben",
+      "en": "to have a mind of one's own",
+      "examples": [
+        {
+          "de": "Unsere Tochter ist drei und *hat* schon *ihren eigenen Kopf*.",
+          "en": "Our daughter is three and already has a mind of her own."
+        },
+        {
+          "de": "Die Künstlerin *hatte* schon immer *ihren eigenen Kopf*.",
+          "en": "The artist had always had a mind of her own."
+        }
+      ],
+      "note": "The possessive changes: Ich habe meinen eigenen Kopf."
+    }
+  ]
+}

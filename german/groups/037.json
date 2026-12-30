@@ -1,0 +1,159 @@
+{
+  "title": "Zweifel und Vermutungen",
+  "titleEn": "Doubts and guesses",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "etw. bezweifeln",
+      "en": "to doubt sth.",
+      "examples": [
+        {
+          "de": "Ich *bezweifle*, dass er pünktlich kommt.",
+          "en": "I doubt he'll be on time."
+        },
+        {
+          "de": "Fachleute *bezweifeln* den Nutzen der neuen Regelung.",
+          "en": "Experts doubt the benefit of the new regulation."
+        }
+      ],
+      "note": "With zweifeln you need an: Ich zweifle an seiner Geschichte (Dat.)."
+    },
+    {
+      "de": "außer Frage stehen",
+      "en": "to be beyond question",
+      "forms": "steht, stand, hat gestanden",
+      "examples": [
+        {
+          "de": "Dass du recht hast, *steht außer Frage*.",
+          "en": "There's no question that you're right."
+        },
+        {
+          "de": "Die Bedeutung der Entdeckung *steht außer Frage*.",
+          "en": "The importance of the discovery is beyond question."
+        }
+      ],
+      "note": "nicht infrage kommen is different: to be out of the question."
+    },
+    {
+      "de": "aller Wahrscheinlichkeit nach",
+      "en": "in all probability",
+      "examples": [
+        {
+          "de": "*Aller Wahrscheinlichkeit nach* liegt der Schlüssel noch im Auto.",
+          "en": "In all probability the key is still in the car."
+        },
+        {
+          "de": "Das Bild stammt *aller Wahrscheinlichkeit nach* aus dem 17. Jahrhundert.",
+          "en": "The painting in all probability dates from the 17th century."
+        }
+      ],
+      "note": "nach comes last, as in meiner Meinung nach."
+    },
+    {
+      "de": "im Dunkeln tappen",
+      "en": "to be in the dark; to have no leads",
+      "examples": [
+        {
+          "de": "Ich *tappe* noch völlig *im Dunkeln*, was ich ihm schenken soll.",
+          "en": "I'm still completely in the dark about what to give him."
+        },
+        {
+          "de": "Die Polizei *tappt* bei der Suche nach dem Täter *im Dunkeln*.",
+          "en": "The police have no leads in their search for the culprit."
+        }
+      ]
+    },
+    {
+      "de": "danach aussehen, als ob …",
+      "en": "to look as if …",
+      "forms": "sieht aus, sah aus, hat ausgesehen",
+      "examples": [
+        {
+          "de": "Es *sieht danach aus, als ob* wir heute länger bleiben müssen.",
+          "en": "It looks as if we'll have to stay late today."
+        },
+        {
+          "de": "Lange *sah* es *danach aus, als ob* die Verhandlungen scheitern würden.",
+          "en": "For a long time it looked as if the negotiations would fail."
+        }
+      ],
+      "note": "Only with es. About a person, leave out danach: Er sieht aus, als ob er krank wäre."
+    },
+    {
+      "de": "jdm. komisch vorkommen",
+      "en": "to seem strange to sb.",
+      "forms": "kommt vor, kam vor, ist vorgekommen",
+      "examples": [
+        {
+          "de": "*Kommt* dir das nicht auch *komisch vor*?",
+          "en": "Doesn't that seem strange to you too?"
+        },
+        {
+          "de": "Der Kassiererin *kam* der Geldschein *komisch vor*.",
+          "en": "The banknote struck the cashier as suspicious."
+        }
+      ],
+      "note": "Works with other adjectives: Das kommt mir bekannt vor."
+    },
+    {
+      "de": "etw. ausschließen",
+      "en": "to rule sth. out",
+      "forms": "schließt aus, schloss aus, hat ausgeschlossen",
+      "examples": [
+        {
+          "de": "Ich will nicht *ausschließen*, dass ich mich geirrt habe.",
+          "en": "I don't want to rule out the possibility that I was wrong."
+        },
+        {
+          "de": "Die Ermittler *schließen* einen technischen Defekt nicht *aus*.",
+          "en": "Investigators are not ruling out a technical fault."
+        }
+      ],
+      "note": "With a person it usually means to exclude: jdn. aus dem Verein ausschließen."
+    },
+    {
+      "de": "auf der Hand liegen",
+      "en": "to be obvious",
+      "forms": "liegt, lag, hat gelegen",
+      "examples": [
+        {
+          "de": "Der Grund *liegt* doch *auf der Hand*: Er hat keine Lust.",
+          "en": "The reason is obvious: he can't be bothered."
+        },
+        {
+          "de": "Die Vorteile einer frühen Behandlung *liegen auf der Hand*.",
+          "en": "The advantages of early treatment are obvious."
+        }
+      ]
+    },
+    {
+      "de": "den Verdacht haben, dass …",
+      "en": "to suspect that …",
+      "examples": [
+        {
+          "de": "Ich *habe den Verdacht, dass* der Hund den Kuchen gefressen hat.",
+          "en": "I suspect the dog ate the cake."
+        },
+        {
+          "de": "Die Behörde *hatte den Verdacht, dass* Unterlagen gefälscht worden waren.",
+          "en": "The authority suspected that documents had been forged."
+        }
+      ]
+    },
+    {
+      "de": "angeblich",
+      "en": "supposedly; allegedly",
+      "examples": [
+        {
+          "de": "Er ist *angeblich* krank, aber ich habe ihn im Park gesehen.",
+          "en": "He's supposedly ill, but I saw him in the park."
+        },
+        {
+          "de": "Der Mann hat *angeblich* über Jahre mehrere Firmen betrogen.",
+          "en": "The man allegedly defrauded several companies over a number of years."
+        }
+      ],
+      "note": "You report a claim and don't vouch for it. anscheinend = it seems so."
+    }
+  ]
+}

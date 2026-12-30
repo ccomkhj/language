@@ -1,0 +1,160 @@
+{
+  "title": "E-Mail und Telefon",
+  "titleEn": "Emails and phone calls",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "sich bei jdm. melden",
+      "en": "to get in touch with sb.",
+      "examples": [
+        {
+          "de": "Ich *melde mich* morgen *bei* dir, versprochen.",
+          "en": "I'll get in touch with you tomorrow, promise."
+        },
+        {
+          "de": "Interessierte können *sich* bis Freitag *beim* Sekretariat *melden*.",
+          "en": "Anyone interested can contact the office by Friday."
+        }
+      ],
+      "note": "Standard at the end of a call: Ich melde mich!"
+    },
+    {
+      "de": "jdn. telefonisch erreichen",
+      "en": "to reach sb. by phone",
+      "examples": [
+        {
+          "de": "Ich habe den Arzt den ganzen Tag nicht *telefonisch erreicht*.",
+          "en": "I couldn't reach the doctor by phone all day."
+        },
+        {
+          "de": "Sie *erreichen* uns werktags von 9 bis 17 Uhr *telefonisch*.",
+          "en": "You can reach us by phone on weekdays from 9 a.m. to 5 p.m."
+        }
+      ]
+    },
+    {
+      "de": "etw. im Anhang finden",
+      "en": "to find sth. attached",
+      "forms": "findet, fand, hat gefunden",
+      "examples": [
+        {
+          "de": "Das Foto *findest* du *im Anhang*.",
+          "en": "You'll find the photo attached."
+        },
+        {
+          "de": "*Im Anhang finden* Sie meinen Lebenslauf und meine Zeugnisse.",
+          "en": "Please find attached my CV and certificates."
+        }
+      ],
+      "note": "der Anhang = attachment."
+    },
+    {
+      "de": "sich auf etw. beziehen",
+      "en": "to refer to sth.",
+      "forms": "bezieht, bezog, hat bezogen",
+      "examples": [
+        {
+          "de": "*Bezieht sich* deine Frage *auf* die Rechnung oder den Vertrag?",
+          "en": "Does your question refer to the invoice or the contract?"
+        },
+        {
+          "de": "Ich *beziehe mich auf* Ihre Anzeige vom 3. Mai.",
+          "en": "I am writing with reference to your advertisement of 3 May."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "sich mit jdm. in Verbindung setzen",
+      "en": "to contact sb.",
+      "examples": [
+        {
+          "de": "*Setz dich* am besten direkt *mit* der Versicherung *in Verbindung*.",
+          "en": "It's best to contact the insurance company directly."
+        },
+        {
+          "de": "Unser Kundendienst wird *sich* umgehend *mit* Ihnen *in Verbindung setzen*.",
+          "en": "Our customer service team will contact you without delay."
+        }
+      ],
+      "note": "More formal than sich bei jdm. melden."
+    },
+    {
+      "de": "etw. zur Kenntnis nehmen",
+      "en": "to take note of sth.",
+      "forms": "nimmt, nahm, hat genommen",
+      "examples": [
+        {
+          "de": "Er hat meinen Einwand nicht mal *zur Kenntnis genommen*.",
+          "en": "He didn't even take note of my objection."
+        },
+        {
+          "de": "Wir haben Ihre Beschwerde *zur Kenntnis genommen*.",
+          "en": "We have taken note of your complaint."
+        }
+      ],
+      "note": "Neutral or cool: it promises no action."
+    },
+    {
+      "de": "jdm. auf die Mailbox sprechen",
+      "en": "to leave sb. a voicemail",
+      "forms": "spricht, sprach, hat gesprochen",
+      "examples": [
+        {
+          "de": "Ich hab dir vorhin *auf die Mailbox gesprochen*.",
+          "en": "I left you a voicemail earlier."
+        },
+        {
+          "de": "Der Anrufer *sprach* der Zeugin mehrmals *auf die Mailbox*.",
+          "en": "The caller left the witness several voicemails."
+        }
+      ],
+      "note": "die Mailbox = voicemail. An email inbox is der Posteingang."
+    },
+    {
+      "de": "jdn. in Kopie setzen",
+      "en": "to copy sb. in (on an email)",
+      "examples": [
+        {
+          "de": "Kannst du mich bei der Mail bitte *in Kopie setzen*?",
+          "en": "Can you copy me in on that email, please?"
+        },
+        {
+          "de": "Bitte *setzen* Sie bei Rückfragen auch Frau Weber *in Kopie*.",
+          "en": "Please also copy in Ms Weber on any queries."
+        }
+      ],
+      "note": "Casual: jdn. in CC setzen."
+    },
+    {
+      "de": "wie besprochen",
+      "en": "as discussed",
+      "examples": [
+        {
+          "de": "Ich bringe *wie besprochen* den Nachtisch mit.",
+          "en": "I'll bring the dessert, as discussed."
+        },
+        {
+          "de": "*Wie besprochen* sende ich Ihnen die Unterlagen.",
+          "en": "As discussed, I am sending you the documents."
+        }
+      ],
+      "note": "Works with other verbs: wie vereinbart, wie gewünscht."
+    },
+    {
+      "de": "auflegen",
+      "en": "to hang up; to put on (a record)",
+      "forms": "legt auf, legte auf, hat aufgelegt",
+      "examples": [
+        {
+          "de": "*Leg* noch nicht *auf*, ich muss dir noch was erzählen!",
+          "en": "Don't hang up yet, I've got something else to tell you!"
+        },
+        {
+          "de": "Als sie ihren Namen nannte, *legte* der Anrufer sofort *auf*.",
+          "en": "When she gave her name, the caller immediately hung up."
+        }
+      ]
+    }
+  ]
+}

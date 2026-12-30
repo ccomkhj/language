@@ -1,0 +1,164 @@
+{
+  "title": "Erfolg und Ehrgeiz",
+  "titleEn": "Success and ambition",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "sich ein Ziel setzen",
+      "en": "to set oneself a goal",
+      "examples": [
+        {
+          "de": "Ich habe *mir das Ziel gesetzt*, jeden Tag zehn Minuten zu lesen.",
+          "en": "I've set myself the goal of reading for ten minutes a day."
+        },
+        {
+          "de": "Die Stadt hat *sich* ehrgeizige *Ziele gesetzt*.",
+          "en": "The city has set itself ambitious goals."
+        }
+      ],
+      "note": "sich is dative. Aiming for sth.: sich etw. zum Ziel setzen."
+    },
+    {
+      "de": "dranbleiben",
+      "en": "to keep at it; to stick with it",
+      "forms": "bleibt dran, blieb dran, ist drangeblieben",
+      "examples": [
+        {
+          "de": "*Bleib dran*, du machst das super!",
+          "en": "Keep at it, you're doing great!"
+        },
+        {
+          "de": "Wer beim Sprachenlernen *dranbleibt*, wird mit der Zeit sicherer.",
+          "en": "Those who stick with language learning gain confidence over time."
+        }
+      ],
+      "note": "Colloquial. On the phone: Bleiben Sie bitte dran = please hold."
+    },
+    {
+      "de": "jdm. gelingen",
+      "en": "to succeed; to turn out well for sb.",
+      "forms": "gelingt, gelang, ist gelungen",
+      "examples": [
+        {
+          "de": "Der Kuchen ist mir diesmal richtig gut *gelungen*.",
+          "en": "My cake turned out really well this time."
+        },
+        {
+          "de": "Den Forschern *gelang* es, das Virus nachzuweisen.",
+          "en": "The researchers succeeded in detecting the virus."
+        }
+      ],
+      "note": "The thing is the subject, the person is dative. Never ich gelinge."
+    },
+    {
+      "de": "sich Mühe geben",
+      "en": "to make an effort",
+      "forms": "gibt, gab, hat gegeben",
+      "examples": [
+        {
+          "de": "Man merkt, dass du *dir Mühe gegeben* hast.",
+          "en": "You can tell you made an effort."
+        },
+        {
+          "de": "Das Team *gab sich* große *Mühe*, alle Wünsche zu erfüllen.",
+          "en": "The team made a great effort to meet every request."
+        }
+      ],
+      "note": "sich is dative. With sth.: sich mit etw. (Dat.) Mühe geben."
+    },
+    {
+      "de": "über sich hinauswachsen",
+      "en": "to surpass oneself",
+      "forms": "wächst hinaus, wuchs hinaus, ist hinausgewachsen",
+      "examples": [
+        {
+          "de": "Beim Vortrag ist sie echt *über sich hinausgewachsen*.",
+          "en": "She really surpassed herself in that talk."
+        },
+        {
+          "de": "Im Halbfinale *wuchs* die Mannschaft *über sich hinaus*.",
+          "en": "In the semi-final, the team surpassed itself."
+        }
+      ]
+    },
+    {
+      "de": "die Erwartungen übertreffen",
+      "en": "to exceed expectations",
+      "forms": "übertrifft, übertraf, hat übertroffen",
+      "examples": [
+        {
+          "de": "Das Essen hat meine *Erwartungen* echt *übertroffen*.",
+          "en": "The food really exceeded my expectations."
+        },
+        {
+          "de": "Der Umsatz *übertraf die Erwartungen* der Analysten deutlich.",
+          "en": "Sales clearly exceeded analysts' expectations."
+        }
+      ],
+      "note": "übertreffen is not separable. The opposite: hinter den Erwartungen zurückbleiben."
+    },
+    {
+      "de": "den Durchbruch schaffen",
+      "en": "to make one's breakthrough",
+      "examples": [
+        {
+          "de": "Mit dem dritten Album hat die Band endlich *den Durchbruch geschafft*.",
+          "en": "With their third album the band finally made their breakthrough."
+        },
+        {
+          "de": "Der Autorin gelang es erst spät, *den Durchbruch zu schaffen*.",
+          "en": "The author made her breakthrough only late in her career."
+        }
+      ],
+      "note": "schaffen is regular here: schaffte, geschafft."
+    },
+    {
+      "de": "auf etw. hinarbeiten",
+      "en": "to work towards sth.",
+      "forms": "arbeitet hin, arbeitete hin, hat hingearbeitet",
+      "examples": [
+        {
+          "de": "*Darauf* habe ich zwei Jahre *hingearbeitet*!",
+          "en": "I spent two years working towards this!"
+        },
+        {
+          "de": "Beide Länder *arbeiten auf* ein gemeinsames Abkommen *hin*.",
+          "en": "Both countries are working towards a joint agreement."
+        }
+      ],
+      "note": "auf takes the accusative."
+    },
+    {
+      "de": "sich durchsetzen",
+      "en": "to assert oneself; to become established; to prevail",
+      "forms": "setzt durch, setzte durch, hat durchgesetzt",
+      "examples": [
+        {
+          "de": "Du musst lernen, *dich durchzusetzen*.",
+          "en": "You have to learn to assert yourself."
+        },
+        {
+          "de": "Das Elektroauto hat *sich* in Norwegen längst *durchgesetzt*.",
+          "en": "The electric car has long since become established in Norway."
+        }
+      ],
+      "note": "Against sb.: sich gegen jdn. durchsetzen."
+    },
+    {
+      "de": "sich auf seinen Lorbeeren ausruhen",
+      "en": "to rest on one's laurels",
+      "forms": "ruht aus, ruhte aus, hat ausgeruht",
+      "examples": [
+        {
+          "de": "Die Prüfung war gut, aber *ruh dich* jetzt nicht *auf deinen Lorbeeren aus*.",
+          "en": "The exam went well, but don't rest on your laurels now."
+        },
+        {
+          "de": "Der Marktführer darf *sich* nicht *auf seinen Lorbeeren ausruhen*.",
+          "en": "The market leader must not rest on its laurels."
+        }
+      ],
+      "note": "The possessive changes with the person."
+    }
+  ]
+}

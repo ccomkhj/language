@@ -1,0 +1,158 @@
+{
+  "title": "Redewendungen mit Tieren",
+  "titleEn": "Idioms with animals",
+  "level": "B2",
+  "expressions": [
+    {
+      "de": "einen Bärenhunger haben",
+      "en": "to be starving",
+      "examples": [
+        {
+          "de": "Wann gibt's Essen? Ich *habe einen Bärenhunger*!",
+          "en": "When's dinner? I'm starving!"
+        },
+        {
+          "de": "Nach der langen Wanderung *hatten* alle *einen Bärenhunger*.",
+          "en": "After the long hike, everyone was ravenous."
+        }
+      ],
+      "note": "Colloquial. der Bär = bear."
+    },
+    {
+      "de": "da liegt der Hund begraben",
+      "en": "that's the root of the problem",
+      "forms": "liegt, lag, hat gelegen",
+      "examples": [
+        {
+          "de": "Der Akku ist kaputt, *da liegt der Hund begraben*!",
+          "en": "The battery's broken, that's the root of the problem!"
+        },
+        {
+          "de": "Es fehlt an Personal, und genau *da liegt der Hund begraben*.",
+          "en": "There is a shortage of staff, and that is precisely the root of the problem."
+        }
+      ],
+      "note": "Literally: that's where the dog is buried."
+    },
+    {
+      "de": "die Katze im Sack kaufen",
+      "en": "to buy a pig in a poke; to buy sth. unseen",
+      "examples": [
+        {
+          "de": "Mach erst eine Probefahrt, sonst *kaufst* du *die Katze im Sack*.",
+          "en": "Take a test drive first, or you'll be buying it blind."
+        },
+        {
+          "de": "Wer online eine Wohnung mietet, *kauft* oft *die Katze im Sack*.",
+          "en": "People who rent a flat online are often taking it sight unseen."
+        }
+      ],
+      "note": "Not to be confused with die Katze aus dem Sack lassen = to let the cat out of the bag."
+    },
+    {
+      "de": "einen Vogel haben",
+      "en": "to be crazy; to be off one's head",
+      "examples": [
+        {
+          "de": "Bei dem Wetter willst du schwimmen? Du *hast* doch *einen Vogel*!",
+          "en": "You want to go swimming in this weather? You're off your head!"
+        },
+        {
+          "de": "„Der *hat* wohl *einen Vogel*“, sagte die Nachbarin dem Reporter.",
+          "en": "“He must be off his head,” the neighbour told the reporter."
+        }
+      ],
+      "note": "Colloquial and rude to strangers. Tapping your forehead means the same."
+    },
+    {
+      "de": "Schmetterlinge im Bauch haben",
+      "en": "to have butterflies in one's stomach (in love)",
+      "examples": [
+        {
+          "de": "Immer wenn sie schreibt, *habe* ich *Schmetterlinge im Bauch*.",
+          "en": "Whenever she texts, I get butterflies."
+        },
+        {
+          "de": "Auch mit siebzig kann man noch *Schmetterlinge im Bauch haben*.",
+          "en": "Even at seventy, you can still have butterflies in your stomach."
+        }
+      ],
+      "note": "In German this is mainly about being in love, rarely about nerves."
+    },
+    {
+      "de": "jdm. einen Bärendienst erweisen",
+      "en": "to do sb. a disservice",
+      "forms": "erweist, erwies, hat erwiesen",
+      "examples": [
+        {
+          "de": "Mit der Ausrede hast du dir selbst *einen Bärendienst erwiesen*.",
+          "en": "You did yourself a disservice with that excuse."
+        },
+        {
+          "de": "Mit dem Video *erwies* der Politiker seiner Partei *einen Bärendienst*.",
+          "en": "With the video, the politician did his party a disservice."
+        }
+      ],
+      "note": "You meant to help and made it worse. It is not a big favour."
+    },
+    {
+      "de": "das schwarze Schaf, die schwarzen Schafe",
+      "en": "the black sheep; a rogue operator, a bad apple",
+      "examples": [
+        {
+          "de": "In meiner Familie bin ich *das schwarze Schaf*.",
+          "en": "I'm the black sheep of my family."
+        },
+        {
+          "de": "In jeder Branche gibt es *schwarze Schafe*.",
+          "en": "There are rogue operators in every industry."
+        }
+      ],
+      "note": "In the news, schwarze Schafe often means dishonest firms or people in a trade."
+    },
+    {
+      "de": "einen Kater haben",
+      "en": "to have a hangover",
+      "examples": [
+        {
+          "de": "Sprich bitte leise, ich *habe einen* furchtbaren *Kater*.",
+          "en": "Please talk quietly, I've got a terrible hangover."
+        },
+        {
+          "de": "Wer am Neujahrsmorgen *einen Kater hat*, sollte viel Wasser trinken.",
+          "en": "Anyone with a hangover on New Year's morning should drink plenty of water."
+        }
+      ],
+      "note": "der Kater is also a tomcat. Sore muscles: der Muskelkater."
+    },
+    {
+      "de": "ein alter Hase sein",
+      "en": "to be an old hand",
+      "examples": [
+        {
+          "de": "Frag Petra, die *ist* hier *ein alter Hase*.",
+          "en": "Ask Petra, she's an old hand here."
+        },
+        {
+          "de": "Der Regisseur *ist* im Filmgeschäft *ein alter Hase*.",
+          "en": "The director is an old hand in the film business."
+        }
+      ],
+      "note": "der Hase = hare. Used for women too."
+    },
+    {
+      "de": "einen Frosch im Hals haben",
+      "en": "to have a frog in one's throat",
+      "examples": [
+        {
+          "de": "Entschuldigung, ich *habe einen Frosch im Hals*.",
+          "en": "Sorry, I've got a frog in my throat."
+        },
+        {
+          "de": "Die Sängerin *hatte einen Frosch im Hals* und musste kurz unterbrechen.",
+          "en": "The singer had a frog in her throat and had to pause briefly."
+        }
+      ]
+    }
+  ]
+}
