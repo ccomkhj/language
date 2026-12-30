@@ -31,9 +31,10 @@ Phone first: bus, train, queue, sofa; daylight and dark rooms; patchy signal. De
 - First release: 300 expressions in 30 groups of 10, German explained in English, B1 to B2.
 - Mostly multi-word expressions; single nouns are allowed.
 - A card shows the German first. One tap reveals, the next tap moves on.
-- A card can be marked to repeat. Marked cards collect in one pile across all groups.
-- Progress is stored only on the device.
-- Terms used in the interface: expression, group, repeat.
+- After the reveal the learner answers "Don't know" or "I know it". Known cards are gone, the others collect in one pile across all groups.
+- A star marks a card as important. Important cards come first in the pile.
+- Progress is stored only on the device. It can be copied as text or a file, loaded elsewhere, and given to the skill, which plans new groups around it.
+- Terms used in the interface: expression, group, repeat, important.
 
 ## Evidence on Hand
 

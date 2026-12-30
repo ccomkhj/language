@@ -62,9 +62,11 @@ None. Flat colour only: no shadows, gradients, glass or outlines around cards.
 
 ## Components
 
-- **Primary button:** always at the bottom, always in the same place. First "Show meaning", then "Next".
-- **Repeat:** outlined, left of the primary button, appears with the answer.
-- **Steps:** one bar per card. The current one is taller, repeat cards are hollow, so state never
+- **Answering:** always at the bottom, always in the same place. First "Show meaning" across the full
+  width, then "Don't know" (outlined) and "I know it" (filled), equally wide.
+- **Star:** below the sound button. Outline when off, filled when on.
+- **Tick box:** at the end of a group, filled when known.
+- **Steps:** one bar per card. The current one is taller, missed cards are hollow. State never
   depends on colour alone.
 - **Icons:** drawn in `app/dom.js` with one stroke weight.
 

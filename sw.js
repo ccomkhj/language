@@ -7,6 +7,7 @@ const SHELL = [
   'app/style.css',
   'app/app.js',
   'app/dom.js',
+  'app/progress.mjs',
   'app/speech.js',
   'app/store.js',
   'app/text.js',

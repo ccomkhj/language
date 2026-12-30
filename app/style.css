@@ -157,11 +157,16 @@ abbr { text-decoration: none; }
 }
 .button-second {
   background: transparent;
-  color: var(--button, var(--letter));
+  color: var(--button, var(--letter, var(--wall-text)));
 }
 .button[aria-pressed="true"] {
   background: var(--button);
   color: var(--button-text);
+}
+/* Back on a card already answered: only the answer given is filled. */
+.answer-button[aria-pressed="false"] {
+  background: transparent;
+  color: var(--button);
 }
 .button:focus-visible { outline-color: var(--button, var(--letter, var(--wall-text))); }
 .button:active { transform: scale(0.98); }
@@ -215,7 +220,11 @@ abbr { text-decoration: none; }
   font: 400 2.75rem/1.05 var(--poster);
   letter-spacing: -0.01em;
 }
-.home-head .quiet { margin-left: -0.375rem; }
+.home-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-left: -0.375rem;
+}
 .card-head .quiet { margin-left: -0.25rem; }
 
 .resume {
@@ -412,7 +421,25 @@ abbr { text-decoration: none; }
   font-family: var(--text);
   font-weight: 400;
 }
-.stage .icon-button { margin-right: -0.625rem; }
+.stage-tools {
+  display: grid;
+  margin-right: -0.625rem;
+}
+.star[aria-pressed="true"] .icon { fill: currentColor; }
+/* Known is a filled tick box, not known an empty one, so the state shows without colour. */
+.know .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.125rem;
+  border: 2px solid currentColor;
+  border-radius: 0.375rem;
+}
+.know[aria-pressed="false"] .icon path { visibility: hidden; }
+.know[aria-pressed="true"] .icon {
+  background: var(--letter);
+  stroke: var(--ground);
+  border-color: var(--letter);
+}
 
 .answer-frame {
   display: grid;
@@ -475,8 +502,10 @@ abbr { text-decoration: none; }
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
   background: var(--ground);
 }
-.actions .button { padding-inline: 1rem; }
-.actions .primary { flex: 1; }
+.actions .button { padding-inline: 0.5rem; }
+.actions .primary,
+.actions .show,
+.actions .answer-button { flex: 1; }
 .card[data-revealed="true"] .actions {
   --button: var(--sheet-button);
   --button-text: var(--sheet-button-text);
@@ -498,6 +527,12 @@ abbr { text-decoration: none; }
   font: 400 2.25rem/1.1 var(--poster);
   text-wrap: balance;
 }
+.summary-count { margin-top: 0.5rem; }
+.summary-tools {
+  display: flex;
+  flex: none;
+  margin-right: -0.5rem;
+}
 .summary-list {
   flex: 1;
   margin: 1.25rem 0 1rem;
@@ -514,6 +549,67 @@ abbr { text-decoration: none; }
   font-weight: 600;
   font-size: 1.0625rem;
   line-height: 1.3;
+}
+
+/* ---------- Progress ---------- */
+
+.progress { max-width: 44rem; }
+.progress p { text-wrap: pretty; }
+.progress section { margin-top: 2.25rem; }
+.progress label {
+  display: block;
+  margin: 1.25rem 0 0.375rem;
+  font-weight: 500;
+}
+.counts { margin: 0; }
+.counts div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--wall-line);
+  font-size: 1.125rem;
+}
+.counts dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.button-row .button { flex: 1 1 11rem; }
+.status {
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+.status:empty { display: none; }
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--wall-quiet);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: 400 1rem/1.4 var(--text);
+  resize: vertical;
+}
+input[type="file"] {
+  max-width: 100%;
+  font: inherit;
+}
+input[type="file"]::file-selector-button {
+  min-height: 2.75rem;
+  margin-right: 0.75rem;
+  padding: 0 1rem;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: 600 1rem/1 var(--text);
 }
 
 /* ---------- Messages ---------- */

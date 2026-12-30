@@ -1,18 +1,17 @@
-// Progress for one language, kept on this device only.
-//   at:   cards finished in the current run of a group, by group number
-//   done: groups finished at least once
-//   pile: ids ("4.7" = group 4, card 7) of the cards marked to repeat
-const empty = () => ({ at: {}, done: {}, pile: [], last: null });
+import { cardsMarked, clean, isKnown, isToRepeat, merge } from './progress.mjs';
 
+// Progress for one language, kept on this device only.
 export function openStore(language) {
   const key = `language:${language}`;
-  let state = empty();
-  try {
-    state = { ...state, ...JSON.parse(localStorage.getItem(key)) };
-  } catch {
-    // Unreadable or blocked storage: carry on with a fresh, in-memory state.
-  }
+  let state;
 
+  const load = () => {
+    try {
+      state = clean(JSON.parse(localStorage.getItem(key)));
+    } catch {
+      state = clean(state); // Unreadable or blocked storage: carry on in memory.
+    }
+  };
   const save = () => {
     try {
       localStorage.setItem(key, JSON.stringify(state));
@@ -20,13 +19,36 @@ export function openStore(language) {
       // Private mode or full storage. Progress still works until the tab closes.
     }
   };
+  load();
+  // Another tab changed something. Take it over instead of overwriting it later.
+  addEventListener('storage', (event) => event.key === key && load());
+
+  const change = (id, changes) => {
+    const { mark, important } = { ...state.cards[id], ...changes };
+    state.cards[id] = { ...(mark && { mark }), ...(important && { important }), on: new Date().toISOString() };
+    save();
+  };
 
   return {
     at: (group) => state.at[group] ?? 0,
     isDone: (group) => Boolean(state.done[group]),
     last: () => state.last,
-    pile: () => [...state.pile],
-    inPile: (id) => state.pile.includes(id),
+    isKnown: (id) => isKnown(state.cards[id]),
+    isToRepeat: (id) => isToRepeat(state.cards[id]),
+    isImportant: (id) => state.cards[id]?.important === true,
+    markOf: (id) => state.cards[id]?.mark,
+    counts: () => ({
+      known: cardsMarked(state, isKnown).length,
+      unknown: cardsMarked(state, (card) => card.mark === 'unknown').length,
+      important: cardsMarked(state, (card) => card.important).length,
+    }),
+    // Starred cards first, then the ones that have waited longest.
+    pile: () =>
+      cardsMarked(state, isToRepeat).sort((a, b) => {
+        const [x, y] = [state.cards[a], state.cards[b]];
+        return (y.important ?? false) - (x.important ?? false) || Date.parse(x.on) - Date.parse(y.on);
+      }),
+    progress: () => state,
 
     open(group) {
       state.last = group;
@@ -41,9 +63,10 @@ export function openStore(language) {
       }
       save();
     },
-    mark(id, repeat) {
-      state.pile = state.pile.filter((other) => other !== id);
-      if (repeat) state.pile.push(id);
+    mark: (id, mark) => change(id, { mark }),
+    star: (id, important) => change(id, { important }),
+    take(progress) {
+      state = merge(state, progress);
       save();
     },
   };

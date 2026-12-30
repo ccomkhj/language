@@ -1,5 +1,6 @@
 import { h, icon } from './dom.js';
 import { canSpeak, speak, stopSpeaking } from './speech.js';
+import { fromText, toText } from './progress.mjs';
 import { openStore } from './store.js';
 import { headword, longestWord, sentence, spokenHeadword, spokenSentence } from './text.js';
 
@@ -20,6 +21,7 @@ let session = null; // the run of cards on screen, or null on the group list
 const groupCache = new Map();
 
 const inkOf = (group) => (group - 1) % INKS;
+const idsOf = (group) => Array.from({ length: GROUP_SIZE }, (_, i) => `${group}.${i + 1}`);
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 async function getJson(path) {
@@ -31,7 +33,7 @@ async function getJson(path) {
 function loadGroup(number) {
   if (!groupCache.has(number)) {
     const loading = getJson(`groups/${index.groups[number - 1].file}`).then((group) =>
-      group.expressions.map((entry, i) => ({ ...entry, id: `${number}.${i + 1}`, group: number })),
+      group.expressions.map((entry, i) => ({ ...entry, id: `${number}.${i + 1}`, group: number, place: i + 1 })),
     );
     loading.catch(() => groupCache.delete(number));
     groupCache.set(number, loading);
@@ -66,15 +68,17 @@ function showMessage(text, retry) {
 function groupRow(group, number) {
   const at = store.at(number);
   const done = store.isDone(number) && !at;
-  const status = done ? 'finished' : at ? `${at} of ${GROUP_SIZE}` : '';
+  const missing = idsOf(number).filter(store.isToRepeat).length;
+  const status = at ? `${at} of ${GROUP_SIZE}` : missing ? `${missing} to repeat` : done ? 'finished' : '';
+  const checked = done && !missing;
   const face = (name, hidden) =>
     h(
       `span.${name}`,
       { 'aria-hidden': hidden },
       h('span.row-number', {}, String(number)),
       h('span.row-text', {}, h('span.row-title', { lang: code }, group.title), h('span.row-sub', {}, group.titleEn)),
-      h('span.row-status', {}, done ? icon('check') : status),
-      done && h('span.sr-only', {}, status),
+      h('span.row-status', {}, checked ? icon('check') : status),
+      checked && h('span.sr-only', {}, status),
     );
   // The same row is printed twice, plain and inked. Progress moves the edge between them.
   return h(
@@ -106,6 +110,7 @@ function showHome() {
   const target = resumeTarget();
   const pile = store.pile();
   const at = target && store.at(target);
+  const toGo = target && idsOf(target).slice(at).filter((id) => !store.isKnown(id)).length;
 
   const levels = [];
   index.groups.forEach((group, i) => {
@@ -120,7 +125,7 @@ function showHome() {
       h(
         'header.home-head',
         {},
-        h('a.quiet', { href: '../' }, icon('back'), 'Languages'),
+        h('nav.home-nav', {}, h('a.quiet', { href: '../' }, icon('back'), 'Languages'), h('a.quiet', { href: '#/progress' }, 'Your progress')),
         h('h1.home-title', { lang: code }, index.native),
       ),
       h(
@@ -133,7 +138,7 @@ function showHome() {
                 'p',
                 {},
                 at
-                  ? `${index.groups[target - 1].titleEn}. ${GROUP_SIZE - at} to go.`
+                  ? `${index.groups[target - 1].titleEn}. ${toGo} to go.`
                   : `${index.groups[target - 1].titleEn}. Group ${target}, ${GROUP_SIZE} expressions.`,
               ),
               h('a.button', { href: `#/${target}` }, at ? 'Continue' : `Start group ${target}`),
@@ -155,19 +160,25 @@ function showHome() {
 
 /* ---------- Cards ---------- */
 
+// Known cards are left out. The ones already passed in this run stay, so going back works.
 async function startGroup(number) {
-  const cards = await loadGroup(number);
+  const all = await loadGroup(number);
   store.open(number);
-  const at = store.at(number);
-  return { kind: 'group', number, cards, at, reached: at, title: index.groups[number - 1].title };
+  const passed = all.slice(0, store.at(number));
+  const cards = [...passed, ...all.slice(passed.length).filter((card) => !store.isKnown(card.id))];
+  return { kind: 'group', number, all, cards, at: passed.length, reached: passed.length, title: index.groups[number - 1].title };
 }
 
-async function startRepeat() {
-  const ids = store.pile();
+async function loadCards(ids) {
   const numbers = [...new Set(ids.map((id) => Number(id.split('.')[0])))].filter((n) => n <= index.groups.length);
   const cards = (await Promise.all(numbers.map(loadGroup))).flat();
   const byId = new Map(cards.map((card) => [card.id, card]));
-  return { kind: 'repeat', cards: ids.map((id) => byId.get(id)).filter(Boolean), at: 0, reached: 0, title: 'Repeat' };
+  return ids.map((id) => byId.get(id)).filter(Boolean);
+}
+
+async function startRepeat() {
+  const cards = await loadCards(store.pile());
+  return { kind: 'repeat', all: cards, cards, at: 0, reached: 0, title: 'Repeat' };
 }
 
 const soundButton = (label, text) =>
@@ -199,11 +210,21 @@ function cardHeader() {
         cards.map((card, i) =>
           h('span.step', {
             'data-state': i === at ? 'now' : i < session.reached ? 'past' : 'ahead',
-            'data-repeat': i < session.reached && store.inPile(card.id),
+            'data-repeat': i < session.reached && store.markOf(card.id) === 'unknown',
           }),
         ),
       ),
   );
+}
+
+// The star is a switch wherever it appears.
+function starButton(id) {
+  const button = h('button.icon-button.star', { type: 'button', 'aria-label': 'Important', 'aria-pressed': String(store.isImportant(id)) }, icon('star'));
+  button.addEventListener('click', () => {
+    store.star(id, !store.isImportant(id));
+    button.setAttribute('aria-pressed', String(store.isImportant(id)));
+  });
+  return button;
 }
 
 const example = ({ de, en }) =>
@@ -236,8 +257,16 @@ function showCard({ revealed = session.at < session.reached, entering = false } 
       card.note && h('p.note', {}, card.note),
     ),
   );
-  const primary = h('button.button.primary', { type: 'button', onclick: goOn }, revealed ? nextLabel() : 'Show meaning');
-  const repeat = h('button.button.button-second.repeat', { type: 'button', onclick: toggleRepeat }, icon('repeat'), 'Repeat');
+  const mark = store.markOf(card.id);
+  const answerButton = (selector, value, label) =>
+    h(selector, { type: 'button', 'aria-pressed': mark && String(mark === value), onclick: () => answerWith(value) }, label);
+  const actions = h(
+    'div.actions',
+    {},
+    h('button.button.show', { type: 'button', onclick: reveal }, 'Show meaning'),
+    answerButton('button.button.button-second.answer-button', 'unknown', 'Don’t know'),
+    answerButton('button.button.answer-button', 'known', 'I know it'),
+  );
 
   const hadFocus = app.contains(document.activeElement) && document.activeElement !== document.body;
   show(
@@ -248,67 +277,66 @@ function showCard({ revealed = session.at < session.reached, entering = false } 
       h(
         'div.stage',
         { onclick: (event) => !session.revealed && !event.target.closest('button') && reveal() },
-        h('div.stage-inner', {}, expression, soundButton('Listen to the expression', spokenHeadword(card.de))),
+        h(
+          'div.stage-inner',
+          {},
+          expression,
+          h('div.stage-tools', {}, soundButton('Listen to the expression', spokenHeadword(card.de)), starButton(card.id)),
+        ),
       ),
       h('div.answer-frame', {}, answer),
-      h('div.actions', {}, repeat, primary),
+      actions,
     ),
     { ink: inkOf(card.group), title: `${spokenHeadword(card.de)} · ${index.name}` },
   );
   scrollTo(0, 0);
-  updateRepeat();
+  updateActions();
   announce(spokenHeadword(card.de), code);
-  if (hadFocus) primary.focus({ preventScroll: true });
+  if (hadFocus) focusAction();
 }
 
-const nextLabel = () => (session.at === session.cards.length - 1 ? 'Finish' : 'Next');
-
-function updateRepeat() {
-  const button = app.querySelector('.repeat');
-  const answered = session.at < session.reached;
-  button.hidden = !session.revealed;
-  // On a card already answered in this run the button is a switch; before that it answers and moves on.
-  if (answered) button.setAttribute('aria-pressed', store.inPile(session.cards[session.at].id));
-  else button.removeAttribute('aria-pressed');
+function updateActions() {
+  app.querySelector('.show').hidden = session.revealed;
+  for (const button of app.querySelectorAll('.answer-button')) button.hidden = !session.revealed;
 }
+
+const focusAction = () => app.querySelector('.actions button:not([hidden])').focus({ preventScroll: true });
 
 function reveal() {
+  const hadFocus = document.activeElement?.matches('.show');
   session.revealed = true;
   session.revealedAt = performance.now();
   app.querySelector('.card').dataset.revealed = 'true';
   app.querySelector('.answer').inert = false;
-  app.querySelector('.primary').textContent = nextLabel();
+  updateActions();
+  if (hadFocus) focusAction();
   announce(session.cards[session.at].en);
-  updateRepeat();
 }
+
+// A double tap on "Show meaning" must not answer the card.
+const tooSoon = () => performance.now() - (session.revealedAt ?? -1000) < 350;
 
 function moveOn() {
   session.at += 1;
   session.reached = Math.max(session.reached, session.at);
-  if (session.kind === 'group') store.advance(session.number, session.reached, session.cards.length);
+  const finished = session.reached === session.cards.length;
+  if (session.kind === 'group') {
+    store.advance(session.number, finished ? GROUP_SIZE : session.cards[session.reached].place - 1, GROUP_SIZE);
+  }
   if (session.at === session.cards.length) showSummary();
   else showCard({ entering: true });
 }
 
-// The one action under the thumb: reveal, then next.
-function goOn() {
-  if (!session.revealed) return reveal();
-  // A double tap on "Show meaning" must not skip the answer.
-  if (performance.now() - (session.revealedAt ?? 0) < 350) return;
-  if (session.at >= session.reached) store.mark(session.cards[session.at].id, false);
+function answerWith(mark) {
+  if (!session.revealed || tooSoon()) return;
+  store.mark(session.cards[session.at].id, mark);
   moveOn();
 }
 
-function toggleRepeat() {
-  const { id } = session.cards[session.at];
-  if (session.at < session.reached) {
-    store.mark(id, !store.inPile(id));
-    app.querySelector('.card-head').replaceWith(cardHeader());
-    updateRepeat();
-  } else {
-    store.mark(id, true);
-    moveOn();
-  }
+// Swiping or pressing the arrow goes on without marking anything.
+function goOn() {
+  if (!session.revealed) reveal();
+  else if (!tooSoon()) moveOn();
 }
 
 function goBack() {
@@ -319,29 +347,56 @@ function goBack() {
 
 /* ---------- End of a run ---------- */
 
-function showSummary() {
-  const { cards, kind, number } = session;
-  const marked = cards.filter((card) => store.inPile(card.id));
-  const next = kind === 'group' && number < index.groups.length ? number + 1 : null;
+function summaryRow(card) {
+  const known = store.isKnown(card.id);
+  const toggle = h(
+    'button.icon-button.know',
+    { type: 'button', 'aria-label': 'I know it', 'aria-pressed': String(known) },
+    icon('check'),
+  );
+  toggle.addEventListener('click', () => {
+    store.mark(card.id, store.isKnown(card.id) ? 'unknown' : 'known');
+    toggle.setAttribute('aria-pressed', String(store.isKnown(card.id)));
+    updateSummary();
+  });
+  const star = starButton(card.id);
+  star.addEventListener('click', updateSummary);
+  return h(
+    'li',
+    { role: 'group', 'aria-label': spokenHeadword(card.de) },
+    h('div', {}, h('p.summary-de', { lang: code }, headword(card.de)), h('p.summary-en', {}, card.en)),
+    h('div.summary-tools', {}, star, toggle),
+  );
+}
+
+function summaryLinks() {
+  const { kind, number } = session;
   const pile = store.pile().length;
-  const ink = kind === 'group' ? inkOf(number) : inkOf(cards.at(-1).group);
+  const links = [];
+  if (pile) links.push(['#/repeat', `Repeat ${pile}`]);
+  if (kind === 'group' && number < index.groups.length) links.push([`#/${number + 1}`, `Start group ${number + 1}`]);
+  else links.push(['#/', 'All groups']);
+  // The more useful action goes to the right, where "Show meaning" was.
+  return links
+    .map(([href, label], i) => h(i ? 'a.button.button-second' : 'a.button.primary', { href, onclick: () => rerun(href) }, label))
+    .reverse();
+}
+
+function updateSummary() {
+  const known = session.all.filter((card) => store.isKnown(card.id)).length;
+  const missing = session.all.filter((card) => store.isToRepeat(card.id)).length;
+  app.querySelector('.summary-count').textContent = `${known} of ${session.all.length} known, ${missing} to repeat.`;
+  app.querySelector('.actions').replaceChildren(...summaryLinks());
+}
+
+function showSummary() {
+  const { all, cards, kind, number } = session;
   session.finished = true;
   stopSpeaking();
-
-  const links = [];
-  if (kind === 'group') {
-    if (marked.length) links.push(['#/repeat', `Repeat ${pile}`]);
-    if (next) links.push([`#/${next}`, `Start group ${next}`]);
-    if (!next) links.push(['#/', 'All groups']);
-  } else {
-    if (pile) links.push(['#/repeat', `Repeat ${pile}`]);
-    links.push(['#/', 'All groups']);
-  }
-
   const heading = h(
     'h1.summary-title',
     { tabindex: '-1' },
-    kind === 'group' ? `Group ${number} finished` : pile ? `${plural(pile, 'expression')} left to repeat` : 'Nothing left to repeat',
+    kind === 'repeat' ? 'Repeated' : cards.length ? `Group ${number} finished` : `You know all of group ${number}`,
   );
   show(
     h(
@@ -349,34 +404,105 @@ function showSummary() {
       {},
       h('header.card-head', {}, h('a.quiet', { href: '#/' }, icon('groups'), 'Groups')),
       heading,
-      h(
-        'ul.summary-list',
-        {},
-        cards.map((card) =>
-          h(
-            'li',
-            {},
-            h('div', {}, h('p.summary-de', { lang: code }, headword(card.de)), h('p.summary-en', {}, card.en)),
-            store.inPile(card.id) && h('span.summary-mark', {}, icon('repeat'), h('span.sr-only', {}, 'marked to repeat')),
-          ),
-        ),
-      ),
-      h(
-        'div.actions',
-        {},
-        links.reverse().map(([href, label], i) =>
-          h(i === links.length - 1 ? 'a.button.primary' : 'a.button.button-second', { href, onclick: () => rerun(href) }, label),
-        ),
-      ),
+      h('p.summary-count', { role: 'status' }),
+      h('ul.summary-list', {}, all.map(summaryRow)),
+      h('div.actions', {}),
     ),
-    { ink, title: `${heading.textContent} · ${index.name}` },
+    { ink: kind === 'group' ? inkOf(number) : inkOf(all.at(-1).group), title: `${heading.textContent} · ${index.name}` },
   );
+  updateSummary();
   scrollTo(0, 0);
   heading.focus({ preventScroll: true });
 }
 
 // Following a link to the address already open fires no hashchange, so start the run by hand.
 const rerun = (href) => location.hash === href && route();
+
+/* ---------- Progress ---------- */
+
+// Loads what the page needs and returns the function that draws it.
+async function prepareProgress() {
+  // Prepared up front: phones only allow copying straight from the tap.
+  const { cards } = store.progress();
+  const byId = new Map((await loadCards(Object.keys(cards))).map((card) => [card.id, card.de]));
+  const text = () => toText(slug, store.progress(), (id) => byId.get(id));
+  const counts = store.counts();
+
+  const copyStatus = h('p.status', { role: 'status' });
+  const copyField = h('textarea', { readonly: true, rows: 6, hidden: true, 'aria-label': 'Your progress as text' });
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text());
+      copyStatus.textContent = 'Copied. Now paste it to Claude.';
+    } catch {
+      copyField.hidden = false;
+      copyField.value = text();
+      copyField.select();
+      copyStatus.textContent = 'Copying was blocked. Copy the text below by hand.';
+    }
+  };
+  const saveFile = () => {
+    const url = URL.createObjectURL(new Blob([text()], { type: 'application/json' }));
+    h('a', { href: url, download: `${slug}-progress.json` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  };
+
+  const loadStatus = h('p.status', { role: 'status' });
+  const field = h('textarea', { id: 'load-text', rows: 4, spellcheck: 'false', autocomplete: 'off' });
+  const load = (source) => {
+    try {
+      const { language, progress } = fromText(source);
+      if (language !== slug) throw new Error(`This is progress for ${language}, not for ${slug}.`);
+      store.take(progress);
+      prepareProgress().then((draw) => {
+        draw();
+        app.querySelector('.load .status').textContent = 'Loaded.';
+      });
+    } catch (error) {
+      loadStatus.textContent = error.message;
+    }
+  };
+  const file = h('input', { type: 'file', accept: '.json,.txt,application/json,text/plain', id: 'load-file' });
+  file.addEventListener('change', async () => file.files[0] && load(await file.files[0].text()));
+
+  const row = (label, value) => h('div', {}, h('dt', {}, label), h('dd', {}, String(value)));
+  return () => {
+    session = null;
+    stopSpeaking();
+    show(
+      h(
+        'main.home.progress',
+        {},
+        h('nav.home-nav', {}, h('a.quiet', { href: '#/' }, icon('back'), 'Groups')),
+        h('h1.home-title', {}, 'Your progress'),
+        h('dl.counts', {}, row('I know it', counts.known), row('Don’t know', counts.unknown), row('Important', counts.important)),
+        h(
+          'section',
+          {},
+          h('h2.level-title', {}, 'Give it to Claude'),
+          h('p', {}, 'Run /add-expressions in Claude and paste this after it. The next groups leave out what you know and bring back what you don’t.'),
+          h('div.button-row', {}, h('button.button', { type: 'button', onclick: copy }, 'Copy progress'), h('button.button.button-second', { type: 'button', onclick: saveFile }, 'Save as file')),
+          copyStatus,
+          copyField,
+        ),
+        h(
+          'section.load',
+          {},
+          h('h2.level-title', {}, 'Load progress'),
+          h('p', {}, 'From another device or a saved copy. It is added to what is here, and the newer mark wins.'),
+          h('label', { for: 'load-text' }, 'Paste a copy'),
+          field,
+          h('div.button-row', {}, h('button.button.button-second', { type: 'button', onclick: () => load(field.value) }, 'Load pasted copy')),
+          h('label', { for: 'load-file' }, 'Or choose a file'),
+          file,
+          loadStatus,
+        ),
+        h('p.colophon', {}, 'Your progress is stored in this browser only. On an iPhone, Safari can delete it after a week without a visit. The home screen app is safer, but it can start empty, so load a copy there once. Saving a copy now and then is the surest way.'),
+      ),
+      { title: `Your progress · ${index.name}` },
+    );
+  };
+}
 
 /* ---------- Navigation ---------- */
 
@@ -390,17 +516,24 @@ async function route() {
     if (ticket !== routing) return;
     const number = Number(target);
     let next = null;
+    if (target === 'progress') {
+      const draw = await prepareProgress();
+      if (ticket !== routing) return;
+      draw();
+      return scrollTo(0, 0);
+    }
     if (target === 'repeat' && store.pile().length) next = await startRepeat();
     else if (Number.isInteger(number) && number >= 1 && number <= index.groups.length) next = await startGroup(number);
     if (ticket !== routing) return;
-    if (!next?.cards.length) {
+    if (!next?.all.length) {
       if (target) history.replaceState(null, '', '#/');
       showHome();
       scrollTo(0, 0);
       return;
     }
     session = next;
-    showCard();
+    if (next.cards.length) showCard();
+    else showSummary();
     if (session.kind === 'group' && session.number < index.groups.length) loadGroup(session.number + 1).catch(() => {});
   } catch (error) {
     if (ticket !== routing) return;
@@ -421,8 +554,10 @@ addEventListener('keydown', (event) => {
   const actions = {
     ArrowRight: goOn,
     ArrowLeft: goBack,
-    r: () => session.revealed && toggleRepeat(),
-    l: () => app.querySelector('.stage .icon-button')?.click(),
+    d: () => answerWith('unknown'),
+    k: () => answerWith('known'),
+    s: () => app.querySelector('.star').click(),
+    l: () => app.querySelector('.stage .icon-button:not(.star)')?.click(),
     ...(!onControl && { ' ': goOn, Enter: goOn }),
   };
   const action = actions[event.key];
