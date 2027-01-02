@@ -2,7 +2,7 @@
 import {
   ACESFilmicToneMapping, BackSide, Color, DataArrayTexture, DataTexture, DirectionalLight, HalfFloatType, HemisphereLight, IcosahedronGeometry, LinearFilter, LinearMipmapLinearFilter,
   LinearSRGBColorSpace, Mesh, MeshStandardMaterial, NoColorSpace, NoToneMapping, OrthographicCamera, PCFShadowMap, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat,
-  Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderTarget,
+  Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderTarget, DepthTexture, UnsignedIntType,
 } from './vendor/three.js';
 import { ink } from './mesher.js';
 
@@ -15,16 +15,16 @@ const EXPOSURE = 1.18;
 
 // Hour, zenith, horizon, sun, sun strength, light from the sky, its strength, glow around the sun, clouds.
 const DAY = [
-  [0, '#0a1630', '#22335a', '#a9bdf0', 0.6, '#5b6ea3', 2.35, '#2b3a63', '#28334e'],
-  [5, '#0d1a36', '#303c60', '#a9bdf0', 0.6, '#5f6f9d', 1.9, '#414f7c', '#303a56'],
+  [0, '#0a1630', '#22335a', '#a9bdf0', 0.34, '#5b6ea3', 2.35, '#2b3a63', '#28334e'],
+  [5, '#0d1a36', '#303c60', '#a9bdf0', 0.34, '#5f6f9d', 1.9, '#414f7c', '#303a56'],
   [6.3, '#35588a', '#d6a78c', '#ffa668', 2, '#9a9fbd', 1, '#ffbd8c', '#e2b09a'],
   [8, '#2f6cae', '#b4cbda', '#ffdcae', 3.5, '#b4cadd', 1, '#ffe3b8', '#f6efe6'],
   [12, '#2361a8', '#a3c4dc', '#fff1dc', 4.2, '#bcd4e6', 1.05, '#fff3da', '#ffffff'],
   [16, '#2765ab', '#adc8d8', '#ffe4bd', 3.8, '#b8cfe0', 1, '#ffe9c4', '#fff8ee'],
   [18.6, '#35639c', '#dcb795', '#ffb678', 3, '#b4b2ba', 0.95, '#ffc78a', '#f6cfae'],
   [20, '#274672', '#c08f6f', '#ff9a5c', 1.3, '#8690a8', 1.1, '#f5a567', '#a08a88'],
-  [21.3, '#101c3c', '#36406a', '#a9bdf0', 0.6, '#6270a6', 2.3, '#4d5684', '#353f60'],
-  [24, '#0a1630', '#22335a', '#a9bdf0', 0.6, '#5b6ea3', 2.35, '#2b3a63', '#28334e'],
+  [21.3, '#101c3c', '#36406a', '#a9bdf0', 0.34, '#6270a6', 2.3, '#4d5684', '#353f60'],
+  [24, '#0a1630', '#22335a', '#a9bdf0', 0.34, '#5b6ea3', 2.35, '#2b3a63', '#28334e'],
 ];
 export const darknessAt = (hour) => (hour < 5.3 || hour > 21 ? 1 : hour < 7 ? 1 - (hour - 5.3) / 1.7 : hour > 19.2 ? (hour - 19.2) / 1.8 : 0);
 
@@ -334,7 +334,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
           colour = mix(colour, uLow * vec3(0.3, 0.29, 0.28), smoothstep(0.0, -0.06, way.y));
           // Light also comes back from walls and paving, so shade is less blue than the sky.
           float plain = dot(colour, vec3(0.3, 0.6, 0.1));
-          colour = mix(colour, plain * vec3(1.06, 1.0, 0.92), mix(0.5, 0.15, uDark));` : ''}
+          colour = mix(colour, plain * vec3(1.06, 1.0, 0.92), mix(0.32, 0.15, uDark));` : ''}
           gl_FragColor = vec4(colour, 1.0);
           ${simple ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
         }
@@ -393,8 +393,8 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       for (int i = 0; i < 4; i++) { vec2 o = vec2(i < 2 ? -1.0 : 1.0, i == 0 || i == 2 ? -1.0 : 1.0); c += texture2D(tIn, vUv + o * uStep).rgb * 2.0; }
       gl_FragColor = vec4(c / 12.0 + texture2D(tAdd, vUv).rgb, 1.0);
     }`);
-  const last = pass({ tIn: { value: null }, tGlow: { value: null }, uDark: shared.uDark, uRatio: { value: 1 }, toneMappingExposure: { value: EXPOSURE } }, /* glsl */ `
-    varying vec2 vUv; uniform sampler2D tIn, tGlow; uniform float uDark, uRatio;
+  const last = pass({ tNook: { value: null }, uDeep: { value: 0 }, tIn: { value: null }, tGlow: { value: null }, uDark: shared.uDark, uRatio: { value: 1 }, toneMappingExposure: { value: EXPOSURE } }, /* glsl */ `
+    varying vec2 vUv; uniform sampler2D tIn, tGlow, tNook; uniform float uDark, uRatio, uDeep;
     #define saturate(a) clamp(a, 0.0, 1.0)
     uniform float toneMappingExposure;
     vec3 fit(vec3 v) { vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
@@ -404,7 +404,15 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       return saturate(o * fit(i * (c * toneMappingExposure / 0.6)));
     }
     void main() {
-      vec3 c = texture2D(tIn, vUv).rgb + texture2D(tGlow, vUv).rgb * mix(0.16, 0.34, uDark);
+      vec3 c = texture2D(tIn, vUv).rgb;
+      if (uDeep > 0.0) {
+        float shade = texture2D(tNook, vUv).r;
+        // Sunlight comes from one side only and is hardly weakened.
+        float sunny = smoothstep(0.25, 1.1, dot(c, vec3(0.2126, 0.7152, 0.0722)));
+        shade = mix(shade, 1.0, sunny * 0.55);
+        c *= mix(vec3(1.0), vec3(shade, pow(shade, 1.04), pow(shade, 1.1)), uDeep);
+      }
+      c += texture2D(tGlow, vUv).rgb * mix(0.16, 0.34, uDark);
       c = film(c);
       // A little warmth in the light, a little blue in the shade.
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -417,6 +425,46 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 170.0;
       gl_FragColor = vec4(c, 1.0);
     }`);
+  // Where things meet, less light arrives: under cars, in corners, below sills. Worked out from the distances alone.
+  const nook = pass({ tDeep: { value: null }, uBack: { value: camera.projectionMatrixInverse }, uSize: { value: new Vector2() }, uScale: { value: 1 } }, /* glsl */ `
+    varying vec2 vUv; uniform highp sampler2D tDeep; uniform mat4 uBack; uniform vec2 uSize; uniform float uScale;
+    vec3 place(vec2 uv) { uv = (floor(uv * uSize * 2.0) + 0.5) / (uSize * 2.0); vec4 v = uBack * vec4(vec3(uv, texture2D(tDeep, uv).r) * 2.0 - 1.0, 1.0); return v.xyz / v.w; }
+    void main() {
+      vec3 p = place(vUv + 0.25 / uSize);
+      if (p.z < -75.0) { gl_FragColor = vec4(1.0); return; }
+      vec2 e = 1.0 / uSize;
+      vec2 m = vUv + 0.25 * e;
+      vec3 r = place(m + vec2(e.x, 0.0)) - p, l = p - place(m - vec2(e.x, 0.0));
+      vec3 u = place(m + vec2(0.0, e.y)) - p, d = p - place(m - vec2(0.0, e.y));
+      vec3 n = normalize(cross(abs(r.z) < abs(l.z) ? r : l, abs(u.z) < abs(d.z) ? u : d));
+      float turn = 6.2832 * fract(52.9829189 * fract(dot(mod(floor(gl_FragCoord.xy), 4.0), vec2(0.06711056, 0.00583715)) * 17.0));
+      float sum = 0.0;
+      const float R = 0.85;
+      float wide = clamp(R * uScale / -p.z, 0.006, 0.16);
+      for (int i = 0; i < 9; i++) {
+        float k = (float(i) + 0.5) / 9.0;
+        float a = turn + float(i) * 2.39996;
+        vec3 v = place(vUv + vec2(cos(a), sin(a)) * k * wide * vec2(uSize.y / uSize.x, 1.0)) - p;
+        float vv = dot(v, v);
+        sum += max(dot(v, n) - 0.012 + p.z * 0.0012, 0.0) / (vv + 0.02) * smoothstep(R * R, R * R * 0.25, vv);
+      }
+      float shade = clamp(1.0 - sum * 0.155, 0.0, 1.0);
+      gl_FragColor = vec4(vec3(mix(shade, 1.0, smoothstep(40.0, 75.0, -p.z))), 1.0);
+    }`);
+  // Smooths the grain: exactly one tile of four by four, but not across edges.
+  const calm = pass({ tIn: { value: null }, tDeep: { value: null }, uSize: { value: new Vector2() }, uNear: { value: new Vector2(camera.near, camera.far) } }, /* glsl */ `
+    varying vec2 vUv; uniform sampler2D tIn; uniform highp sampler2D tDeep; uniform vec2 uSize, uNear;
+    float away(vec2 uv) { float d = texture2D(tDeep, uv + 0.25 / uSize).r; return uNear.x * uNear.y / (uNear.y - d * (uNear.y - uNear.x)); }
+    void main() {
+      float here = away(vUv), sum = 0.0, all = 0.0001;
+      for (int y = -2; y < 2; y++) for (int x = -2; x < 2; x++) {
+        vec2 q = vUv + (vec2(float(x), float(y)) + 0.0) / uSize;
+        float w = 0.02 + step(abs(away(q) - here), 0.06 + here * 0.03);
+        sum += texture2D(tIn, q).r * w; all += w;
+      }
+      gl_FragColor = vec4(vec3(sum / all), 1.0);
+    }`);
+  let [nooks, nooks2] = [null, null];
   let full = null;
   let glows = [];
   const target = (w, h, samples = 0) => new WebGLRenderTarget(w, h, { type: HalfFloatType, samples, depthBuffer: samples >= 0, colorSpace: LinearSRGBColorSpace });
@@ -424,10 +472,20 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
     shared.uView.value.set(w, h);
     full?.dispose();
     glows.forEach((t) => t.dispose());
+    nooks?.dispose();
+    nooks2?.dispose();
+    nooks = nooks2 = null;
     full = null;
     glows = [];
     if (!tier.film) return;
     full = target(w, h, tier.samples);
+    if (tier.nooks) {
+      full.depthTexture = new DepthTexture(w, h, UnsignedIntType);
+      nooks = new WebGLRenderTarget(w >> 1, h >> 1, { depthBuffer: false });
+      nooks2 = nooks.clone();
+      calm.uniforms.uSize.value.set(w >> 1, h >> 1);
+      nook.uniforms.uSize.value.set(w >> 1, h >> 1);
+    }
     for (let i = 1, [a, b] = [w >> 2, h >> 2]; i <= 4 && Math.min(a, b) > 8; i++, a >>= 1, b >>= 1) {
       const t = new WebGLRenderTarget(a, b, { type: HalfFloatType, depthBuffer: false });
       const u = new WebGLRenderTarget(a, b, { type: HalfFloatType, depthBuffer: false });
@@ -460,6 +518,16 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       draw(grow, glows[i + 1]);
       from = glows[i + 1];
     }
+    last.uniforms.uDeep.value = nooks ? 1 : 0;
+    if (nooks) {
+      nook.uniforms.tDeep.value = full.depthTexture;
+      nook.uniforms.uScale.value = camera.projectionMatrix.elements[5] * 0.5;
+      draw(nook, nooks);
+      calm.uniforms.tIn.value = nooks.texture;
+      calm.uniforms.tDeep.value = full.depthTexture;
+      draw(calm, nooks2);
+      last.uniforms.tNook.value = nooks2.texture;
+    }
     last.uniforms.tIn.value = full.texture;
     last.uniforms.tGlow.value = from.texture;
     draw(last, null);
@@ -476,7 +544,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
     between(shared.uTop.value, now, 1);
     between(shared.uLow.value, now, 2);
     between(sun.color, now, 3);
-    sun.intensity = now[0][4] + (now[1][4] - now[0][4]) * now[2];
+    sun.intensity = (now[0][4] + (now[1][4] - now[0][4]) * now[2]) * 1.08;
     between(fill.color, now, 5);
     fill.intensity = (now[0][6] + (now[1][6] - now[0][6]) * now[2]) * 0.42;
     between(shared.uGlow.value, now, 7);
@@ -493,7 +561,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
     mirror = pmrem.fromScene(mirrorScene, 0.02, 0.1, 50);
     renderer.toneMapping = tone;
     scene.environment = mirror.texture;
-    scene.environmentIntensity = 0.95 + shared.uDark.value * 0.75; // Eyes get used to the dark.
+    scene.environmentIntensity = 0.88 + shared.uDark.value * 0.75; // Eyes get used to the dark.
     before?.dispose();
   }
 

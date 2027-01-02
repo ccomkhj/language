@@ -156,6 +156,8 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
               const arch = (v) => QUAY - 0.3 + 1.55 * Math.sqrt(Math.max(0, 1 - (v / 5.4) ** 2));
               const q = [[out, arch(a), z + a], [out, arch(b), z + b], [out, 0, z + b], [out, 0, z + a]];
               m.face(s > 0 ? q.reverse() : q, '#cfc4b2');
+              // The vault under the road, in its own shadow.
+              if (s > 0) for (const [p, w, v] of [[x - 6.02, x, 0.5], [x, x + 6.02, 0.5]]) m.face([[p, arch(a), z + a], [w, arch(a), z + a], [w, arch(b), z + b], [p, arch(b), z + b]], '#7d7365', v);
             }
           }
           river.push([x, z]);
@@ -595,14 +597,14 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
       m.bar(p(a, 0, -0.26), p(a, 0.45, -0.18), 0.014, IRON, 5);
       m.bar(p(a, 0.45, -0.18), p(a, 0.9, -0.26), 0.014, IRON, 5);
     }
-    m.use(LAYER.planks, 0.4);
+    m.use(LAYER.plain, 0.42);
     for (let i = 0; i < 4; i++) {
       const b = -0.18 + i * 0.105;
-      m.face([p(-0.21, 0.46, b + 0.09), p(0.21, 0.46, b + 0.09), p(0.21, 0.46, b), p(-0.21, 0.46, b)], '#b98d5c');
+      m.face([p(-0.21, 0.46, b + 0.09), p(0.21, 0.46, b + 0.09), p(0.21, 0.46, b), p(-0.21, 0.46, b)], '#8a6238');
     }
     for (const y of [0.62, 0.74, 0.86]) for (const e of [1, -1]) {
       const q = [p(-0.21, y - 0.04, -0.21 - (y - 0.5) * 0.17), p(0.21, y - 0.04, -0.21 - (y - 0.5) * 0.17), p(0.21, y + 0.04, -0.22 - (y - 0.5) * 0.17), p(-0.21, y + 0.04, -0.22 - (y - 0.5) * 0.17)];
-      m.face(e > 0 ? q : q.reverse(), '#b98d5c');
+      m.face(e > 0 ? q : q.reverse(), '#8a6238');
     }
   }
 
@@ -628,15 +630,15 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
     const p = (a, y, b) => [x + a * c + b * s, y, z - a * s + b * c];
     const plank = (a0, y0, b0, y1, b1, thick) => {
       const q = [p(-a0, y0, b0), p(a0, y0, b0), p(a0, y1, b1), p(-a0, y1, b1)];
-      m.face(q, '#a87a4c');
+      m.face(q, '#875c33');
       const [dy, db] = [y1 - y0, b1 - b0];
       const l = Math.hypot(dy, db);
       const back = ([a, y, b]) => [a - s * (dy / l) * thick, y + (db / l) * thick, b - c * (dy / l) * thick];
-      m.face([...q].reverse().map(back), '#a87a4c', 0.7);
-      m.face([back(q[0]), back(q[1]), q[1], q[0]], '#a87a4c', 0.85);
-      m.face([q[3], q[2], back(q[2]), back(q[3])], '#a87a4c');
+      m.face([...q].reverse().map(back), '#875c33', 0.7);
+      m.face([back(q[0]), back(q[1]), q[1], q[0]], '#875c33', 0.85);
+      m.face([q[3], q[2], back(q[2]), back(q[3])], '#875c33');
     };
-    m.use(LAYER.planks, 0.45);
+    m.use(LAYER.plain, 0.42);
     for (let i = 0; i < 4; i++) plank(0.9, 0.45, 0.22 - i * 0.115, 0.45, 0.12 - i * 0.115, 0.035);
     for (let i = 0; i < 3; i++) plank(0.9, 0.56 + i * 0.13, -0.25 - i * 0.035, 0.66 + i * 0.13, -0.28 - i * 0.035, 0.03);
     m.use(LAYER.plain, 0.45, 0.6);
@@ -777,7 +779,7 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
   for (const [x0, z0, x1, z1] of [[10.2, 10.3, 16.9, 13.9], [16.9, 10.3, 10.2, 13.9]].map((line) => line.map((v) => v * T))) {
     const count = 54;
     for (let n = 0; n < count; n++) {
-      const at = (k) => [x0 + ((x1 - x0) * k) / count, 7.4 - Math.sin((k / count) * Math.PI) * 2.1, z0 + ((z1 - z0) * k) / count];
+      const at = (k) => [x0 + ((x1 - x0) * k) / count, 8.6 - Math.sin((k / count) * Math.PI) * 1.5, z0 + ((z1 - z0) * k) / count];
       const [a, b] = [at(n + 0.15), at(n + 0.85)];
       const tip = at(n + 0.5);
       tip[1] -= 0.55;
@@ -791,7 +793,7 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
     for (const [px, pz] of [[x0, z0], [x1, z1]]) {
       const m = chunkAt(px, pz);
       m.use(LAYER.plain, 0.45, 0.6);
-      m.lathe(px, pz, [[0.16, 0], [0.16, 0.5], [0.08, 0.6], [0.06, 7.5], [0.1, 7.55], [0.002, 7.75]], IRON, 8);
+      m.lathe(px, pz, [[0.16, 0], [0.16, 0.5], [0.08, 0.6], [0.06, 8.7], [0.1, 8.75], [0.002, 8.95]], IRON, 8);
       posts.push([px, pz, 0.15]);
     }
   }

@@ -6,6 +6,7 @@ import { groundY } from './map.mjs';
 import { Mesher, ink } from './mesher.js';
 
 const MAX = 56;
+const SHAPES = ['car', 'sedan', 'car', 'compact', 'estate'];
 const TYRE = '#1b1c1d';
 
 export function bike() {
@@ -87,6 +88,42 @@ function under() {
   return texture;
 }
 
+// Looking in through the windows: two rows of seats, whoever drives, and daylight from the other side.
+const CABIN = /* glsl */ `
+  vec3 cabin(vec3 p, vec3 d) {
+    d += step(abs(d), vec3(0.0001)) * 0.0002;
+    vec3 lo = vVan > 0.5 ? vec3(-0.78, 0.5, -0.5) : vec3(-0.68, 0.45, -1.8), hi = vVan > 0.5 ? vec3(0.78, 1.66, 1.6) : vec3(0.68, 1.34, 1.15);
+    vec3 t3 = (mix(lo, hi, step(0.0, d)) - p) / d;
+    float t = max(min(t3.x, min(t3.y, t3.z)), 0.0);
+    vec3 end = p + d * t;
+    float sill = vVan > 0.5 ? 1.08 : 0.9, top = hi.y - 0.1;
+    bool out1 = t < t3.y - 0.0001 && end.y > sill && end.y < top && !(vVan > 0.5 && d.z < 0.0 && t == t3.z);
+    vec3 c = out1 ? (d.y > 0.12 ? uLow * 0.17 : uLow * vec3(0.085, 0.08, 0.072)) : vec3(0.014) + uLow * 0.03 * smoothstep(lo.y, hi.y, end.y);
+    float up = vVan > 0.5 ? 0.2 : -0.1;
+    float nearest = t;
+    for (int i = 0; i < 2; i++) {
+      float z = (vVan > 0.5 ? 0.2 : -0.12) - float(i) * 0.92;
+      if (vVan > 0.5 && i == 1) break;
+      float s = (z - p.z) / d.z;
+      if (s <= 0.0 || s >= nearest) continue;
+      vec2 q = (p + d * s).xy - vec2(0.0, up);
+      float side = abs(abs(q.x) - 0.35);
+      float back = smoothstep(0.23, 0.215, side + max(q.y - 1.0, 0.0) * 0.6) * step(q.y, 1.08);
+      float rest = smoothstep(0.125, 0.11, side) * step(1.06, q.y) * step(q.y, 1.24);
+      if (max(back, rest) > 0.5) { nearest = s; c = vec3(0.012) + uLow * 0.02 * smoothstep(0.6, 1.25, q.y); }
+    }
+    if (vTint.a > -0.5) {
+      float s = ((vVan > 0.5 ? 0.36 : 0.03) - p.z) / d.z;
+      vec2 q = (p + d * s).xy - vec2(0.35, up);
+      if (s > 0.0 && s < nearest) {
+        if (length((q - vec2(0.0, 1.2)) * vec2(1.25, 1.0)) < 0.125) c = (q.y > 1.235 || abs(q.x) > 0.082 ? vec3(0.05, 0.035, 0.025) : vec3(0.3, 0.18, 0.13)) * (0.06 + uLow * 0.24) * (0.75 - q.x * 2.4);
+        else if (abs(q.x) < 0.2 - max(q.y - 0.95, 0.0) * 1.2 && q.y < 1.08) c = vec3(0.07, 0.08, 0.1) * (0.04 + uLow * 0.16) * (0.6 + 0.9 * (q.y - 0.6));
+      }
+    }
+    return c;
+  }
+`;
+
 export class Fleet {
   constructor(scene, look, base) {
     Object.assign(this, { scene, look });
@@ -133,18 +170,27 @@ export class Fleet {
     const material = this.look.dress(new MeshStandardMaterial({ map }), {
       name: 'cars',
       uniforms: { uGloss: { value: gloss } },
-      vertexPars: 'attribute vec4 tint;\nvarying vec4 vTint;',
-      world: 'vTint = tint;',
-      fragmentPars: 'uniform sampler2D uGloss;\nvarying vec4 vTint;\nvec3 made;',
+      vertexPars: 'attribute vec4 tint;\nvarying vec4 vTint;\nvarying vec3 vOwn, vOwnEye;\nvarying float vVan;',
+      world: 'vVan = step(5.0, tint.a);\nvTint = vec4(tint.rgb, tint.a - vVan * 10.0);\nvOwn = position;\nvOwnEye = transpose(mat3(instanceMatrix)) * (cameraPosition - instanceMatrix[3].xyz);',
+      fragmentPars: 'uniform sampler2D uGloss;\nvarying vec4 vTint;\nvarying vec3 vOwn, vOwnEye;\nvarying float vVan;\nvec3 made;\nfloat groove;' + CABIN,
       // Opaque parts keep their own colour, everything else is painted.
       colour: `
         made = texture2D(uGloss, vMapUv).rgb;
         diffuseColor.rgb = diffuseColor.rgb + vTint.rgb * (1.0 - diffuseColor.a) * mix(0.7, 1.0, smoothstep(0.1, 0.75, vWorld.y));
         // Dust from the road on the lower half.
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.14, 0.115), smoothstep(0.75, 0.2, vWorld.y) * 0.3 * (0.4 + 0.9 * noise2(vec2(vWorld.x + vWorld.z, vWorld.y * 3.0) * 4.0)) * step(0.12, made.r));
-        diffuseColor.rgb *= mix(1.0, 0.35, step(made.r, 0.1));
+        if (made.r < 0.1 && made.b < 0.05) diffuseColor.rgb *= 0.12;
+        groove = diffuseColor.a * smoothstep(0.25, 0.66, made.r);
         diffuseColor.a = 1.0;
       `,
+      // Gaps between the panels have edges that catch the light.
+      normal: `{
+        vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition);
+        vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
+        float det = dot(sx, r1);
+        vec3 slope = sign(det) * (dFdx(groove) * r1 + dFdy(groove) * r2) * -0.0022 * smoothstep(16.0, 6.0, vViewPosition.z);
+        normal = normalize(abs(det) * normal - slope);
+      }`,
       rough: 'roughnessFactor = clamp(made.r, 0.03, 1.0);',
       metal: 'metalnessFactor = made.g;',
       emit: 'totalEmissiveRadiance += diffuseColor.rgb * made.b * (diffuseColor.r > diffuseColor.b * 2.0 ? 2.2 * uDark * step(-0.5, vTint.a) + max(vTint.a, 0.0) * 4.0 : 5.0 * uDark * step(-0.5, vTint.a));',
@@ -153,8 +199,9 @@ export class Fleet {
         {
           float facing = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
           float pane = step(made.r, 0.1);
+          if (pane > 0.5 && made.b < 0.05) reflectedLight.indirectDiffuse += cabin(vOwn, normalize(vOwn - vOwnEye)) * (1.0 - 0.97 * uDark);
           vec3 seen = mirrored(normal, normalize(vViewPosition));
-          reflectedLight.indirectSpecular += seen * (1.0 - made.g) * step(made.r, 0.45) * mix((0.05 + 0.6 * pow(1.0 - facing, 3.6)) * (1.0 - 0.6 * max(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)), 0.0)), 0.2 + 0.7 * pow(1.0 - facing, 2.6), pane);
+          reflectedLight.indirectSpecular += seen * (1.0 - made.g) * step(made.r, 0.45) * mix((0.05 + 0.6 * pow(1.0 - facing, 3.6)) * (1.0 - 0.6 * max(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)), 0.0)), 0.09 + 0.75 * pow(1.0 - facing, 2.8), pane);
         }
       `,
     });
@@ -172,7 +219,7 @@ export class Fleet {
     this.shade.count = 0;
     for (const mesh of Object.values(this.meshes)) mesh.count = 0;
     for (const v of list) {
-      const kind = v.kind === 'car' && v.estate ? 'estate' : v.kind;
+      const kind = v.kind === 'car' ? (v.shape ??= v.estate ? 'estate' : SHAPES[Math.floor(Math.abs(Math.sin(v.x * 12.9 + v.z * 78.2)) * 997) % SHAPES.length]) : v.kind;
       const level = kind !== 'bike' && Math.hypot(v.x - eye.x, v.z - eye.z) > 32 ? '-far' : '';
       const mesh = this.meshes[kind + level];
       const wheel = this.meshes[`wheel${level}`];
@@ -202,7 +249,7 @@ export class Fleet {
       this.part.makeRotationFromEuler(this.euler.set(v.dip, 0, v.steer * (v.speed ?? 0) * 0.008, 'XYZ'));
       mesh.setMatrixAt(mesh.count, this.out.multiplyMatrices(this.matrix, this.part));
       const c = ink(v.colour);
-      mesh.tint.setXYZW(mesh.count, c.r, c.g, c.b, v.parked ? -1 : braking ? 1 : 0);
+      mesh.tint.setXYZW(mesh.count, c.r, c.g, c.b, (v.parked ? -1 : braking ? 1 : 0) + (kind === 'van' ? 10 : 0));
       mesh.count += 1;
       v.roll = ((v.roll ?? 0) + (Math.abs(step) < 3 ? step : 0) / radius) % (2 * Math.PI);
       this.size.setScalar(radius);

@@ -49,6 +49,52 @@ def twig(size):
     return image.resize((size, size), Image.LANCZOS)
 
 
+def spray(size):
+    """A branch with side twigs, seen flat. Gaps between the leaves let sky and light through."""
+    image = Image.new('RGBA', (size * S, size * S), (52, 72, 26, 0))
+    d = ImageDraw.Draw(image)
+    n = size * S
+    twigs = []
+
+    def grow(x, y, angle, length, depth):
+        bend = random.uniform(-0.5, 0.5)
+        points = []
+        for i in range(13):
+            points.append((x, y, angle))
+            angle += bend / 12
+            x += math.cos(angle) * length / 12
+            y += math.sin(angle) * length / 12
+        twigs.append((points, depth))
+        if depth == 2:
+            return
+        for i in range(2 if depth else 1, 13, 2 if depth else 1):
+            px, py, a = points[i]
+            side = 1 if (i // (2 if depth else 1)) % 2 else -1
+            grow(px, py, a + side * random.uniform(0.6, 1.15), length * random.uniform(0.28, 0.42) * (1.1 - i / 26), depth + 1)
+
+    for start, reach in ((-0.62, 0.56), (0.02, 0.74), (0.66, 0.52)):
+        grow(n * (0.5 + start * 0.1), n * 0.93, -math.pi / 2 + start, n * reach, 0)
+    for points, depth in twigs:
+        d.line([(x, y) for x, y, _ in points], fill=(74, 60, 42, 255), width=max(2, int(n * (0.008, 0.004, 0.002)[depth])))
+    leaves = []
+    for points, depth in twigs:
+        own = random.random()  # Every twig hangs in its own light.
+        for i in range(3 if depth < 2 else 1, 13, 2):
+            x, y, a = points[i]
+            for side in (-1, 1):
+                if random.random() < 0.52:
+                    continue
+                leaves.append((own * 0.72 + random.random() * 0.28, x, y, a + side * random.uniform(0.35, 1.1)))
+        x, y, a = points[-1]
+        leaves.append((own * 0.72 + 0.28, x, y, a))
+    leaves.sort()
+    for light, x, y, a in leaves:
+        if not (0.03 * n < x < 0.97 * n and 0.03 * n < y < 0.97 * n):
+            continue
+        leaf(d, x, y, a, n * random.uniform(0.04, 0.06), n * random.uniform(0.012, 0.018), green(-0.28 + light * 1.42))
+    return image.resize((size, size), Image.LANCZOS)
+
+
 def grass(w, h, flowers):
     image = Image.new('RGBA', (w * S, h * S), (70, 92, 34, 0))
     d = ImageDraw.Draw(image)
@@ -102,7 +148,7 @@ def geraniums(w, h):
 
 
 sheet = Image.new('RGBA', (1024, 512), (60, 82, 30, 0))
-sheet.paste(twig(512), (0, 0))
+sheet.paste(spray(512), (0, 0))
 sheet.paste(grass(256, 256, False), (512, 0))
 sheet.paste(grass(256, 256, True), (768, 0))
 sheet.paste(twig(256), (512, 256))

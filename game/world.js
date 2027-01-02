@@ -18,9 +18,9 @@ const ASSETS = new URL('assets/', import.meta.url);
 
 // What the device has to draw. Starts with a guess and gives up detail when the picture stutters.
 const TIERS = {
-  high: { film: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 270, tufts: true, lawn: 6000, near: 7, sharp: 8, fine: 60, cars: 20, walkers: 64 },
-  middle: { film: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 200, tufts: true, lawn: 4200, near: 4.5, sharp: 4, fine: 40, cars: 16, walkers: 50 },
-  low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 120, tufts: false, near: 3, sharp: 2, fine: 26, cars: 12, walkers: 36 },
+  high: { film: true, nooks: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 440, tufts: true, lawn: 6000, near: 7, sharp: 8, fine: 60, cars: 20, walkers: 64 },
+  middle: { film: true, nooks: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 330, tufts: true, lawn: 4200, near: 4.5, sharp: 4, fine: 40, cars: 16, walkers: 50 },
+  low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 170, tufts: false, near: 3, sharp: 2, fine: 26, cars: 12, walkers: 36 },
 };
 function guessTier() {
   const asked = new URLSearchParams(location.search).get('graphics');
@@ -62,6 +62,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
   const town = buildTown({ scene, spots, signs: cast.signs, look, base: ASSETS, tier });
   const { library } = assets;
   library.look = look;
+  library.plain = !tier.film;
   const crowd = new Crowd(scene, library, camera, tier);
   const fleet = new Fleet(scene, look, ASSETS);
   // The player first, then whoever walks about, then the people with a name.
@@ -717,7 +718,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     // Headlights on the road, for everybody who is driving.
     beams.visible = darkness(hour) > 0.1;
     if (beams.visible) {
-      beams.material.opacity = darkness(hour) * 0.3;
+      beams.material.opacity = darkness(hour) * 0.24;
       beams.count = 0;
       for (const v of player.vehicle ? [player.vehicle, ...traffic.cars] : traffic.cars) {
         if (beams.count >= 16 || Math.hypot(v.x - player.x, v.z - player.z) > 75) continue;

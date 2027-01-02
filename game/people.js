@@ -101,7 +101,7 @@ export class Library {
   }
   load(id) {
     if (!this.waiting.has(id)) {
-      this.waiting.set(id, Promise.all([this.get(`${id}.bin`), this.pictures.loadAsync(new URL(`${id}.webp`, this.base).href)]).then(([buffer, map]) => this.bodies.set(id, this.make(open(buffer), map))));
+      this.waiting.set(id, Promise.all([this.get(`${id}.bin`), this.pictures.loadAsync(new URL(`${id}.webp`, this.base).href), this.plain ? null : this.pictures.loadAsync(new URL(`${id}-folds.webp`, this.base).href).catch(() => null)]).then(([buffer, map, folds]) => this.bodies.set(id, this.make(open(buffer), map, folds))));
       this.waiting.get(id).catch(() => this.waiting.delete(id));
     }
     return this.waiting.get(id);
@@ -129,6 +129,8 @@ export class Library {
       const k = (set.clips.idle.start * count + b) * 4;
       return new Quaternion(set.turns[k], set.turns[k + 1], set.turns[k + 2], set.turns[k + 3]).normalize();
     });
+    const arms = set.bones.map((name, b) => (/upperarm/i.test(name) ? -Math.sign(head.rest[b][0]) : 0));
+    const hanging = new Set(['idle', 'stand', 'walk', 'look']);
     let row = 0;
     for (const name of names) {
       const clip = set.clips[name];
@@ -145,6 +147,12 @@ export class Library {
             at.set(set.hips[from * 3], set.hips[from * 3 + 1] * (name === 'bike' ? 1 : tall), set.hips[from * 3 + 2]);
             world[b].compose(at, turn, one);
           } else world[b].multiplyMatrices(world[p], local.compose(offset[b], turn, one));
+          // The recorded arms hang a little too far out, as if everybody wore a thick coat.
+          if (arms[b] && hanging.has(name)) {
+            const e = world[b].elements;
+            const keep = [e[12], e[13], e[14]];
+            world[b].premultiply(local.makeRotationZ(arms[b] * 0.085)).setPosition(...keep);
+          }
           const e = out.multiplyMatrices(world[b], back[b]).elements;
           const t = (row * count + b) * 12;
           for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) data[t + r * 4 + c] = half(e[c * 4 + r]);
@@ -155,23 +163,34 @@ export class Library {
     Object.assign(texture, { magFilter: LinearFilter, minFilter: LinearFilter, needsUpdate: true });
     return { texture, clips, size: { x: count * 3, y: height } };
   }
-  make(file, map) {
+  make(file, map, folds) {
     const { head, block } = file;
     const { texture, clips, size } = this.bones(file);
     Object.assign(map, { flipY: false, colorSpace: 'srgb', anisotropy: 4, needsUpdate: true });
-    const uniforms = { uBones: { value: texture }, uBonesSize: { value: size } };
+    if (folds) Object.assign(folds, { flipY: false, anisotropy: 4, needsUpdate: true });
+    const uniforms = { uBones: { value: texture }, uBonesSize: { value: size }, uFolds: { value: folds } };
     const material = this.look.dress(new MeshStandardMaterial({ map, alphaTest: 0.3, alphaToCoverage: this.look.smooth }), {
-      name: 'people',
+      name: folds ? 'people' : 'people-plain',
       uniforms,
       vertexPars: `${SKIN}\nvarying vec3 vTone;`,
       start: 'bend();',
       turn: 'objectNormal = pNormal;',
       vertex: 'transformed = pAt;\nvTone = vec3(aFace.z, uv);',
-      fragmentPars: 'varying vec3 vTone;\nuniform float uTalk;',
+      fragmentPars: 'varying vec3 vTone;\nuniform float uTalk;\nuniform sampler2D uFolds;',
       // Nobody covers the whole picture: whoever is right at the camera dissolves.
       colour: 'if (smoothstep(1.0, 0.45, vViewPosition.z) > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.98 + 0.01) discard;\n\nfloat dye = floor(vTone.x / 10.0);\ndiffuseColor.rgb *= vTone.x - dye * 10.0;' + DYE,
       // Head: skin is brighter than hair, and hair shines far less.
       rough: 'float skin = vTone.y > 0.5 ? smoothstep(0.1, 0.3, diffuseColor.r) : 0.0;\nroughnessFactor = mix(0.84, 0.56, skin);',
+      // Folds, seams and hair come from a picture of slopes that belongs to the character.
+      normal: folds ? `{
+        vec2 lean = (texture2D(uFolds, vMapUv).rg * 255.0 - 128.0) / 127.0 * (vTone.y > 0.5 ? 0.9 : 1.45) * smoothstep(40.0, 18.0, vViewPosition.z);
+        vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);
+        vec2 s0 = dFdx(vMapUv), s1 = dFdy(vMapUv);
+        vec3 r1 = cross(q1, normal), r0 = cross(normal, q0);
+        vec3 T = r1 * s0.x + r0 * s1.x, B = r1 * s0.y + r0 * s1.y;
+        float most = max(dot(T, T), dot(B, B));
+        if (most > 0.0) normal = normalize((T * lean.x + B * lean.y) * inversesqrt(most) + normal * sqrt(max(0.05, 1.0 - dot(lean, lean))));
+      }` : '',
       // Nobody stands in complete shade, or faces could not be read. Skin lets a little light through.
       light: 'reflectedLight.indirectDiffuse *= 1.3;\nif (vTone.y > 0.5 && vTone.z < 0.75) reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.16, 0.05, 0.03) * (1.0 - uDark);' + STUDIO,
     });

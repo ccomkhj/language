@@ -94,7 +94,7 @@ export class Wall {
     if (sides.includes('R')) h.face([p(u1, v0, o1), p(u1, v0, o0), p(u1, v1, o0), p(u1, v1, o1)], role, 0.9);
   }
   // The inside of an opening and the pane at its back.
-  hole(u0, v0, u1, v1, { depth = 0.17, kind = PANE.home, role = 'wall', frame = 'trim', floor = true } = {}) {
+  hole(u0, v0, u1, v1, { depth = 0.23, kind = PANE.home, role = 'wall', frame = 'trim', floor = true } = {}) {
     const p = (u, v, o) => this.at(u, v, o);
     const h = this.house;
     h.face([p(u0, v0, 0), p(u0, v0, -depth), p(u0, v1, -depth), p(u0, v1, 0)], role, [0.85, 0.6, 0.5, 0.8]);

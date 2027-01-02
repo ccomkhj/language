@@ -35,7 +35,7 @@ function crown(random, { count, size, balls, middle, clumps = 3 }) {
       const p = [bx + out[0] * r, by + out[1] * r, bz + out[2] * r];
       const turn = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), new Vector3(out[0] + (random() - 0.5) * 1.5, out[1] * 0.8 + (random() - 0.5) * 1.3 + 0.25, out[2] + (random() - 0.5) * 1.5).normalize());
       turn.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), random() * 7));
-      const s = size * (0.7 + random() * 0.5) * 0.5;
+      const s = size * (0.62 + random() * 0.6) * 0.5;
       const own = tone * (0.84 + random() * 0.3);
       const lean = [random() - 0.5, random() - 0.5, random() - 0.5];
       const corner = (x, y) => new Vector3(x * s, y * s, 0).applyQuaternion(turn).add(new Vector3(...p)).toArray();
@@ -116,7 +116,7 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
       trunk.bar(knee, [x * 0.9, y, z * 0.9], 0.07, '#b8a488', 5, 0.025);
       for (let n = 0; n < 3; n++) trunk.bar([(knee[0] + x * 0.9) / 2, (knee[1] + y) / 2, (knee[2] + z * 0.9) / 2], [x + (r() - 0.5) * b, y + (r() - 0.2) * b * 0.7, z + (r() - 0.5) * b], 0.035, '#b8a488', 4, 0.01);
     }
-    return { trunk: trunk.geometry(), crown: crown(r, { count: tier.leaves, size: 0.95, balls, middle: [0, 4, 0] }), far: crown(r, { count: 44, size: 1.75, balls, middle: [0, 4, 0], clumps: 1 }) };
+    return { trunk: trunk.geometry(), crown: crown(r, { count: tier.leaves, size: 0.92, balls, middle: [0, 4, 0] }), far: crown(r, { count: 60, size: 1.9, balls, middle: [0, 4, 0], clumps: 2 }) };
   });
   const green = ['#ffffff', '#e8f2d0', '#d6e6c2', '#f4ecc4', '#cfdcc8', '#f7dc9a', '#dfe8c8'];
   kinds.forEach((kind, k) => {
@@ -167,19 +167,19 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
   const blades = tuft(GRASS, 0.34, 0.3);
   const blossoms = tuft(FLOWERS, 0.34, 0.5);
   if (tier.tufts) {
-    for (const list of byRegion(tufts, 60)) set(blades, leaves, list, { shadow: false, tint: ['#e8e2b0', '#dfe6ae', '#f0e8c4', '#cfd8a0'], bright: 1.5 });
+    for (const list of byRegion(tufts, 60)) set(blades, leaves, list, { shadow: false, tint: ['#e8e2b0', '#dfe6ae', '#f0e8c4', '#cfd8a0'], bright: 2 });
   }
   // Short grass right around the player. The tufts move along with them, a whole field further each time.
   let lawn = null;
   if (tier.tufts) {
-    const field = 16;
+    const field = 12;
     const short = foliage(look, map, field / 2);
     const spots = Array.from({ length: tier.lawn }, () => ({ u: random() * field, v: random() * field, a: random() * 7, s: 0.5 + random() * 0.55, x: Infinity, z: Infinity, y: 0 }));
-    const mesh = new InstancedMesh(tuft(GRASS, 0.17, 0.2), short, spots.length);
+    const mesh = new InstancedMesh(tuft(GRASS, 0.19, 0.12), short, spots.length);
     mesh.receiveShadow = true;
     mesh.frustumCulled = false;
     const tones = ['#e6ebb4', '#d6e2a4', '#efe4b8', '#c8d698', '#dcdcae'];
-    spots.forEach((_, i) => mesh.setColorAt(i, ink(tones[i % 5]).clone().multiplyScalar(1.12 + (i % 7) * 0.06)));
+    spots.forEach((_, i) => mesh.setColorAt(i, ink(tones[i % 5]).clone().multiplyScalar(1.5 + (i % 7) * 0.07)));
     scene.add(mesh);
     lawn = (focus) => {
       let moved = false;
