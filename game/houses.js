@@ -334,11 +334,27 @@ export function buildHouse(h, kind, [x, z], { open, signed, seed, neighbours }) 
           const l = i % 2 ? 0.5 : 0.34;
           w.slab(u ? w.width - l : 0, y, u ? w.width : l, y + 0.36, 0, 0.04, 'trim', 'FTLR');
         }
+      } else if (!level) {
+        // The base course is darker, tiled, and carries the doors' canopies.
+        if (!shop) w.slab(0, v0, w.width, v0 + 0.95, 0, 0.06, 'base', 'FT');
+        for (const [a, b] of doors) w.slab(a - 0.5, 2.62, b + 0.5, 2.78, 0, 1.1, 'trim', 'FTBLR');
       } else if (level && style < 2) {
+        for (const [a, b, c] of openings) w.slab(a - 0.06, b - 0.07, c + 0.06, b, 0, 0.09, 'trim', 'FTB');
+        w.slab(0, v0 - 0.05, w.width, v0 + 0.05, 0, 0.035, 'trim', 'FTB');
         const loggia = openings.filter((_, i) => i % 2 === (style ? 1 : 0));
         for (const [a, b, c] of loggia) w.balcony(a - 0.15, c + 0.15, b - 0.5, 1.2, style === 1);
       } else if (kind === 'M' && level) {
         w.slab(0, v0 - 0.12, w.width, v0 + 0.12, 0, 0.1, 'trim', 'FTB');
+        for (const [a, b, c] of openings) {
+          w.slab(a - 0.06, b - 0.07, c + 0.06, b, 0, 0.12, 'trim', 'FTB');
+          const extra = random();
+          if (extra < 0.12) {
+            // An air conditioner under the window.
+            w.slab(a + 0.1, b - 0.72, a + 0.85, b - 0.2, 0.05, 0.38, 'sill', 'FTBLR');
+            w.slab(a + 0.2, b - 0.64, a + 0.62, b - 0.28, 0.38, 0.39, 'base', 'F');
+          }
+        }
+        for (let u = start + shift + gap / 2; u < w.width - 1; u += gap) w.slab(u - 0.09, v0 + 0.12, u + 0.09, v1 - 0.12, 0, 0.09, 'sill', 'FLR');
         // Coloured panels between the windows, or under them.
         openings.forEach(([a, b, c, d], i) => {
           const next = openings[i + 1]?.[0];
@@ -387,6 +403,26 @@ export function buildHouse(h, kind, [x, z], { open, signed, seed, neighbours }) 
   const alongZ = kind === 'F' ? ns.length > 0 : !ns.length;
   const peak = y + (kind === 'F' ? 5.2 : 3.4);
   const eave = y - 0.22;
+  // Windows and timbers of a gable towards the street. They sit in front of the wall.
+  function gable(side) {
+    const w = new Wall(h, side, top, random);
+    const mid = w.width / 2;
+    const half = w.width / 2;
+    for (const [u, v, a, b] of [[mid, y + 0.95, 0.9, 1.2], [mid, y + 3, 0.6, 0.7]]) {
+      if (v + b > peak - 0.5) continue;
+      w.slab(u - a / 2 - 0.1, v - 0.1, u + a / 2 + 0.1, v + b + 0.1, 0, 0.09, kind === 'F' ? 'beam' : 'trim', 'FTBLR');
+      h.pane([w.at(u - a / 2, v, 0.1), w.at(u + a / 2, v, 0.1), w.at(u + a / 2, v + b, 0.1), w.at(u - a / 2, v + b, 0.1)], [a, b], PANE.home, random());
+    }
+    if (kind !== 'F') return;
+    for (const v of [0.02, 2.45]) {
+      const reach = half * (1 - (v + 0.2) / (peak - 0.3 - y)) - 0.05;
+      w.slab(mid - reach, y + v, mid + reach, y + v + 0.2, 0, 0.06, 'beam', 'FTB');
+    }
+    for (const s of [-1, 1]) for (const d of [1.2, 2.5, 3.8]) {
+      const rise = (peak - 0.3 - y) * (1 - (d + 0.1) / half);
+      if (rise > 0.4) w.slab(mid + s * d - 0.09, y + 0.2, mid + s * d + 0.09, y + rise, 0, 0.045, 'beam', 'FLR');
+    }
+  }
   if (corner) {
     const p = [x, peak, z];
     const q = [[x0 - o, y, z1 + o], [x1 + o, y, z1 + o], [x1 + o, y, z0 - o], [x0 - o, y, z0 - o]];
@@ -400,41 +436,29 @@ export function buildHouse(h, kind, [x, z], { open, signed, seed, neighbours }) 
     h.use(LAYER.plain, 0.35, 0.8);
     h.lathe(x, z, [[0.16, peak - 0.1], [0.05, peak + 0.3], [0.13, peak + 0.5], [0.02, peak + 0.7], [0.005, peak + 1.3]], '#6d7270', 8);
   } else if (alongZ) {
-    slope(h, [x1 + o, eave, z1 + o], [x1 + o, eave, z0 - o], [x, peak, z0 - o], [x, peak, z1 + o]);
-    slope(h, [x0 - o, eave, z0 - o], [x0 - o, eave, z1 + o], [x, peak, z1 + o], [x, peak, z0 - o]);
+    // Towards a neighbour the roof stops at the party wall, where both meet in a valley.
+    const [r0, r1] = [open.includes('W') ? o : 0, open.includes('E') ? o : 0];
+    const low = (over) => (over ? eave : y + 0.14);
+    slope(h, [x1 + r1, low(r1), z1 + o], [x1 + r1, low(r1), z0 - o], [x, peak, z0 - o], [x, peak, z1 + o]);
+    slope(h, [x0 - r0, low(r0), z0 - o], [x0 - r0, low(r0), z1 + o], [x, peak, z1 + o], [x, peak, z0 - o]);
     ridge(h, [x, peak + 0.02, z0 - o], [x, peak + 0.02, z1 + o]);
-    gutter(h, [x1 + o, eave - 0.05, z0 - o], [x1 + o, eave - 0.05, z1 + o]);
-    gutter(h, [x0 - o, eave - 0.05, z0 - o], [x0 - o, eave - 0.05, z1 + o]);
+    if (r1) gutter(h, [x1 + o, eave - 0.05, z0 - o], [x1 + o, eave - 0.05, z1 + o]);
+    if (r0) gutter(h, [x0 - o, eave - 0.05, z0 - o], [x0 - o, eave - 0.05, z1 + o]);
     h.face([[x0, y, z1], [x1, y, z1], [x, peak - 0.3, z1]], 'wall', [1, 1, 0.75]);
     h.face([[x1, y, z0], [x0, y, z0], [x, peak - 0.3, z0]], 'wall', [1, 1, 0.75]);
-    for (const side of ns) {
-      const w = new Wall(h, side, top, random);
-      const mid = side === 'S' ? x - x0 : x1 - x;
-      // Gable windows sit in front of the wall, in a frame as deep as they are.
-      for (const [u, v, a, b] of [[mid, y + 0.95, 0.9, 1.2], [mid, y + 3, 0.6, 0.7]]) {
-        w.slab(u - a / 2 - 0.1, v - 0.1, u + a / 2 + 0.1, v + b + 0.1, 0, 0.09, 'beam', 'FTBLR');
-        h.pane([w.at(u - a / 2, v, 0.1), w.at(u + a / 2, v, 0.1), w.at(u + a / 2, v + b, 0.1), w.at(u - a / 2, v + b, 0.1)], [a, b], PANE.home, random());
-      }
-      if (kind === 'F') {
-        const half = (x1 - x0) / 2;
-        for (const v of [0.02, 2.45]) {
-          const reach = half * (1 - (v + 0.2) / (peak - 0.3 - y)) - 0.05;
-          w.slab(mid - reach, y + v, mid + reach, y + v + 0.2, 0, 0.06, 'beam', 'FTB');
-        }
-        for (const s of [-1, 1]) for (const d of [1.2, 2.5, 3.8]) {
-          const rise = (peak - 0.3 - y) * (1 - (d + 0.1) / half);
-          if (rise > 0.4) w.slab(mid + s * d - 0.09, y + 0.2, mid + s * d + 0.09, y + rise, 0, 0.045, 'beam', 'FLR');
-        }
-      }
-    }
+    for (const side of ns) gable(side);
   } else {
-    slope(h, [x0 - o, eave, z1 + o], [x1 + o, eave, z1 + o], [x1 + o, peak, z], [x0 - o, peak, z]);
-    slope(h, [x1 + o, eave, z0 - o], [x0 - o, eave, z0 - o], [x0 - o, peak, z], [x1 + o, peak, z]);
-    ridge(h, [x0 - o, peak + 0.02, z], [x1 + o, peak + 0.02, z]);
-    gutter(h, [x0 - o, eave - 0.05, z1 + o], [x1 + o, eave - 0.05, z1 + o]);
-    gutter(h, [x0 - o, eave - 0.05, z0 - o], [x1 + o, eave - 0.05, z0 - o]);
-    h.face([[x1, y, z1], [x1, y, z0], [x1, peak - 0.3, z]], 'wall2');
-    h.face([[x0, y, z0], [x0, y, z1], [x0, peak - 0.3, z]], 'wall2');
+    const [r0, r1] = [open.includes('N') ? o : 0, open.includes('S') ? o : 0];
+    const [g0, g1] = [open.includes('W') ? o : 0, open.includes('E') ? o : 0];
+    const low = (over) => (over ? eave : y + 0.14);
+    slope(h, [x0 - g0, low(r1), z1 + r1], [x1 + g1, low(r1), z1 + r1], [x1 + g1, peak, z], [x0 - g0, peak, z]);
+    slope(h, [x1 + g1, low(r0), z0 - r0], [x0 - g0, low(r0), z0 - r0], [x0 - g0, peak, z], [x1 + g1, peak, z]);
+    ridge(h, [x0 - g0, peak + 0.02, z], [x1 + g1, peak + 0.02, z]);
+    if (r1) gutter(h, [x0 - g0, eave - 0.05, z1 + o], [x1 + g1, eave - 0.05, z1 + o]);
+    if (r0) gutter(h, [x0 - g0, eave - 0.05, z0 - o], [x1 + g1, eave - 0.05, z0 - o]);
+    h.face([[x1, y, z1], [x1, y, z0], [x1, peak - 0.3, z]], g1 ? 'wall' : 'wall2', [1, 1, 0.75]);
+    h.face([[x0, y, z0], [x0, y, z1], [x0, peak - 0.3, z]], g0 ? 'wall' : 'wall2', [1, 1, 0.75]);
+    for (const side of ew) gable(side);
   }
   if (kind === 'A') dormers(h, { x, z, top, y, peak, sides: corner ? open : alongZ ? ['E', 'W'] : ['N', 'S'], random, corner });
   chimney(h, x + (random() < 0.5 ? 2.2 : -2.2), z + (random() < 0.5 ? 1.4 : -1.4), y + 0.8, peak + 0.5);

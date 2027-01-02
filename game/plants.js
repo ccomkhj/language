@@ -10,30 +10,50 @@ const GRASS = [0.504, 0.504, 0.746, 0.992];
 const BOX = [0.754, 0.008, 0.996, 0.496];
 const FLOWERS = [0.754, 0.504, 0.996, 0.992];
 
-// A crown: cards on a cloud of a few balls, lit as if the crown were round.
-function crown(random, { count, size, balls, middle }) {
+// A crown: clumps of leaves on a few large boughs. Every clump is light on top and dark below,
+// and so is the crown as a whole. That is what makes a tree look like one.
+function crown(random, { count, size, balls, middle, clumps = 3 }) {
   const cards = new Cards();
-  for (let i = 0; i < count; i++) {
-    const [bx, by, bz, br] = balls[i % balls.length];
-    const [a, b] = [random() * 2 * Math.PI, Math.acos(1 - 2 * ((i + 0.5) / count))];
-    const out = [Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a)];
-    const r = br * (i % 4 ? 0.7 + random() * 0.24 : 0.35 + random() * 0.3);
-    const p = [bx + out[0] * r, by + out[1] * r, bz + out[2] * r];
-    const turn = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), new Vector3(out[0] + (random() - 0.5) * 1.3, out[1] * 0.8 + (random() - 0.5) * 1.1 + 0.2, out[2] + (random() - 0.5) * 1.3).normalize());
-    turn.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), random() * 7));
-    const s = size * (0.75 + random() * 0.5) * 0.5;
-    const corner = (x, y) => new Vector3(x * s, y * s, 0).applyQuaternion(turn).add(new Vector3(...p)).toArray();
-    const normal = (q) => {
-      const n = [(q[0] - middle[0]) * 0.8, (q[1] - middle[1]) + 0.35, (q[2] - middle[2]) * 0.8];
-      const l = Math.hypot(...n) || 1;
-      return n.map((v) => v / l);
-    };
-    // Deep inside and low down a crown is dark.
-    const dark = (q) => {
-      const deep = Math.hypot((q[0] - middle[0]) / 2.3, (q[1] - middle[1]) / 2.6, (q[2] - middle[2]) / 2.3);
-      return Math.min(0.98, 0.3 + 0.62 * deep ** 1.6 + Math.max(-0.12, (q[1] - middle[1]) * 0.09));
-    };
-    cards.add(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), TWIG, normal, undefined, dark);
+  const lumps = [];
+  for (const [x, y, z, r] of balls) {
+    lumps.push([x, y, z, r * 0.8]);
+    for (let n = 0; n < clumps; n++) {
+      const [a, up] = [random() * 2 * Math.PI, random() * 1.5 - 0.6];
+      const flat = Math.sqrt(Math.max(0, 1 - up * up));
+      const k = r * (0.72 + random() * 0.22);
+      lumps.push([x + Math.sin(a) * flat * k, y + up * k, z + Math.cos(a) * flat * k, r * (0.42 + random() * 0.2)]);
+    }
+  }
+  const total = lumps.reduce((sum, [, , , r]) => sum + r * r, 0);
+  for (const [bx, by, bz, br] of lumps) {
+    const many = Math.max(3, Math.round((count * br * br) / total));
+    const tone = 0.86 + random() * 0.24;
+    for (let i = 0; i < many; i++) {
+      const [a, b] = [i * 2.39996 + random() * 0.6, Math.acos(1 - 2 * ((i + 0.5) / many))];
+      const out = [Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a)];
+      const r = br * (0.62 + random() * 0.3);
+      const p = [bx + out[0] * r, by + out[1] * r, bz + out[2] * r];
+      const turn = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), new Vector3(out[0] + (random() - 0.5) * 1.5, out[1] * 0.8 + (random() - 0.5) * 1.3 + 0.25, out[2] + (random() - 0.5) * 1.5).normalize());
+      turn.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), random() * 7));
+      const s = size * (0.7 + random() * 0.5) * 0.5;
+      const own = tone * (0.84 + random() * 0.3);
+      const lean = [random() - 0.5, random() - 0.5, random() - 0.5];
+      const corner = (x, y) => new Vector3(x * s, y * s, 0).applyQuaternion(turn).add(new Vector3(...p)).toArray();
+      const normal = (q) => {
+        const near = [q[0] - bx, q[1] - by, q[2] - bz];
+        const whole = [q[0] - middle[0], q[1] - middle[1], q[2] - middle[2]];
+        const n = [0, 1, 2].map((k) => (near[k] / br) * 0.62 + (whole[k] / 2.4) * 0.5 + lean[k] * 0.55 + (k === 1 ? 0.18 : 0));
+        const l = Math.hypot(...n) || 1;
+        return n.map((v) => v / l);
+      };
+      const dark = (q) => {
+        const rise = Math.max(-1, Math.min(1, (q[1] - by) / br));
+        const deep = Math.min(1, Math.hypot((q[0] - middle[0]) / 2.2, (q[1] - middle[1]) / 2.5, (q[2] - middle[2]) / 2.2));
+        const crownwise = 0.3 + 0.7 * deep ** 1.5 + Math.max(-0.14, Math.min(0.1, (q[1] - middle[1]) * 0.08));
+        return Math.max(0.1, Math.min(0.98, crownwise * (0.66 + 0.34 * rise) * own));
+      };
+      cards.add(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), TWIG, normal, undefined, dark);
+    }
   }
   return cards.geometry();
 }
@@ -72,10 +92,15 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
     return [...regions.values()];
   };
 
-  /* Two kinds of tree, each about seven metres high. */
-  const kinds = [5, 23].map((seed, k) => {
+  /* Three kinds of tree, each about seven metres high. */
+  const shapes = [
+    [[0, 5.1, 0, 1.75], [1.15, 4.3, 0.5, 1.3], [-1.1, 4.4, 0.4, 1.35], [0.2, 4.2, -1.2, 1.3], [0.1, 3.9, 1.1, 1.15]],
+    [[0, 5.6, 0, 1.5], [0.9, 4.5, 0.3, 1.35], [-0.8, 4.4, -0.5, 1.35], [0.1, 4.2, -1, 1.2], [-0.2, 4.1, 1, 1.25]],
+    [[0, 6.6, 0, 1.05], [0.35, 5.5, 0.2, 1.3], [-0.4, 4.7, -0.2, 1.4], [0.3, 3.8, 0.4, 1.3], [-0.1, 3.5, -0.5, 1.15]],
+  ];
+  const kinds = [5, 23, 61].map((seed, k) => {
     const r = seeded(seed);
-    const balls = k ? [[0, 5.6, 0, 1.5], [0.9, 4.5, 0.3, 1.35], [-0.8, 4.4, -0.5, 1.35], [0.1, 4.2, -1, 1.2], [-0.2, 4.1, 1, 1.25]] : [[0, 5.1, 0, 1.75], [1.15, 4.3, 0.5, 1.3], [-1.1, 4.4, 0.4, 1.35], [0.2, 4.2, -1.2, 1.3], [0, 3.9, 1.1, 1.15]];
+    const balls = shapes[k];
     const trunk = new Mesher().use(LAYER.bark, 0.5);
     const rise = [[0, -0.05, 0, 0.27], [0.02, 0.35, 0, 0.2], [0.06, 1.6, 0.03, 0.165], [0, 2.9, 0, 0.14], [0.05, 4.6, 0.02, 0.06]];
     for (let i = 0; i + 1 < rise.length; i++) trunk.bar(rise[i].slice(0, 3), rise[i + 1].slice(0, 3), rise[i][3], '#b8a488', 7, rise[i + 1][3]);
@@ -91,11 +116,11 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
       trunk.bar(knee, [x * 0.9, y, z * 0.9], 0.07, '#b8a488', 5, 0.025);
       for (let n = 0; n < 3; n++) trunk.bar([(knee[0] + x * 0.9) / 2, (knee[1] + y) / 2, (knee[2] + z * 0.9) / 2], [x + (r() - 0.5) * b, y + (r() - 0.2) * b * 0.7, z + (r() - 0.5) * b], 0.035, '#b8a488', 4, 0.01);
     }
-    return { trunk: trunk.geometry(), crown: crown(r, { count: tier.leaves, size: 0.95, balls, middle: [0, 4, 0] }), far: crown(r, { count: 40, size: 1.9, balls, middle: [0, 4, 0] }) };
+    return { trunk: trunk.geometry(), crown: crown(r, { count: tier.leaves, size: 0.95, balls, middle: [0, 4, 0] }), far: crown(r, { count: 44, size: 1.75, balls, middle: [0, 4, 0], clumps: 1 }) };
   });
-  const green = ['#ffffff', '#e8f2d0', '#d6e6c2', '#f4ecc4', '#cfdcc8'];
+  const green = ['#ffffff', '#e8f2d0', '#d6e6c2', '#f4ecc4', '#cfdcc8', '#f7dc9a', '#dfe8c8'];
   kinds.forEach((kind, k) => {
-    const mine = trees.filter((_, i) => i % 2 === k).map((t) => ({ ...t, a: random() * 7 }));
+    const mine = trees.filter((_, i) => (i * 7 + (i >> 2)) % 3 === k).map((t) => ({ ...t, a: random() * 7 }));
     for (const list of byRegion(mine.filter((t) => !t.far), 110)) {
       set(kind.trunk, look.surface, list);
       set(kind.crown, leaves, list, { tint: green });
@@ -142,7 +167,7 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
   const blades = tuft(GRASS, 0.34, 0.3);
   const blossoms = tuft(FLOWERS, 0.34, 0.5);
   if (tier.tufts) {
-    for (const list of byRegion(tufts, 60)) set(blades, leaves, list, { shadow: false, tint: ['#ffffc0', '#f4ffb8', '#ffffd8'], bright: 1.6 });
+    for (const list of byRegion(tufts, 60)) set(blades, leaves, list, { shadow: false, tint: ['#e8e2b0', '#dfe6ae', '#f0e8c4', '#cfd8a0'], bright: 1.5 });
   }
   // Short grass right around the player. The tufts move along with them, a whole field further each time.
   let lawn = null;
@@ -153,8 +178,8 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
     const mesh = new InstancedMesh(tuft(GRASS, 0.17, 0.2), short, spots.length);
     mesh.receiveShadow = true;
     mesh.frustumCulled = false;
-    const tones = ['#f6ffc4', '#eaf7b4', '#fff6cc', '#dcebaa'];
-    spots.forEach((_, i) => mesh.setColorAt(i, ink(tones[i % 4]).clone().multiplyScalar(1.3)));
+    const tones = ['#e6ebb4', '#d6e2a4', '#efe4b8', '#c8d698', '#dcdcae'];
+    spots.forEach((_, i) => mesh.setColorAt(i, ink(tones[i % 5]).clone().multiplyScalar(1.12 + (i % 7) * 0.06)));
     scene.add(mesh);
     lawn = (focus) => {
       let moved = false;

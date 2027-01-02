@@ -9,7 +9,7 @@ import { groundY } from './map.mjs';
 import { glow } from './town.js';
 
 const ROOM = 20; // How many copies of one body and level of detail can be on screen.
-export const WOMEN = ['f8', 'f9', 'f10', 'f11', 'f12', 'f1'];
+export const WOMEN = ['f8', 'f9', 'f10', 'f2', 'f12', 'f1'];
 export const MEN = ['m7', 'm8', 'm9', 'm10', 'm11', 'm12'];
 
 function open(buffer) {
@@ -121,6 +121,14 @@ export class Library {
     const [local, out, turn, at, one] = [new Matrix4(), new Matrix4(), new Quaternion(), new Vector3(), new Vector3(1, 1, 1)];
     const clips = {};
     const half = DataUtils.toHalfFloat;
+    // The recorded glances go far over the shoulder. Held back towards the quiet pose they look natural,
+    // and two movements never turn the head in opposite directions while one runs into the other.
+    const calm = { look: 0.45, stand: 0.4 };
+    const upper = set.bones.map((name) => /spine|neck|head/i.test(name));
+    const quiet = set.bones.map((_, b) => {
+      const k = (set.clips.idle.start * count + b) * 4;
+      return new Quaternion(set.turns[k], set.turns[k + 1], set.turns[k + 2], set.turns[k + 3]).normalize();
+    });
     let row = 0;
     for (const name of names) {
       const clip = set.clips[name];
@@ -130,6 +138,7 @@ export class Library {
         for (let b = 0; b < count; b++) {
           const k = (from * count + b) * 4;
           turn.set(set.turns[k], set.turns[k + 1], set.turns[k + 2], set.turns[k + 3]).normalize();
+          if (calm[name] && upper[b]) turn.slerp(quiet[b], calm[name]);
           const p = set.parents[b];
           if (p < 0) {
             // On a bike the saddle decides the height, not the legs.
@@ -197,7 +206,7 @@ export class Library {
       mesh.visible = false;
       return { mesh, geometry, own, count: 0 };
     });
-    return { levels, clips };
+    return { levels, clips, texture };
   }
 }
 
@@ -237,8 +246,15 @@ export class Crowd {
 
     const size = p.size ?? 1;
     let wish = p.pose === 'talk' ? s.talk : p.pose;
-    if (!wish || wish === 'walk' || wish === 'idle') wish = s.speed > 3.1 ? 'run' : s.speed > 0.25 ? 'walk' : p.pose === 'idle' && p.heard ? 'listen' : (s.t + s.wink * 9) % 23 < 5.5 ? 'look' : s.rest;
-    if (wish !== s.clip) Object.assign(s, { clip: wish, old: s.row, fade: 1, t: wish === 'look' ? s.t : s.t });
+    if (!wish || wish === 'walk' || wish === 'idle') {
+      wish = s.speed > 3.1 ? 'run' : s.speed > 0.25 ? 'walk' : p.pose === 'idle' && p.heard ? 'listen' : s.rest;
+      // Now and then a glance around, from its beginning to its end.
+      s.calm = wish === s.rest ? (s.calm ?? s.wink * 4) + dt : 0;
+      const glance = body.clips.look.count / body.clips.look.fps - 0.3;
+      if (s.calm > 14 + s.wink) wish = 'look';
+      if (s.calm > 14 + s.wink + glance) [s.calm, wish] = [0, s.rest];
+    } else s.calm = 0;
+    if (wish !== s.clip) Object.assign(s, { clip: wish, old: s.row, fade: 1, t: wish === 'look' ? 0 : s.t });
     s.fade = Math.max(0, s.fade - dt / 0.24);
     const clip = body.clips[s.clip] ?? body.clips.idle;
     if (s.clip === 'walk' || s.clip === 'run') s.cycle = (s.cycle + (moved < 2 ? moved : 0) / (clip.metres * size)) % 1;
@@ -251,7 +267,7 @@ export class Crowd {
     const level = body.levels[far < this.tier.near ? 0 : far < 22 ? 1 : 2];
     if (level.count >= ROOM) return;
     const speaking = p.pose === 'talk';
-    const wanted = speaking ? Math.max(0, Math.sin(time * 11.3 + s.wink) * 0.34 + Math.sin(time * 17.9) * 0.26 + 0.12) : 0;
+    const wanted = speaking ? Math.max(0, Math.sin(time * 11.3 + s.wink) * 0.2 + Math.sin(time * 17.9) * 0.15 + 0.08) : 0;
     s.mouth += (wanted - s.mouth) * Math.min(1, dt * 22);
     const lid = (time + s.wink) % 4.1;
     const fade = s.fade * s.fade * (3 - 2 * s.fade);

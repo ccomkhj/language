@@ -8,7 +8,7 @@ import { Mesher, ink } from './mesher.js';
 const MAX = 56;
 const TYRE = '#1b1c1d';
 
-function bike() {
+export function bike() {
   const m = new Mesher();
   const steel = () => m.use(16, 0.25, 0.85);
   const paint = () => m.use(16, 0.3, 0.25);
@@ -79,7 +79,7 @@ function under() {
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const edge = Math.min(Math.min(x, size - 1 - x) / 14, Math.min(y, size - 1 - y) / 8, 1);
-      data[(y * size + x) * 4 + 3] = 205 * edge * edge * (3 - 2 * edge);
+      data[(y * size + x) * 4 + 3] = 235 * edge * edge * (3 - 2 * edge);
     }
   }
   const texture = new DataTexture(data, size, size);
@@ -142,6 +142,7 @@ export class Fleet {
         diffuseColor.rgb = diffuseColor.rgb + vTint.rgb * (1.0 - diffuseColor.a) * mix(0.7, 1.0, smoothstep(0.1, 0.75, vWorld.y));
         // Dust from the road on the lower half.
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.14, 0.115), smoothstep(0.75, 0.2, vWorld.y) * 0.3 * (0.4 + 0.9 * noise2(vec2(vWorld.x + vWorld.z, vWorld.y * 3.0) * 4.0)) * step(0.12, made.r));
+        diffuseColor.rgb *= mix(1.0, 0.35, step(made.r, 0.1));
         diffuseColor.a = 1.0;
       `,
       rough: 'roughnessFactor = clamp(made.r, 0.03, 1.0);',
@@ -151,7 +152,9 @@ export class Fleet {
       light: /* glsl */ `
         {
           float facing = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
-          reflectedLight.indirectSpecular += radiance * (1.0 - made.g) * step(made.r, 0.45) * ((made.r < 0.1 ? 0.26 : 0.035) + 0.45 * pow(1.0 - facing, 4.0));
+          float pane = step(made.r, 0.1);
+          vec3 seen = mirrored(normal, normalize(vViewPosition));
+          reflectedLight.indirectSpecular += seen * (1.0 - made.g) * step(made.r, 0.45) * mix((0.05 + 0.6 * pow(1.0 - facing, 3.6)) * (1.0 - 0.6 * max(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)), 0.0)), 0.2 + 0.7 * pow(1.0 - facing, 2.6), pane);
         }
       `,
     });

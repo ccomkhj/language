@@ -1,6 +1,6 @@
 {
   "people": {
-    "emine": { "name": "Emine", "role": "Kiosk", "place": "kiosk", "look": { "female": true, "avatar": "f2" }, "pitch": 1.0 },
+    "emine": { "name": "Emine", "role": "Kiosk", "place": "kiosk", "look": { "female": true, "avatar": "f11" }, "pitch": 1.0 },
     "mila": { "name": "Mila", "role": "WG", "place": "wg", "offset": [-1.2, 0], "look": { "female": true, "avatar": "f3" }, "pitch": 1.2 },
     "jonas": { "name": "Jonas", "role": "WG", "place": "wg", "offset": [1.6, 0], "look": { "avatar": "m2" }, "pitch": 0.9 },
     "krause": { "name": "Krause", "role": "Bürgeramt", "place": "buergeramt", "look": { "avatar": "m3" }, "pitch": 0.8 },

@@ -143,6 +143,7 @@ export const glass = (look) =>
     rough: 'roughnessFactor = mix(0.55, 0.035, shine);',
     metal: 'metalnessFactor = shine;',
     emit: 'totalEmissiveRadiance += room;',
+    light: 'if (shine > 0.0) reflectedLight.indirectSpecular += (mirrored(normal, normalize(vViewPosition)) - radiance) * shine * (0.17 + 0.6 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 4.0));',
     normal: /* glsl */ `
       if (shine > 0.0) {
         // Old panes never hang quite straight, so each one mirrors something else.
@@ -209,7 +210,7 @@ export function foliage(look, map, reach = 0) {
       // Cards of a crown that are seen from the side would look like stripes.
       if (vLit < 0.995) {
         float turned = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), normalize(vViewPosition)));
-        if (turned < 0.34 && turned < 0.16 + 0.18 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.00583715, 0.06711056))))) discard;
+        diffuseColor.a *= smoothstep(0.1, 0.42, turned);
       }
       diffuseColor.rgb *= vLit;
       // Leaves between the camera and the player dissolve.
@@ -217,8 +218,10 @@ export function foliage(look, map, reach = 0) {
         float near = smoothstep(uFree * 0.9 + 1.0, uFree * 0.9 - 1.0, vViewPosition.z);
         vec2 off = gl_FragCoord.xy / uView - 0.5;
         near *= smoothstep(0.62, 0.3, length(off * vec2(1.0, 0.8)));
-        near *= smoothstep(0.9, 1.6, vWorld.y);
-        if (near > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.98 + 0.01) discard;
+        near = max(near, smoothstep(4.6, 3.2, vViewPosition.z)) * smoothstep(0.9, 1.6, vWorld.y);
+        // Leaf by leaf, not in a pattern of dots.
+        vec3 leaf = floor(vWorld * 9.0);
+        if (near > hash21(leaf.xz * 0.37 + leaf.y * 1.7) * 0.96 + 0.02) discard;
       }
     `,
     fragmentPars: 'varying float vLit;\nuniform float uFree; uniform vec2 uView;',

@@ -38,6 +38,25 @@ const NOISE = /* glsl */ `
   float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise2(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.1; a *= 0.5; } return v; }
 `;
 
+// What paint and glass mirror: sky, clouds, a row of houses, the street. Sharper than the blurred light around.
+const MIRROR = /* glsl */ `
+  vec3 mirrored(vec3 normal, vec3 towardsEye) {
+    vec3 way = inverseTransformDirection(reflect(-towardsEye, normal), viewMatrix);
+    float high = max(way.y, 0.0);
+    vec3 c = mix(uLow, uTop, 1.0 - exp(-high * 3.6));
+    vec2 at = way.xz / (high + 0.14) * 1.6;
+    c = mix(c, uCloud * 1.15, smoothstep(0.46, 0.68, noise2(at) * 0.62 + noise2(at * 2.7 + 3.0) * 0.38) * smoothstep(0.02, 0.2, high) * 0.85);
+    float turn = atan(way.z, way.x) * 5.0;
+    float h1 = hash21(vec2(floor(turn), 1.0));
+    float line = 0.1 + 0.2 * h1 - 0.1 * abs(fract(turn) - 0.5) * step(0.5, h1);
+    vec3 house = uLow * mix(vec3(0.3, 0.24, 0.19), vec3(0.5, 0.45, 0.38), h1);
+    house *= 1.0 - 0.45 * step(0.45, fract(turn * 5.0)) * step(0.5, fract(way.y * 22.0));
+    float soft = 0.006 + fwidth(way.y);
+    c = mix(house, c, smoothstep(line - soft, line + soft, way.y));
+    return mix(c, uLow * vec3(0.2, 0.19, 0.18), smoothstep(0.015 + soft, -0.02 - soft, way.y));
+  }
+`;
+
 export async function loadSurfaces(base) {
   const read = async (file) => {
     const image = await createImageBitmap(await (await fetch(new URL(file, base))).blob(), { colorSpaceConversion: 'none' });
@@ -95,7 +114,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
     varying vec3 vWorld;
     uniform sampler2D uGround;
     uniform vec2 uGroundSize;
-    uniform vec3 uSunView, uLow, uGlow;
+    uniform vec3 uSunView, uLow, uGlow, uTop, uCloud;
     uniform float uDark, uWet, uTime;
   `;
   // Lamplight and the shade in corners come from one picture of the town seen from above.
@@ -141,7 +160,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
             vWorld = (modelMatrix * at).xyz; }
           ${world}`);
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\n${FRAGMENT_PARS}\n${NOISE}\n${fragmentPars}`)
+        .replace('#include <common>', `#include <common>\n${FRAGMENT_PARS}\n${NOISE}\n${MIRROR}\n${fragmentPars}`)
         .replace('#include <color_fragment>', `#include <color_fragment>\n${colour}`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${rough}`)
         .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${metal}`)
@@ -207,7 +226,11 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
           float patch1 = fbm(vWorld.xz * 0.16), patch2 = noise2(vWorld.xz * 0.9 + 4.0), fine = noise2(vWorld.xz * 7.0);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.35, 1.12, 0.8), smoothstep(0.45, 0.72, patch1) * 0.8);
           diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1))) * vec3(0.96, 1.0, 0.72), diffuseColor.rgb, 0.78);
-          diffuseColor.rgb *= mix(0.72, 1.12, smoothstep(0.2, 0.8, patch2)) * mix(0.82, 1.1, fine);
+          diffuseColor.rgb *= mix(0.66, 1.1, smoothstep(0.2, 0.8, patch2)) * mix(0.78, 1.1, fine);
+          float earth = smoothstep(0.6, 0.72, fbm(vWorld.xz * 0.31 + 11.0) * 0.8 + patch2 * 0.2 + fine * 0.08);
+          float pale = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1));
+          diffuseColor.rgb = mix(diffuseColor.rgb, pale * vec3(1.45, 1.05, 0.68), earth * 0.7);
+          diffuseColor.rgb = mix(vec3(pale) * vec3(1.02, 1.0, 0.6), diffuseColor.rgb, 0.72) * vec3(0.86, 0.9, 0.84);
         }
         // Woods on the hills.
         if (vLayer == 10.0 && vWorld.y > 1.0) {
@@ -228,10 +251,21 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
           float stain = smoothstep(0.62, 0.74, noise2(vWorld.xz * 0.55 + 2.0)) * smoothstep(0.4, 0.65, noise2(vWorld.xz * 2.3));
           diffuseColor.rgb *= 1.0 - 0.28 * stain;
         }
-        if (!flatUp && vLayer < 6.5) {
+        if (flatUp && vLayer > 1.5 && vLayer < 3.5) {
+          // Paving settles and is relaid: whole fields differ, and the middle is trodden smooth and grey.
+          float field = noise2(vWorld.xz * 0.07 + 5.0), worn = fbm(vWorld.xz * 0.23 + 2.0);
+          float pale = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1));
+          diffuseColor.rgb = mix(diffuseColor.rgb, pale * vec3(1.02, 1.0, 0.97), smoothstep(0.3, 0.7, field) * 0.55);
+          diffuseColor.rgb *= mix(0.74, 1.08, smoothstep(0.3, 0.62, worn));
+          float moss = smoothstep(0.6, 0.74, fbm(vWorld.xz * 0.5 + 21.0)) * (1.0 - relief.b) * 1.6;
+          diffuseColor.rgb = mix(diffuseColor.rgb, pale * vec3(0.66, 0.78, 0.38), clamp(moss, 0.0, 0.5));
+        }
+        if (!flatUp && (vLayer < 6.5 || abs(vLayer - 13.0) < 0.5)) {
           // Rain has run down the walls, and dirt splashes up from the street.
           float streak = texture(uColour, vec3(vFlat.x * 0.9, vFlat.y * 0.06, 4.0)).g;
+          float run = noise2(vec2(dot(vWorld.xz, vAlong.xz) * 2.6, vWorld.y * 0.13)) * 0.65 + noise2(vec2(dot(vWorld.xz, vAlong.xz) * 9.0, vWorld.y * 0.35)) * 0.35;
           diffuseColor.rgb *= mix(1.0, smoothstep(0.1, 0.75, streak), 0.22);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.66, 0.63, 0.57), smoothstep(0.5, 0.78, run) * 0.6);
           diffuseColor.rgb *= mix(0.72, 1.0, smoothstep(0.0, 1.1, vWorld.y + streak * 0.5));
         }
       }

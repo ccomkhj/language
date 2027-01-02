@@ -717,7 +717,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     // Headlights on the road, for everybody who is driving.
     beams.visible = darkness(hour) > 0.1;
     if (beams.visible) {
-      beams.material.opacity = darkness(hour) * 0.42;
+      beams.material.opacity = darkness(hour) * 0.3;
       beams.count = 0;
       for (const v of player.vehicle ? [player.vehicle, ...traffic.cars] : traffic.cars) {
         if (beams.count >= 16 || Math.hypot(v.x - player.x, v.z - player.z) > 75) continue;

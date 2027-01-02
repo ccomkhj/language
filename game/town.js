@@ -5,6 +5,7 @@ import { COLS, CURB, DIRS, PLACES, ROWS, STEP, T, centre, isHouse, isRoad, place
 import { glass, paper, water } from './materials.js';
 import { Mesher, Panes, ink, mixed, seeded } from './mesher.js';
 import { plant } from './plants.js';
+import { bike } from './vehicles.js';
 
 export const INKS = [
   ['#4a1522', '#f6b73c'],
@@ -557,8 +558,10 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
       walls.push([sx - 1.7, sz - 1, sx + 1.7, sz + 1, 1]);
     });
 
-    for (const [c, r0] of [[10.35, 10.8], [10.35, 11.35], [10.75, 11.1], [10.75, 11.7]]) {
-      const [tx, tz] = [c * T, r0 * T];
+    for (const [c, r0] of [[10.35, 10.8], [10.35, 11.35], [10.75, 11.1], [10.75, 11.7]]) parasol(c * T, r0 * T, '#a3291a');
+  }
+  function parasol(tx, tz, main) {
+    {
       const s = chunkAt(tx, tz);
       s.use(LAYER.plain, 0.4, 0.6);
       s.lathe(tx, tz, [[0.26, 0], [0.26, 0.03], [0.03, 0.08], [0.03, 0.72]], IRON, 10);
@@ -572,7 +575,7 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
       for (let n = 0; n < 8; n++) {
         const at = (k, rad, y) => [tx + Math.sin((k / 8) * 2 * Math.PI) * rad, y, tz + Math.cos((k / 8) * 2 * Math.PI) * rad];
         const q = [at(n, 1.55, 2.12), at(n + 1, 1.55, 2.12), at(n + 0.5, 0, 2.62)];
-        const cloth = n % 2 ? '#a3291a' : '#e3dccb';
+        const cloth = n % 2 ? main : '#e3dccb';
         s.face(q, cloth);
         s.face([...q].reverse(), cloth, 0.55);
         const skirt = [at(n, 1.56, 1.96), at(n + 1, 1.56, 1.96), at(n + 1, 1.55, 2.12), at(n, 1.55, 2.12)];
@@ -793,6 +796,64 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
     }
   }
 
+  // Squares are for staying: trees in the paving with a bench below, café tables, bicycles, boards, barrows.
+  const standing = [];
+  const pits = [];
+  const flock = [];
+  {
+    const q = seeded(513);
+    const rack = (x, z, turn) => {
+      const m = chunkAt(x, z);
+      m.use(LAYER.plain, 0.35, 0.8);
+      const along = [Math.cos(turn), -Math.sin(turn)];
+      for (let i = -2; i <= 2; i++) {
+        const [a, b] = [x + along[0] * i * 0.75, z + along[1] * i * 0.75];
+        const [u, v] = [Math.sin(turn) * 0.38, Math.cos(turn) * 0.38];
+        m.bar([a - u, 0, b - v], [a - u, 0.78, b - v], 0.024, '#a4aaab', 6);
+        m.bar([a + u, 0, b + v], [a + u, 0.78, b + v], 0.024, '#a4aaab', 6);
+        m.bar([a - u, 0.78, b - v], [a + u, 0.78, b + v], 0.024, '#a4aaab', 6);
+        if (q() < 0.72) standing.push({ x: a + along[0] * 0.17, z: b + along[1] * 0.17, yaw: turn + (q() < 0.5 ? Math.PI : 0) + (q() - 0.5) * 0.12, colour: ['#a5321f', '#274a7a', '#2c5a3c', '#c9c5b8', '#26282b', '#c08a24'][Math.floor(q() * 6)] });
+      }
+      posts.push([x + along[0] * 0.8, z + along[1] * 0.8, 1.05], [x - along[0] * 0.8, z - along[1] * 0.8, 1.05]);
+    };
+    const board = (x, z, turn) => {
+      const m = chunkAt(x, z);
+      const [s, c] = [Math.sin(turn), Math.cos(turn)];
+      const p = (a, y, b) => [x + a * c + b * s, y, z - a * s + b * c];
+      for (const e of [1, -1]) {
+        const sheet = (w, y0, y1, o) => [p(-w * e, y0, e * (0.3 - y0 * 0.24 + o)), p(w * e, y0, e * (0.3 - y0 * 0.24 + o)), p(w * e, y1, e * (0.3 - y1 * 0.24 + o)), p(-w * e, y1, e * (0.3 - y1 * 0.24 + o))];
+        m.use(LAYER.planks, 0.45);
+        m.face(sheet(0.33, 0, 1.12, 0), '#8c6a45');
+        m.face(sheet(0.33, 0, 1.12, -0.03).reverse(), '#6b5136', 0.7);
+        m.use(LAYER.plain, 0.8);
+        m.face(sheet(0.27, 0.16, 1.05, 0.008), '#232a29');
+        for (let i = 0; i < 5; i++) m.face(sheet(0.1 + ((i * 7) % 4) * 0.035, 0.84 - i * 0.14, 0.87 - i * 0.14, 0.014), i ? '#d8d4c6' : '#e0ad45');
+      }
+      posts.push([x, z, 0.4]);
+    };
+    const cloths = ['#274a6b', '#3b5a3a', '#a3291a', '#b9852b'];
+    for (let r = 2; r < ROWS - 3; r++) {
+      for (let c = 2; c < COLS - 2; c++) {
+        if (tile(c, r) !== '.' || r === 15 || r === 19) continue;
+        const [x, z] = centre(c, r);
+        const market = r >= 9 && r <= 13 && c >= 10 && c <= 16;
+        const rim = c === 10 || c === 16;
+        for (const [u, v] of [[-4, -4], [4, -4], [-4, 4], [4, 4]]) {
+          const [a, b] = [x + u + (q() - 0.5) * 1.2, z + v + (q() - 0.5) * 1.2];
+          const k = q();
+          const away = [...spots, ...named].every((p) => Math.hypot(p.x - a, p.z - b) > 5);
+          if (!away) continue;
+          if (k < (market ? (rim ? 0.3 : 0) : 0.34)) {
+            if (free(a, b, 1.9) && pits.every((p) => Math.hypot(p.x - a, p.z - b) > 6.5)) pits.push({ x: a, z: b, s: 0.78 + q() * 0.22, pit: true });
+          } else if (k < 0.48 && free(a, b, 2.1)) parasol(a, b, cloths[(c + r) % 4]);
+          else if (k < 0.58 && free(a, b, 2)) rack(a, b, Math.floor(q() * 2) * (Math.PI / 2));
+          else if (k < 0.66 && free(a, b, 0.9)) board(a, b, q() * 6);
+          else if (k < 0.78 && free(a, b, 1.1)) for (let n = 0; n < 5 + q() * 6; n++) flock.push({ x: a + (q() - 0.5) * 3.4, z: b + (q() - 0.5) * 3.4, a: q() * 7, t: q() * 9 });
+        }
+      }
+    }
+  }
+
   /* ---------- Advertising columns ---------- */
 
   for (const { x, z } of spots) {
@@ -806,7 +867,7 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
 
   /* ---------- Trees and lamps ---------- */
 
-  const trees = [];
+  const trees = [...pits];
   const lamps = [];
   const clear = (x, z, d) => spots.every((s) => Math.hypot(s.x - x, s.z - z) > d) && named.every((p) => Math.hypot(p.x - x, p.z - z) > 4);
   const wood = seeded(42);
@@ -865,6 +926,70 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
   };
   const meadow = (x, z) => tileAt(x, z) === 'g' && !hedges.some((h) => Math.abs(h.x - x) < 0.7 && Math.abs(h.z - z) < 0.7);
   const { lawn } = plant({ scene, look, base, trees, hedges, tufts, flowers: flowerSpots, blooms, tier, meadow });
+
+  /* ---------- Parked bicycles and pigeons ---------- */
+
+  const bikes = new InstancedMesh(bike(), look.surface, 24);
+  Object.assign(bikes, { castShadow: true, receiveShadow: true, frustumCulled: false, count: 0 });
+  bikes.setColorAt(0, ink('#ffffff'));
+  scene.add(bikes);
+  // A bicycle has many parts, so only those nearby are drawn.
+  let parkedAt = null;
+  const park = (middle) => {
+    if (parkedAt && Math.hypot(parkedAt.x - middle.x, parkedAt.z - middle.z) < 5) return;
+    parkedAt = { x: middle.x, z: middle.z };
+    bikes.count = 0;
+    const near = standing.map((v) => [Math.hypot(v.x - middle.x, v.z - middle.z), v]).filter(([d]) => d < 48).sort((a, b) => a[0] - b[0]);
+    for (const [, v] of near.slice(0, tier.tufts ? 24 : 12)) {
+      bikes.setMatrixAt(bikes.count, place.makeRotationY(v.yaw).setPosition(v.x, 0, v.z));
+      bikes.setColorAt(bikes.count++, ink(v.colour));
+    }
+    bikes.visible = bikes.count > 0;
+    bikes.instanceMatrix.needsUpdate = bikes.instanceColor.needsUpdate = true;
+  };
+  const pigeon = new Mesher().use(LAYER.plain, 0.6);
+  {
+    const body = [[0, 0.13, 0.1, 0.045], [0, 0.13, 0.02, 0.066], [0, 0.125, -0.08, 0.045], [0, 0.12, -0.2, 0.018]];
+    for (let i = 0; i + 1 < body.length; i++) pigeon.bar(body[i].slice(0, 3), body[i + 1].slice(0, 3), body[i][3], ['#7d858f', '#6b727c', '#4a4f57'][i], 5, body[i + 1][3]);
+    pigeon.bar([0, 0.14, 0.09], [0, 0.22, 0.13], 0.04, '#4d6a62', 5, 0.026);
+    pigeon.bar([0, 0.215, 0.115], [0, 0.235, 0.165], 0.028, '#5a636d', 5, 0.018);
+    pigeon.bar([0, 0.228, 0.165], [0, 0.22, 0.195], 0.009, '#3a3634', 3, 0.003);
+    for (const e of [-1, 1]) pigeon.bar([e * 0.025, 0.08, 0.01], [e * 0.028, 0, 0.02], 0.006, '#a8503c', 3);
+  }
+  const birds = new InstancedMesh(pigeon.geometry(), look.surface, Math.max(1, flock.length));
+  birds.castShadow = tier.tufts;
+  birds.frustumCulled = false;
+  scene.add(birds);
+  const flap = new Matrix4();
+  // They walk about and pick, and fly up when somebody comes near.
+  const fly = (dt, middle) => {
+    birds.count = 0;
+    for (const b of flock) {
+      const away = Math.hypot(b.x - middle.x, b.z - middle.z);
+      if (away > 45) continue;
+      b.t += dt;
+      if (!b.up && away < 3.2) Object.assign(b, { up: 0.001, way: Math.atan2(b.x - middle.x, b.z - middle.z) + (b.a % 1) - 0.5 });
+      let [x, y, z, a, dip, wide] = [b.x, 0, b.z, b.a, 0, 1];
+      if (b.up) {
+        b.up += dt;
+        const l = b.up;
+        [x, y, z, a, wide] = [x + Math.sin(b.way) * l * 5, l * 2.6 + Math.sin(l * 30) * 0.05, z + Math.cos(b.way) * l * 5, b.way, 1.6 + Math.sin(l * 42) * 1.3];
+        if (l > 14 && away > 12) b.up = 0;
+        if (l > 9) continue;
+      } else {
+        const beat = b.t % 5;
+        if (beat < 1.4) {
+          const step = Math.min(dt, 0.1) * 0.22;
+          const [u, v] = [b.x + Math.sin(b.a) * step, b.z + Math.cos(b.a) * step];
+          if (tileAt(u, v) === '.') [b.x, b.z] = [u, v];
+          else b.a += 2;
+          b.a += Math.sin(b.t * 0.7) * dt * 0.8;
+        } else dip = Math.max(0, Math.sin(b.t * 7)) * 0.55;
+      }
+      birds.setMatrixAt(birds.count++, place.makeRotationY(a).setPosition(x, y, z).multiply(flap.makeRotationX(dip)).multiply(flap.makeScale(wide, 1, 1)));
+    }
+    birds.instanceMatrix.needsUpdate = true;
+  };
 
   const lamp = new Mesher().use(LAYER.plain, 0.42, 0.55);
   lamp.lathe(0, 0, [[0.2, 0], [0.2, 0.12], [0.13, 0.2], [0.11, 0.7], [0.14, 0.76], [0.07, 0.86], [0.05, 3.1], [0.08, 3.16], [0.045, 3.22], [0.04, 3.5], [0.14, 3.62]], IRON, 10);
@@ -967,6 +1092,8 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
     update(dt, darkness, eye, middle) {
       look.shared.uMiddle.value.set(middle.x, middle.z);
       lawn?.(middle);
+      fly(dt, middle);
+      park(middle);
       for (const chunk of chunks.values()) {
         const { min, max } = chunk.box;
         const far = Math.hypot(Math.max(min.x - eye.x, 0, eye.x - max.x), Math.max(min.z - eye.z, 0, eye.z - max.z));
