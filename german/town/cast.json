@@ -1,17 +1,17 @@
 {
   "people": {
-    "emine": { "name": "Emine", "role": "Kiosk", "place": "kiosk", "look": { "female": true, "skin": "#c99772", "hair": "#2a1d1a", "long": true, "top": "#b12e18", "legs": "#1f2e78" }, "pitch": 1.0 },
-    "mila": { "name": "Mila", "role": "WG", "place": "wg", "offset": [-1.2, 0], "look": { "female": true, "skin": "#f0c8a6", "hair": "#c2571f", "long": true, "top": "#24452f", "legs": "#2b3a55" }, "pitch": 1.2 },
-    "jonas": { "name": "Jonas", "role": "WG", "place": "wg", "offset": [1.6, 0], "look": { "skin": "#e8b894", "hair": "#6b4426", "top": "#efb32b", "legs": "#33424a" }, "pitch": 0.9 },
-    "krause": { "name": "Krause", "role": "Bürgeramt", "place": "buergeramt", "look": { "skin": "#eabf9f", "hair": "#b9b4ab", "top": "#7c8a8f", "legs": "#3c4347" }, "pitch": 0.8 },
-    "hilde": { "name": "Hilde", "role": "Café Kurve", "place": "cafe", "look": { "female": true, "skin": "#f2cfb3", "hair": "#e9e6df", "top": "#f4f4f0", "legs": "#4a1522" }, "pitch": 1.05 },
-    "weiss": { "name": "Dr. Weiß", "role": "Praxis", "place": "praxis", "look": { "female": true, "skin": "#8a5a3c", "hair": "#1d1613", "top": "#f7f9f9", "legs": "#f7f9f9" }, "pitch": 1.1 },
-    "anselm": { "name": "Anselm", "role": "Druckerei", "place": "druckerei", "look": { "skin": "#e9bd9b", "hair": "#efece6", "top": "#0f3f46", "legs": "#4b3a2c" }, "pitch": 0.7 },
-    "samira": { "name": "Samira", "role": "Letternauer Bote", "place": "bote", "look": { "female": true, "skin": "#c28d63", "hair": "#17110f", "long": true, "top": "#f9b69b", "legs": "#182126" }, "pitch": 1.15 },
-    "brandner": { "name": "Brandner", "role": "Brandner Immobilien", "place": "brandner", "look": { "skin": "#edc3a3", "hair": "#3a2a1c", "top": "#182126", "legs": "#182126" }, "pitch": 0.75 },
-    "vogt": { "name": "Bürgermeisterin Vogt", "role": "Rathaus", "place": "rathaus", "offset": [2.5, 0], "look": { "female": true, "skin": "#f0c9ab", "hair": "#8c6a3f", "top": "#1f2e78", "legs": "#1f2e78" }, "pitch": 1.0 },
-    "assistent": { "name": "Assistent", "role": "", "place": "promenade", "hidden": true, "look": { "skin": "#f0caa9", "hair": "#8f5a2b", "top": "#5d6a70", "legs": "#22292d" }, "pitch": 1.0 },
-    "durchsage": { "name": "Durchsage", "role": "", "place": "bahnhof", "hidden": true, "look": {}, "pitch": 1.1 }
+    "emine": { "name": "Emine", "role": "Kiosk", "place": "kiosk", "look": { "female": true, "avatar": "f2" }, "pitch": 1.0 },
+    "mila": { "name": "Mila", "role": "WG", "place": "wg", "offset": [-1.2, 0], "look": { "female": true, "avatar": "f3" }, "pitch": 1.2 },
+    "jonas": { "name": "Jonas", "role": "WG", "place": "wg", "offset": [1.6, 0], "look": { "avatar": "m2" }, "pitch": 0.9 },
+    "krause": { "name": "Krause", "role": "Bürgeramt", "place": "buergeramt", "look": { "avatar": "m3" }, "pitch": 0.8 },
+    "hilde": { "name": "Hilde", "role": "Café Kurve", "place": "cafe", "look": { "female": true, "avatar": "f4" }, "pitch": 1.05 },
+    "weiss": { "name": "Dr. Weiß", "role": "Praxis", "place": "praxis", "look": { "female": true, "avatar": "f5" }, "pitch": 1.1 },
+    "anselm": { "name": "Anselm", "role": "Druckerei", "place": "druckerei", "look": { "avatar": "m4" }, "pitch": 0.7 },
+    "samira": { "name": "Samira", "role": "Letternauer Bote", "place": "bote", "look": { "female": true, "avatar": "f6" }, "pitch": 1.15 },
+    "brandner": { "name": "Brandner", "role": "Brandner Immobilien", "place": "brandner", "look": { "avatar": "m5" }, "pitch": 0.75 },
+    "vogt": { "name": "Bürgermeisterin Vogt", "role": "Rathaus", "place": "rathaus", "offset": [2.5, 0], "look": { "female": true, "avatar": "f7" }, "pitch": 1.0 },
+    "assistent": { "name": "Assistent", "role": "", "place": "promenade", "hidden": true, "look": { "avatar": "m6" }, "pitch": 1.0 },
+    "durchsage": { "name": "Durchsage", "role": "", "place": "bahnhof", "hidden": true, "look": { "avatar": "m6" }, "pitch": 1.1 }
   },
   "passer": "Jemand",
   "visits": [

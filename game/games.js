@@ -1,6 +1,6 @@
 // Two ways to use words with your whole body: riding through the right gate, and catching the
 // words of a sentence in the right order.
-import { BoxGeometry, CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace } from './vendor/three.js';
+import { BoxGeometry, CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace } from './vendor/three.js';
 import { DIRS, T, centre, isOpen, isRoad, nearestTile, placeAt, route, tile, tileAt } from './map.mjs';
 import { gapTask, gateTask, gapsOf, pieces, shuffle } from './lessons.mjs';
 import { INKS } from './town.js';
@@ -120,7 +120,7 @@ export function ride({ world, bar, cards, words, place, chase, onAnswer }) {
     const inks = INKS[(cards[index].group - 1) % 6];
     task.options.forEach((option, side) => {
       const s = side ? 1 : -1; // Right of the way ahead is (-dz, dx).
-      const board = new Mesh(new PlaneGeometry(4.5, 1.5), new MeshBasicMaterial({ map: label(option, inks), fog: false }));
+      const board = new Mesh(new PlaneGeometry(4.5, 1.5), new MeshBasicMaterial({ map: label(option, inks) }));
       board.position.set(-dz * s * 2.45, 3.3, dx * s * 2.45);
       board.rotation.y = Math.atan2(-dx, -dz);
       const carpet = new Mesh(new PlaneGeometry(4.5, 1.2).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: inks[1], transparent: true, opacity: 0.85 }));
@@ -129,7 +129,7 @@ export function ride({ world, bar, cards, words, place, chase, onAnswer }) {
       group.add(board, carpet);
     });
     for (const s of [-4.85, 0, 4.85]) {
-      const post = new Mesh(new BoxGeometry(0.16, 4.1, 0.16), new MeshLambertMaterial({ color: '#22292d' }));
+      const post = new Mesh(new BoxGeometry(0.16, 4.1, 0.16), new MeshStandardMaterial({ color: '#22292d' }));
       post.position.set(-dz * s, 2.05, dx * s);
       group.add(post);
     }
@@ -242,7 +242,7 @@ export async function hunt({ world, bar, cards, words, place, onAnswer }) {
       taken.push(at);
       const width = Math.max(1.5, 0.55 + word.length * 0.27);
       const face = new MeshBasicMaterial({ map: label(word, inks, Math.round(160 * width), 160) });
-      const side = new MeshLambertMaterial({ color: '#7f8d93' });
+      const side = new MeshStandardMaterial({ color: '#7f8d93' });
       const mesh = new Mesh(new BoxGeometry(width, 1, 0.5), [side, side, side, side, face, side]);
       mesh.castShadow = true;
       mesh.name = word;

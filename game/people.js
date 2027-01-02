@@ -1,150 +1,262 @@
-import { DynamicDrawUsage, Euler, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Quaternion, Vector3 } from './vendor/three.js';
-import { Mesher, ink } from './mesher.js';
+// Everybody in town. Bodies come from people/*.bin with a picture each, movements from people/?.clips.bin.
+// Movements are written into a texture once, and the graphics chip bends the bodies. So fifty people cost
+// a handful of draw calls and almost no work for the phone's processor.
+import {
+  BufferAttribute, DataTexture, DataUtils, DynamicDrawUsage, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh, LinearFilter, Matrix4, Mesh,
+  MeshBasicMaterial, MeshDepthMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, TextureLoader, Vector3,
+} from './vendor/three.js';
+import { groundY } from './map.mjs';
 import { glow } from './town.js';
 
-const MAX = 72;
-const WHITE = '#ffffff';
-const HIP = 0.86;
-const SHOULDER = 1.34;
+const ROOM = 20; // How many copies of one body and level of detail can be on screen.
+export const WOMEN = ['f8', 'f9', 'f10', 'f11', 'f12', 'f1'];
+export const MEN = ['m7', 'm8', 'm9', 'm10', 'm11', 'm12'];
 
-// Everybody in town is drawn from the same few parts, one draw call per part.
-function parts() {
-  const leg = new Mesher();
-  leg.cylinder(0, 0, -0.78, 0.05, 0.075, 0.105, WHITE, 8);
-  leg.box(-0.085, -0.86, -0.1, 0.085, -0.75, 0.2, '#3a3f42');
-  const arm = new Mesher();
-  arm.cylinder(0, 0, -0.5, -0.02, 0.052, 0.07, WHITE, 7, false);
-  arm.cylinder(0, 0, -0.02, 0.06, 0.07, 0.025, WHITE, 7);
-  const hand = new Mesher();
-  hand.cylinder(0, 0, -0.62, -0.5, 0.035, 0.05, WHITE, 6);
-  const torso = new Mesher();
-  torso.cylinder(0, 0, HIP - 0.08, 1.02, 0.185, 0.185, WHITE, 12, false);
-  torso.cylinder(0, 0, 1.02, 1.32, 0.185, 0.225, WHITE, 12, false);
-  torso.cylinder(0, 0, 1.32, 1.46, 0.225, 0.08, WHITE, 12);
-  const BIG = 1.16; // Heads a little larger than life, so faces read on a phone.
-  const head = new Mesher();
-  const ball = new IcosahedronGeometry(0.165 * BIG, 3).attributes.position;
-  const middle = 1.645;
-  for (let i = 0; i < ball.count; i += 3) {
-    head.face([0, 1, 2].map((n) => [ball.getX(i + n) * 0.93, middle + ball.getY(i + n) * 1.1, ball.getZ(i + n)]), WHITE);
-  }
-  head.cylinder(0, 0, 1.4, 1.52, 0.065, 0.065, WHITE, 8, false);
-  for (const s of [-1, 1]) {
-    head.box(s * 0.068 - 0.019, 1.635, 0.155, s * 0.068 + 0.019, 1.69, 0.188, '#15100e');
-    head.box(s * 0.18 - 0.02, 1.61, -0.03, s * 0.18 + 0.02, 1.68, 0.03, '#f2dcd0');
-  }
-  head.box(-0.02, 1.585, 0.17, 0.02, 1.632, 0.212, '#ecdcd4');
-  head.box(-0.035, 1.53, 0.15, 0.035, 1.545, 0.174, '#a85f52');
-  for (const s of [-1, 1]) {
-    head.face([[s * 0.035, 1.53, 0.172], [s * 0.065, 1.55, 0.166], [s * 0.065, 1.564, 0.166], [s * 0.035, 1.545, 0.172]][s > 0 ? 'slice' : 'reverse'](), '#a85f52');
-    head.box(s * 0.068 - 0.03, 1.712, 0.15, s * 0.068 + 0.03, 1.724, 0.178, '#4a3a30');
-  }
-  // Hair is a second skull. Where there is no hair it sinks below the skin.
-  const hair = (low) => {
-    const m = new Mesher();
-    for (let i = 0; i < ball.count; i += 3) {
-      const face = [0, 1, 2].map((n) => {
-        const [x, y, z] = [ball.getX(i + n), ball.getY(i + n), ball.getZ(i + n)];
-        const line = z > 0.02 ? 0.075 + Math.abs(x) * -0.25 : low;
-        const f = y > line ? 1.1 : 0.82;
-        return [x * f, middle + 0.012 + y * (f + 0.05), z * f - 0.012];
-      });
-      m.face(face, WHITE);
-    }
-    return m;
-  };
-  const short = hair(-0.07);
-  const long = hair(-0.14);
-  long.cylinder(0, -0.1, 1.3, 1.62, 0.1, 0.17, WHITE, 9);
-  return { leg, arm, hand, torso, head, short, long };
+function open(buffer) {
+  const length = new DataView(buffer).getUint32(0, true);
+  const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, length)));
+  const block = (name, Type) => new Type(buffer, 4 + length + head[name][0], head[name][1]);
+  return { head, block };
 }
 
-const up = new Vector3(0, 1, 0);
+const SKIN = /* glsl */ `
+  attribute vec4 skinBone, skinWeight, aPlace, aFrame, aFace;
+  attribute vec2 face;
+  uniform sampler2D uBones;
+  uniform vec2 uBonesSize;
+  vec3 pAt, pNormal;
+  void bend() {
+    vec3 p = position / 8192.0;
+    p.y -= face.x * aFace.x * 0.016 + face.y * aFace.y * 0.0115;
+    p.z -= face.x * aFace.x * 0.004;
+    vec4 r0 = vec4(0.0), r1 = vec4(0.0), r2 = vec4(0.0);
+    for (int i = 0; i < 4; i++) {
+      float w = skinWeight[i];
+      if (w < 0.01) continue;
+      float x = skinBone[i] * 3.0 + 0.5;
+      for (int k = 0; k < 2; k++) {
+        float part = k == 0 ? 1.0 - aFrame.z : aFrame.z;
+        if (part < 0.01) continue;
+        float y = (aFrame[k] + 0.5) / uBonesSize.y;
+        r0 += texture2D(uBones, vec2(x / uBonesSize.x, y)) * w * part;
+        r1 += texture2D(uBones, vec2((x + 1.0) / uBonesSize.x, y)) * w * part;
+        r2 += texture2D(uBones, vec2((x + 2.0) / uBonesSize.x, y)) * w * part;
+      }
+    }
+    vec4 q = vec4(p, 1.0);
+    vec3 s = vec3(dot(r0, q), dot(r1, q), dot(r2, q)) * aFrame.w;
+    vec3 n = vec3(dot(r0.xyz, normal), dot(r1.xyz, normal), dot(r2.xyz, normal));
+    float c = cos(aPlace.w), d = sin(aPlace.w);
+    // Leaning into a bend, on a bike.
+    float a = cos(aFace.w), b = sin(aFace.w);
+    s.xy = vec2(s.x * a - s.y * b, s.x * b + s.y * a);
+    pAt = vec3(s.x * c + s.z * d, s.y, s.z * c - s.x * d) + aPlace.xyz;
+    pNormal = normalize(vec3(n.x * c + n.z * d, n.y, n.z * c - n.x * d));
+  }
+`;
+
+export class Library {
+  constructor(base, look) {
+    this.base = new URL('people/', base);
+    this.look = look;
+    this.bodies = new Map();
+    this.waiting = new Map();
+    this.clips = {};
+    this.pictures = new TextureLoader();
+  }
+  async start() {
+    const read = async (sex) => {
+      const { head, block } = open(await this.get(`${sex}.clips.bin`));
+      this.clips[sex] = { ...head, turns: block('turns', Int16Array), hips: block('hips', Float32Array) };
+    };
+    await Promise.all([read('f'), read('m')]);
+  }
+  async get(file) {
+    const answer = await fetch(new URL(file, this.base));
+    if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
+    return answer.arrayBuffer();
+  }
+  load(id) {
+    if (!this.waiting.has(id)) {
+      this.waiting.set(id, Promise.all([this.get(`${id}.bin`), this.pictures.loadAsync(new URL(`${id}.webp`, this.base).href)]).then(([buffer, map]) => this.bodies.set(id, this.make(open(buffer), map))));
+      this.waiting.get(id).catch(() => this.waiting.delete(id));
+    }
+    return this.waiting.get(id);
+  }
+  // Bends this body's own skeleton into every frame of every movement.
+  bones({ head }) {
+    const set = this.clips[head.sex];
+    const count = set.bones.length;
+    const names = Object.keys(set.clips);
+    const height = set.frames + names.length;
+    const data = new Uint16Array(count * 3 * 4 * height);
+    const rest = head.rest.map(([x, y, z, a, b, c, d]) => new Matrix4().compose(new Vector3(x, y, z), new Quaternion(a, b, c, d), new Vector3(1, 1, 1)));
+    const back = rest.map((m) => m.clone().invert());
+    const offset = set.parents.map((p, i) => (p < 0 ? null : new Vector3().setFromMatrixPosition(new Matrix4().multiplyMatrices(back[p], rest[i]))));
+    const tall = head.rest[0][1] / set.hip;
+    const world = rest.map(() => new Matrix4());
+    const [local, out, turn, at, one] = [new Matrix4(), new Matrix4(), new Quaternion(), new Vector3(), new Vector3(1, 1, 1)];
+    const clips = {};
+    const half = DataUtils.toHalfFloat;
+    let row = 0;
+    for (const name of names) {
+      const clip = set.clips[name];
+      clips[name] = { ...clip, row, metres: clip.metres * tall };
+      for (let f = 0; f <= clip.count; f++, row++) {
+        const from = clip.start + (f % clip.count);
+        for (let b = 0; b < count; b++) {
+          const k = (from * count + b) * 4;
+          turn.set(set.turns[k], set.turns[k + 1], set.turns[k + 2], set.turns[k + 3]).normalize();
+          const p = set.parents[b];
+          if (p < 0) {
+            // On a bike the saddle decides the height, not the legs.
+            at.set(set.hips[from * 3], set.hips[from * 3 + 1] * (name === 'bike' ? 1 : tall), set.hips[from * 3 + 2]);
+            world[b].compose(at, turn, one);
+          } else world[b].multiplyMatrices(world[p], local.compose(offset[b], turn, one));
+          const e = out.multiplyMatrices(world[b], back[b]).elements;
+          const t = (row * count + b) * 12;
+          for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) data[t + r * 4 + c] = half(e[c * 4 + r]);
+        }
+      }
+    }
+    const texture = new DataTexture(data, count * 3, height, undefined, HalfFloatType);
+    Object.assign(texture, { magFilter: LinearFilter, minFilter: LinearFilter, needsUpdate: true });
+    return { texture, clips, size: { x: count * 3, y: height } };
+  }
+  make(file, map) {
+    const { head, block } = file;
+    const { texture, clips, size } = this.bones(file);
+    Object.assign(map, { flipY: false, colorSpace: 'srgb', anisotropy: 4, needsUpdate: true });
+    const uniforms = { uBones: { value: texture }, uBonesSize: { value: size } };
+    const material = this.look.dress(new MeshStandardMaterial({ map, alphaTest: 0.3, alphaToCoverage: this.look.smooth }), {
+      name: 'people',
+      uniforms,
+      vertexPars: `${SKIN}\nvarying vec3 vTone;`,
+      start: 'bend();',
+      turn: 'objectNormal = pNormal;',
+      vertex: 'transformed = pAt;\nvTone = vec3(aFace.z, uv);',
+      fragmentPars: 'varying vec3 vTone;',
+      colour: 'diffuseColor.rgb *= vTone.x;',
+      // Head: skin is brighter than hair, and hair shines far less.
+      rough: 'float skin = vTone.y > 0.5 ? smoothstep(0.1, 0.3, diffuseColor.r) : 0.0;\nroughnessFactor = mix(0.84, 0.56, skin);',
+      // Nobody stands in complete shade, or faces could not be read. Skin lets a little light through.
+      light: 'reflectedLight.indirectDiffuse *= 1.3;\nif (vTone.y > 0.5 && vTone.z < 0.75) reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.16, 0.05, 0.03) * (1.0 - uDark);',
+    });
+    const depth = new MeshDepthMaterial();
+    depth.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${SKIN}`).replace('#include <begin_vertex>', 'bend();\nvec3 transformed = pAt;');
+    };
+    depth.customProgramCacheKey = () => 'people-depth';
+    const levels = head.levels.map((_, n) => {
+      const geometry = new InstancedBufferGeometry();
+      const put = (name, source, Type, size4, normalised) => geometry.setAttribute(name, new BufferAttribute(block(source + n, Type), size4, normalised));
+      put('position', 'pos', Int16Array, 3, false);
+      put('normal', 'nor', Int8Array, 4, true);
+      put('uv', 'uv', Uint16Array, 2, true);
+      put('skinBone', 'bone', Uint8Array, 4, false);
+      put('skinWeight', 'weight', Uint8Array, 4, true);
+      put('face', 'face', Uint8Array, 4, true);
+      geometry.setIndex(new BufferAttribute(block(`index${n}`, Uint16Array), 1));
+      const own = ['aPlace', 'aFrame', 'aFace'].map((name) => {
+        const attribute = new InstancedBufferAttribute(new Float32Array(ROOM * 4), 4);
+        attribute.setUsage(DynamicDrawUsage);
+        geometry.setAttribute(name, attribute);
+        return attribute;
+      });
+      geometry.instanceCount = 0;
+      const mesh = new Mesh(geometry, material);
+      mesh.customDepthMaterial = depth;
+      mesh.frustumCulled = false;
+      mesh.castShadow = n < 2;
+      mesh.receiveShadow = true;
+      mesh.visible = false;
+      return { mesh, geometry, own, count: 0 };
+    });
+    return { levels, clips };
+  }
+}
+
+const TALKS = ['talk', 'talk2', 'talk3'];
 
 export class Crowd {
-  constructor(scene) {
-    const material = new MeshLambertMaterial({ vertexColors: true });
-    this.meshes = {};
-    for (const [name, mesher] of Object.entries(parts())) {
-      const mesh = new InstancedMesh(mesher.geometry(), material, name === 'leg' || name === 'arm' || name === 'hand' ? MAX * 2 : MAX);
-      mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-      mesh.setColorAt(0, ink(WHITE));
-      mesh.frustumCulled = false;
-      mesh.castShadow = true;
-      this.meshes[name] = mesh;
-      scene.add(mesh);
-    }
-    this.shade = new InstancedMesh(new PlaneGeometry(1.1, 1.1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#16222a', transparent: true, opacity: 0.35, depthWrite: false, map: glow() }), MAX);
+  constructor(scene, library, camera, tier) {
+    Object.assign(this, { scene, library, camera, tier, placed: new Set() });
+    this.shade = new InstancedMesh(new PlaneGeometry(1.05, 1.05).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#0c0f12', transparent: true, opacity: 0.5, depthWrite: false, map: glow() }), 90);
     this.shade.frustumCulled = false;
+    this.shade.renderOrder = 2;
     scene.add(this.shade);
-    this.root = new Matrix4();
-    this.joint = new Matrix4();
     this.out = new Matrix4();
-    this.turn = new Quaternion();
-    this.euler = new Euler();
-    this.at = new Vector3();
-    this.size = new Vector3();
+    this.view = new Vector3();
   }
   begin() {
-    for (const mesh of Object.values(this.meshes)) mesh.count = 0;
     this.shade.count = 0;
-  }
-  put(name, matrix, colour) {
-    const mesh = this.meshes[name];
-    mesh.setMatrixAt(mesh.count, matrix);
-    mesh.setColorAt(mesh.count, ink(colour));
-    mesh.count += 1;
-  }
-  // p: { x, y, z, yaw, phase, stride, pose, look, size }
-  add(p, time) {
-    if (this.meshes.torso.count >= MAX) return;
-    const { look, pose = 'walk', stride = 0 } = p;
-    const size = p.size ?? 1;
-    const swing = Math.sin(p.phase ?? 0) * Math.min(stride, 1.25) * 0.62;
-    const sitting = pose === 'bike';
-    const bob = sitting ? 0.16 : Math.abs(Math.cos(p.phase ?? 0)) * 0.05 * Math.min(stride, 1) + Math.sin(time * 1.8 + p.x) * 0.006;
-    this.turn.setFromAxisAngle(up, p.yaw);
-    this.root.compose(this.at.set(p.x, (p.y ?? 0) + bob, p.z), this.turn, this.size.setScalar(size));
-    if (pose === 'bike' || stride > 1.3) this.root.multiply(this.joint.makeRotationX(pose === 'bike' ? 0.16 : 0.1));
-
-    const limb = (name, x, y, rx, rz, colour) => {
-      this.joint.makeRotationFromEuler(this.euler.set(rx, 0, rz)).setPosition(x, y, 0);
-      this.put(name, this.out.multiplyMatrices(this.root, this.joint), colour);
-    };
-    for (const s of [-1, 1]) {
-      const pedal = sitting ? -0.95 + Math.sin((p.phase ?? 0) + (s > 0 ? Math.PI : 0)) * 0.32 : s * swing;
-      limb('leg', s * 0.095, HIP, pedal, 0, look.legs);
-      let rx = -s * swing * 0.9;
-      let rz = s * 0.09;
-      if (sitting) [rx, rz] = [-1.05, 0];
-      else if (pose === 'talk') [rx, rz] = [-0.5 - Math.max(0, Math.sin(time * 3.1 + s)) * 0.55, s * 0.22];
-      else if (pose === 'cheer') [rx, rz] = [-2.7 + Math.sin(time * 9 + s) * 0.25, s * 0.25];
-      limb('arm', s * 0.255, SHOULDER, rx, rz, look.top);
-      limb('hand', s * 0.255, SHOULDER, rx, rz, look.skin);
+    for (const body of this.library.bodies.values()) {
+      for (const level of body.levels) {
+        level.count = 0;
+        if (!level.mesh.parent) this.scene.add(level.mesh);
+      }
     }
-    this.put('torso', this.root, look.top);
-    const nod = pose === 'talk' ? Math.sin(time * 4.2) * 0.05 : 0;
-    this.out.multiplyMatrices(this.root, this.joint.makeRotationX(nod));
-    this.put('head', this.out, look.skin);
-    this.put(look.long ? 'long' : 'short', this.out, look.hair);
-    this.out.makeTranslation(p.x, (p.ground ?? 0) + 0.045, p.z);
-    this.shade.setMatrixAt(this.shade.count++, this.out);
+    this.camera.getWorldDirection(this.view);
+  }
+  // p: { x, y, z, yaw, phase, pose, look: { avatar }, size }
+  add(p, time) {
+    const body = this.library.bodies.get(p.look.avatar);
+    if (!body) return;
+    const s = (p.motion ??= { x: p.x, z: p.z, time, clip: 'idle', t: Math.random() * 9, cycle: Math.random(), row: 0, old: 0, fade: 0, speed: 0, ground: groundY(p.x, p.z), talk: TALKS[Math.floor(Math.random() * 3)], wink: Math.random() * 4, mouth: 0 });
+    const dt = Math.max(0, Math.min(0.1, time - s.time));
+    const moved = Math.hypot(p.x - s.x, p.z - s.z);
+    Object.assign(s, { x: p.x, z: p.z, time });
+    if (dt > 0) s.speed += ((moved < 2 ? moved / dt : 0) - s.speed) * Math.min(1, dt * 10);
+    s.ground += (groundY(p.x, p.z) - s.ground) * Math.min(1, dt * 14);
+    s.t += dt;
+
+    const size = p.size ?? 1;
+    let wish = p.pose === 'talk' ? s.talk : p.pose;
+    if (!wish || wish === 'walk' || wish === 'idle') wish = s.speed > 3.1 ? 'run' : s.speed > 0.25 ? 'walk' : p.pose === 'idle' && p.heard ? 'listen' : (s.t + s.wink * 9) % 23 < 5.5 ? 'look' : 'idle';
+    if (wish !== s.clip) Object.assign(s, { clip: wish, old: s.row, fade: 1, t: wish === 'look' ? s.t : s.t });
+    s.fade = Math.max(0, s.fade - dt / 0.24);
+    const clip = body.clips[s.clip] ?? body.clips.idle;
+    if (s.clip === 'walk' || s.clip === 'run') s.cycle = (s.cycle + (moved < 2 ? moved : 0) / (clip.metres * size)) % 1;
+    const at = s.clip === 'walk' || s.clip === 'run' ? s.cycle * clip.count : s.clip === 'bike' ? ((((p.phase ?? 0) / (2 * Math.PI)) % 1) + 1) % 1 * clip.count : (s.t * clip.fps) % clip.count;
+    s.row = clip.row + at;
+
+    const [dx, dz] = [p.x - this.camera.position.x, p.z - this.camera.position.z];
+    const far = Math.hypot(dx, dz);
+    if (dx * this.view.x + dz * this.view.z < -4) return;
+    const level = body.levels[far < this.tier.near ? 0 : far < 22 ? 1 : 2];
+    if (level.count >= ROOM) return;
+    const speaking = p.pose === 'talk';
+    const wanted = speaking ? Math.max(0, Math.sin(time * 11.3 + s.wink) * 0.5 + Math.sin(time * 17.9) * 0.4 + 0.25) : 0;
+    s.mouth += (wanted - s.mouth) * Math.min(1, dt * 22);
+    const lid = (time + s.wink) % 4.1;
+    const fade = s.fade * s.fade * (3 - 2 * s.fade);
+    const i = level.count++;
+    const y = s.ground + (p.y ?? 0);
+    level.own[0].setXYZW(i, p.x, y, p.z, p.yaw);
+    level.own[1].setXYZW(i, s.row, s.old, fade, size);
+    level.own[2].setXYZW(i, s.mouth, lid < 0.16 ? Math.sin((lid / 0.16) * Math.PI) : 0, p.look.tone ?? 1, -(p.lean ?? 0));
+    if (far < 45 && this.shade.count < 90) this.shade.setMatrixAt(this.shade.count++, this.out.makeTranslation(p.x, s.ground + 0.02, p.z));
   }
   end() {
-    for (const mesh of [...Object.values(this.meshes), this.shade]) {
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    for (const body of this.library.bodies.values()) {
+      for (const level of body.levels) {
+        level.mesh.visible = level.count > 0;
+        level.geometry.instanceCount = level.count;
+        if (!level.count) continue;
+        for (const attribute of level.own) {
+          attribute.clearUpdateRanges();
+          attribute.addUpdateRange(0, level.count * 4);
+          attribute.needsUpdate = true;
+        }
+      }
     }
+    this.shade.instanceMatrix.needsUpdate = true;
   }
 }
 
-const SKIN = ['#f2cdb0', '#e9bb96', '#d9a27a', '#b97f58', '#8d5b3d', '#6b432d'];
-const HAIR = ['#1d1613', '#3b271b', '#6b4426', '#a5713a', '#d3ad67', '#b9b4ab', '#8c3a1a'];
-const TOPS = ['#b12e18', '#1f2e78', '#24452f', '#efb32b', '#0f3f46', '#e9eeef', '#7d4a63', '#f9b69b', '#3c4a50', '#5f9150'];
-const LEGS = ['#2b3a55', '#22292d', '#5a4a3a', '#7c8a8f', '#3a2b2b'];
-
 export function randomLook(random = Math.random) {
-  const pick = (list) => list[Math.floor(random() * list.length)];
   const female = random() < 0.5;
-  return { female, skin: pick(SKIN), hair: pick(HAIR), long: female && random() < 0.75, top: pick(TOPS), legs: pick(LEGS) };
+  const list = female ? WOMEN : MEN;
+  return { female, avatar: list[Math.floor(random() * list.length)], tone: 0.86 + random() * 0.24 };
 }

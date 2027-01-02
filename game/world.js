@@ -1,75 +1,75 @@
 // The running town: light, movement, camera and everything that moves.
 import {
-  BoxGeometry, BufferAttribute, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, Fog, Group, HemisphereLight, IcosahedronGeometry,
-  InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, SRGBColorSpace,
-  Scene, Sprite, SpriteMaterial, CanvasTexture, Vector3, WebGLRenderer,
+  BoxGeometry, CanvasTexture, ConeGeometry, CylinderGeometry, DoubleSide, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, AdditiveBlending,
+  PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, SRGBColorSpace, Scene, Sprite, SpriteMaterial, Vector3, WebGLRenderer,
 } from './vendor/three.js';
-import { COLS, ROWS, T, PLACES, centre, isOpen, isRoad, nearestTile, placeAt, tile, tileAt } from './map.mjs';
+import { COLS, ROWS, T, PLACES, centre, groundY, isOpen, isRoad, nearestTile, placeAt, tile, tileAt } from './map.mjs';
 import { createInput } from './input.js';
 import { Strollers, Traffic, Walkers } from './life.js';
-import { Crowd } from './people.js';
+import { createLook, darknessAt as darkness, loadSurfaces } from './look.js';
+import { Crowd, Library, MEN, WOMEN } from './people.js';
 import { Fleet, KINDS } from './vehicles.js';
 import { buildTown, glow } from './town.js';
 import { ink } from './mesher.js';
 import { play } from './sound.js';
 
 const HOUR = 50; // Seconds for one hour in town.
+const ASSETS = new URL('assets/', import.meta.url);
 
-// Sky, sun and shade through the day. Everything between two rows is mixed.
-const DAY = [
-  [0, '#0c1730', '#22325a', '#9fb4ea', 0.5, '#3b4c80', 1.5],
-  [5, '#0f1c38', '#33406b', '#9fb4ea', 0.5, '#42517f', 1.5],
-  [6.5, '#3f6f9c', '#f7b690', '#ffb886', 1.9, '#b6b6cf', 2.1],
-  [9, '#3f9ad0', '#d6ecee', '#fff0d6', 2.7, '#e3eff2', 2.5],
-  [15, '#3a93cf', '#cfe9f0', '#fff4e2', 2.8, '#e3eff2', 2.5],
-  [18.5, '#4a84bb', '#f9cf9f', '#ffcf94', 2.6, '#d2cfdc', 2.2],
-  [20, '#31468a', '#f4936a', '#ff9c6b', 1.5, '#8f8fc0', 1.9],
-  [21.5, '#101d3e', '#3d4170', '#9fb4ea', 0.55, '#43548a', 1.55],
-  [24, '#0c1730', '#22325a', '#9fb4ea', 0.5, '#3b4c80', 1.5],
-];
-const darkness = (hour) => (hour < 5.5 || hour > 21.5 ? 1 : hour < 7 ? 1 - (hour - 5.5) / 1.5 : hour > 19.5 ? (hour - 19.5) / 2 : 0);
+// What the device has to draw. Starts with a guess and gives up detail when the picture stutters.
+const TIERS = {
+  high: { film: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 96, tufts: true, near: 7, sharp: 8, fine: 60 },
+  middle: { film: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 64, tufts: true, near: 4.5, sharp: 4, fine: 40 },
+  low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 40, tufts: false, near: 3, sharp: 2, fine: 26 },
+};
+function guessTier() {
+  const asked = new URLSearchParams(location.search).get('graphics');
+  if (TIERS[asked]) return { ...TIERS[asked] };
+  const cores = navigator.hardwareConcurrency ?? 4;
+  const memory = navigator.deviceMemory ?? 8; // Safari does not tell.
+  return { ...(cores >= 6 && memory >= 6 ? TIERS.high : cores >= 4 && memory >= 3 ? TIERS.middle : TIERS.low) };
+}
+
+// Everything the first picture needs.
+export async function prepare() {
+  const library = new Library(new URL('.', import.meta.url), null);
+  const [surfaces] = await Promise.all([loadSurfaces(ASSETS), library.start()]);
+  return { surfaces, library };
+}
 
 const PARKED = [
   ['bike', 7.3, 6.1, 1.4, '#1f2e78'], ['bike', 7.3, 6.2, 1.4, '#b12e18'], ['bike', 6.4, 20.9, 1.4, '#24452f'], ['bike', 6.4, 21, 1.4, '#efb32b'],
   ['bike', 12, 11, 0.4, '#b12e18'], ['bike', 15, 11, -0.4, '#1f2e78'], ['bike', 24.6, 15.5, 0, '#24452f'], ['bike', 13.2, 23.8, 1.2, '#efb32b'],
   ['bike', 25.12, 4.6, 0, '#b12e18'], ['bike', 20.3, 15.4, 1.2, '#1f2e78'], ['bike', 28.4, 21.3, 1.4, '#efb32b'],
-  ['car', 3.8, 5.3, 0, '#f1e3bd'], ['car', 4.1, 5.3, 0, '#1f2e78'], ['car', 4.2, 19.45, 1.57, '#b12e18'], ['van', 10.5, 12.2, 0, '#b12e18'],
+  ['car', 3.8, 5.3, 0, '#d8cdb0'], ['car', 4.1, 5.3, 0, '#1f2e78'], ['car', 4.2, 19.45, 1.57, '#b12e18'], ['van', 10.5, 12.2, 0, '#b12e18'],
   ['car', 22, 19.45, 1.57, '#8fa3ab'], ['car', 27.5, 15.45, 1.57, '#24452f'], ['van', 27, 21.45, 1.57, '#0f3f46'], ['car', 28.5, 5, 0, '#182126'],
-  ['car', 21, 23.5, 1.57, '#efb32b'], ['car', 14.6, 15.45, 1.57, '#f1e3bd'],
+  ['car', 21, 23.5, 1.57, '#efb32b'], ['car', 14.6, 15.45, 1.57, '#d8cdb0'],
 ];
 
-export function createWorld({ stage, spots, cast, reduced, saved }) {
-  const renderer = new WebGLRenderer({ antialias: devicePixelRatio < 2, powerPreference: 'high-performance' });
-  let sharpness = Math.min(devicePixelRatio, 1.75);
-  renderer.setPixelRatio(sharpness);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
+export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
+  const tier = guessTier();
+  const renderer = new WebGLRenderer({ antialias: !tier.film, powerPreference: 'high-performance' });
+  if (!renderer.extensions.has('EXT_color_buffer_float') && !renderer.extensions.has('EXT_color_buffer_half_float')) tier.film = false;
+  let sharpness = Math.min(devicePixelRatio, tier.sharpness);
   renderer.outputColorSpace = SRGBColorSpace;
   stage.append(renderer.domElement);
   renderer.domElement.setAttribute('aria-label', 'The town of Letternau');
 
   const scene = new Scene();
-  scene.fog = new Fog('#cfe6ea', 70, 230);
-  const camera = new PerspectiveCamera(60, 1, 0.25, 520);
+  const camera = new PerspectiveCamera(60, 1, 0.2, 620);
+  const look = createLook(renderer, scene, camera, assets.surfaces, tier);
 
-  const sun = new DirectionalLight('#ffffff', 2.5);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.bias = -0.0006;
-  sun.shadow.normalBias = 0.05;
-  Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 10, far: 190 });
-  const fill = new HemisphereLight('#bcd3de', '#8c8a78', 1.7);
-  scene.add(sun, sun.target, fill);
-
-  const sky = new Mesh(new IcosahedronGeometry(430, 4), new MeshBasicMaterial({ vertexColors: true, side: DoubleSide, fog: false, depthWrite: false }));
-  const skyPoints = sky.geometry.attributes.position;
-  sky.geometry.setAttribute('color', new BufferAttribute(new Float32Array(skyPoints.count * 3), 3));
-  sky.renderOrder = -1;
-  scene.add(sky);
-
-  const town = buildTown({ scene, spots, signs: cast.signs });
-  const crowd = new Crowd(scene);
-  const fleet = new Fleet(scene);
+  const town = buildTown({ scene, spots, signs: cast.signs, look, base: ASSETS, tier });
+  const { library } = assets;
+  library.look = look;
+  const crowd = new Crowd(scene, library, camera, tier);
+  const fleet = new Fleet(scene, look, ASSETS);
+  // The player first, then whoever walks about, then the people with a name.
+  const bodies = (async () => {
+    await library.load('m1');
+    const others = [...WOMEN.flatMap((id, i) => [id, MEN[i]]), ...Object.values(cast.people).map((person) => person.look.avatar)];
+    for (const id of new Set(others)) await library.load(id).catch(() => {});
+  })();
   const traffic = new Traffic(13);
   const walkers = new Walkers(38);
   const input = createInput(stage);
@@ -77,7 +77,7 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
   /* ---------- Player ---------- */
 
   const home = placeAt('bahnhof');
-  const player = { x: home.x - 4, y: 0, z: home.z - 5, yaw: 0, speed: 0, phase: 0, stride: 0, size: 1, vehicle: null, look: { skin: '#e9bb96', hair: '#3b271b', long: false, top: '#efb32b', legs: '#1f2e78' } };
+  const player = { x: home.x - 4, y: 0, z: home.z - 5, yaw: 0, speed: 0, phase: 0, stride: 0, size: 1, vehicle: null, look: { avatar: 'm1' } };
   if (saved && Number.isFinite(saved.x) && isOpen(tileAt(saved.x, saved.z))) [player.x, player.z] = [saved.x, saved.z];
   let hour = saved?.hour ?? 9;
   let yaw = player.yaw; // Where the camera looks.
@@ -169,11 +169,12 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
 
   /* ---------- Vehicles ---------- */
 
-  const parked = PARKED.map(([kind, x, z, angle, colour]) => ({ kind, x: x * T, z: z * T, yaw: angle, colour, speed: 0 }));
+  const parked = PARKED.map(([kind, x, z, angle, colour]) => ({ kind, x: x * T, z: z * T, yaw: angle, colour, speed: 0, parked: true, estate: (x * 10) % 2 > 1 }));
   const toggleDistance = (v) => Math.hypot(v.x - player.x, v.z - player.z) - KINDS[v.kind].length;
   function mount(vehicle) {
     player.vehicle = vehicle;
     vehicle.mine = true;
+    vehicle.parked = false;
     vehicle.speed = 0;
     Object.assign(player, { x: vehicle.x, z: vehicle.z, yaw: vehicle.yaw, speed: 0 });
     play.pick();
@@ -183,6 +184,7 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
     if (!vehicle) return;
     vehicle.speed = 0;
     vehicle.mine = false;
+    vehicle.parked = true;
     vehicle.lean = 0;
     player.vehicle = null;
     const side = KINDS[vehicle.kind].seat;
@@ -209,9 +211,9 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
   /* ---------- Marks: the goal, the way there, things to say ---------- */
 
   const beacon = new Group();
-  const arrow = new Mesh(new ConeGeometry(0.42, 0.9, 4).rotateX(Math.PI), new MeshBasicMaterial({ color: '#f6b73c', fog: false }));
+  const arrow = new Mesh(new ConeGeometry(0.42, 0.9, 4).rotateX(Math.PI), new MeshBasicMaterial({ color: '#f6b73c' }));
   const ring = new Mesh(new RingGeometry(1.35, 1.65, 32).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#f6b73c', transparent: true, opacity: 0.9 }));
-  const beam = new Mesh(new CylinderGeometry(0.9, 0.9, 60, 16, 1, true), new MeshBasicMaterial({ color: '#f6b73c', transparent: true, opacity: 0.16, side: DoubleSide, depthWrite: false, fog: false }));
+  const beam = new Mesh(new CylinderGeometry(0.9, 0.9, 60, 16, 1, true), new MeshBasicMaterial({ color: '#f6b73c', transparent: true, opacity: 0.16, side: DoubleSide, depthWrite: false }));
   beam.position.y = 30;
   ring.position.y = 0.08;
   beacon.add(arrow, ring, beam);
@@ -242,7 +244,7 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
         const [x, z] = [x0 + (x1 - x0) * f, z0 + (z1 - z0) * f];
         if (Math.hypot(x - player.x, z - player.z) < 4 || (goal && Math.hypot(x - goal.x, z - goal.z) < 3)) continue;
         turn.setFromAxisAngle(up, Math.atan2(x1 - x0, z1 - z0));
-        way.setMatrixAt(way.count++, matrix.compose(at.set(x, 0.1, z), turn, one));
+        way.setMatrixAt(way.count++, matrix.compose(at.set(x, groundY(x, z) + 0.05, z), turn, one));
       }
     }
     way.instanceMatrix.needsUpdate = true;
@@ -272,13 +274,13 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
     return texture;
   })();
   const wants = Array.from({ length: 4 }, () => {
-    const sprite = new Sprite(new SpriteMaterial({ map: bubbleTexture, fog: false }));
+    const sprite = new Sprite(new SpriteMaterial({ map: bubbleTexture }));
     sprite.visible = false;
     scene.add(sprite);
     return sprite;
   });
 
-  const confetti = new InstancedMesh(new BoxGeometry(0.16, 0.02, 0.24), new MeshLambertMaterial({}), 90);
+  const confetti = new InstancedMesh(new BoxGeometry(0.16, 0.02, 0.24), look.dress(new MeshStandardMaterial({ roughness: 0.6 }), { name: 'plain' }), 90);
   confetti.frustumCulled = false;
   confetti.visible = false;
   scene.add(confetti);
@@ -299,7 +301,7 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
   const named = [];
   const facing = { N: Math.PI, E: Math.PI / 2, S: 0, W: -Math.PI / 2 };
   function addPerson(person) {
-    const body = { look: { skin: '#e9bb96', hair: '#3b271b', top: '#3c4a50', legs: '#22292d', ...person.look }, x: 0, y: 0, z: 0, yaw: 0, phase: 0, stride: 0, size: 1, cheer: 0, gone: Boolean(person.hidden) };
+    const body = { look: person.look, x: 0, y: 0, z: 0, yaw: 0, phase: 0, stride: 0, size: 1, cheer: 0, gone: Boolean(person.hidden) };
     named.push(body);
     return body;
   }
@@ -470,8 +472,8 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
       const [dx, dz] = [player.x - who.x, player.z - who.z];
       const d = Math.hypot(dx, dz) || 1;
       const [nx, nz] = [dx / d, dz / d];
-      wishEye.set(who.x + nx * (portrait ? 3.1 : 2.7) + nz * 0.85, 1.72, who.z + nz * (portrait ? 3.1 : 2.7) - nx * 0.85);
-      wishFocus.set(who.x, 1.5, who.z);
+      wishEye.set(who.x + nx * (portrait ? 1.75 : 1.9) + nz * 0.6, 1.66, who.z + nz * (portrait ? 1.75 : 1.9) - nx * 0.6);
+      wishFocus.set(who.x, portrait ? 1.46 : 1.5, who.z);
       pace = 6;
     } else {
       const v = player.vehicle;
@@ -515,45 +517,21 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
     else if (camera.view) camera.clearViewOffset();
   }
 
-  const beams = new Mesh(new PlaneGeometry(7, 15).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#ffe3a3', map: glow(), transparent: true, opacity: 0, depthWrite: false }));
+  const beams = new Mesh(new PlaneGeometry(7, 15).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#ffdf9a', map: glow(), transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending }));
   scene.add(beams);
 
   let [width, height3] = [1, 1];
   function resize() {
     [width, height3] = [stage.clientWidth || 1, stage.clientHeight || 1];
+    renderer.setPixelRatio(sharpness);
     renderer.setSize(width, height3);
+    look.resize(Math.round(width * sharpness), Math.round(height3 * sharpness));
     camera.aspect = width / height3;
     camera.fov = camera.aspect < 1 ? 64 : 50;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);
   resize();
-
-  /* ---------- Light ---------- */
-
-  const [top, low, ray, shade, mix] = [new Color(), new Color(), new Color(), new Color(), new Color()];
-  let lightAge = 99;
-  function light() {
-    let i = DAY.findIndex((row) => row[0] > hour) - 1;
-    if (i < 0) i = DAY.length - 2;
-    const [a, b] = [DAY[i], DAY[i + 1]];
-    const f = (hour - a[0]) / (b[0] - a[0]);
-    const between = (target, n) => target.copy(ink(a[n])).lerp(ink(b[n]), f);
-    between(top, 1);
-    between(low, 2);
-    sun.color.copy(between(ray, 3));
-    sun.intensity = a[4] + (b[4] - a[4]) * f;
-    fill.color.copy(between(shade, 5));
-    fill.intensity = a[6] + (b[6] - a[6]) * f;
-    scene.fog.color.copy(low);
-    const colours = sky.geometry.attributes.color;
-    for (let n = 0; n < skyPoints.count; n++) {
-      const t = Math.max(0, Math.min(1, skyPoints.getY(n) / 240));
-      mix.copy(low).lerp(top, t ** 0.7);
-      colours.setXYZ(n, mix.r, mix.g, mix.b);
-    }
-    colours.needsUpdate = true;
-  }
 
   /* ---------- Loop ---------- */
 
@@ -565,12 +543,12 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
   let last = performance.now();
   let slow = 0;
   let frames = 0;
-  const sunWay = new Vector3();
 
   const world = {
-    player, input, camera, scene, town, extras, walkers: walkers.people, parked, traffic, renderer,
+    player, input, look, tier, bodies, library, camera, scene, town, extras, walkers: walkers.people, parked, traffic, renderer,
     get hour() { return hour; },
     get yaw() { return yaw; },
+    setPitch(value) { pitch = value; },
     get guided() { return guided; },
     guide(path) { guided = path; },
     onTick(fn) {
@@ -580,7 +558,7 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
     boost(factor, seconds) { push = { factor, left: seconds }; },
     setHour(value) {
       hour = value;
-      lightAge = 99;
+      look.refresh();
     },
     mark(goal) {
       marked = goal;
@@ -640,20 +618,10 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
     walkers.update(dt, player, view, player.vehicle ? [...traffic.cars, player.vehicle] : traffic.cars, (body) => world.onBark(body, 'danger'));
 
     for (const tick of [...ticks]) tick(dt);
-    town.update(dt, darkness(hour));
+    town.update(dt, darkness(hour), camera.position);
     aim(dt);
 
-    lightAge += dt;
-    if (lightAge > 1) {
-      light();
-      lightAge = 0;
-    }
-    const a = ((Math.max(6, Math.min(20.5, hour)) - 6) / 14.5) * Math.PI;
-    sunWay.set(Math.cos(a) * 0.9, 0.35 + Math.sin(a) * 0.9, 0.45).normalize();
-    const centreOn = running ? player : { x: 13.5 * T, z: 11 * T };
-    sun.target.position.set(Math.round(centreOn.x), 0, Math.round(centreOn.z));
-    sun.position.copy(sun.target.position).addScaledVector(sunWay, 95);
-    sky.position.set(camera.position.x, 0, camera.position.z);
+    look.update(dt, hour, at.set(running ? player.x + Math.sin(yaw) * tier.shadowReach * 0.55 : 13.5 * T, 0, running ? player.z + Math.cos(yaw) * tier.shadowReach * 0.55 : 11 * T));
 
     crowd.begin();
     if (!player.vehicle || player.vehicle.kind === 'bike') {
@@ -693,7 +661,7 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
     if (beams.visible) {
       const reach = player.vehicle.kind === 'bike' ? 5 : 8.5;
       beams.material.opacity = darkness(hour) * 0.4;
-      beams.position.set(player.x + Math.sin(player.yaw) * reach, 0.12, player.z + Math.cos(player.yaw) * reach);
+      beams.position.set(player.x + Math.sin(player.yaw) * reach, 0.04, player.z + Math.cos(player.yaw) * reach);
       beams.rotation.y = player.yaw;
     }
 
@@ -736,22 +704,23 @@ export function createWorld({ stage, spots, cast, reduced, saved }) {
     const passed = (now - last) / 1000;
     last = now;
     step(Math.min(passed, 0.05));
-    renderer.render(scene, camera);
+    look.render();
     // Gives up detail step by step when the device cannot keep up.
     frames += 1;
     slow += passed;
     if (frames === 60) {
       const average = slow / frames;
       if (average > 0.03 && average < 0.5) {
-        if (sharpness > 1) renderer.setPixelRatio((sharpness = Math.max(1, sharpness - 0.4)));
-        else if (sun.castShadow) sun.castShadow = false;
-        else if (sharpness > 0.75) renderer.setPixelRatio((sharpness = 0.75));
+        if (sharpness > 1.1) sharpness = Math.max(1, sharpness - 0.3);
+        else if (tier.shadowSize > 1024) look.setTier({ shadowSize: 1024, shadowReach: 28, near: 3, fine: 30 });
+        else if (sharpness > 0.85) sharpness = 0.8;
+        else if (tier.film) look.setTier({ film: false });
+        else look.setTier({ shadows: false });
         resize();
       }
       frames = slow = 0;
     }
   }
-  light();
   requestAnimationFrame(frame);
   return world;
 }

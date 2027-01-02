@@ -5,7 +5,7 @@ import { cityKey, cleanCity, emptyCity } from '../app/progress.mjs';
 import { meaningTask, gapTask, nextCards, remember, KNOWN_AFTER, shuffle, wordPool, plain } from './lessons.mjs';
 import { T, PLACES, columnSpots, isHouse, isOpen, nearestTile, placeAt, route, tile, tileAt } from './map.mjs';
 import { parseScript } from './script.mjs';
-import { createWorld } from './world.js';
+import { createWorld, prepare } from './world.js';
 import { createTalk, sentenceBar } from './talk.js';
 import { ride, hunt } from './games.js';
 import { createMap } from './plan.js';
@@ -35,7 +35,8 @@ function message(title, body, ...actions) {
 async function load() {
   root.replaceChildren(h('main.cover', { 'data-ink': 0 }, h('h1.cover-title', { lang: code }, 'Letternau'), h('p', { role: 'status' }, 'Setting the type …')));
   const index = await json('../groups.json');
-  const [cast, story, scenes, ...groups] = await Promise.all([
+  const [assets, cast, story, scenes, ...groups] = await Promise.all([
+    prepare(),
     json('cast.json'),
     text('story.txt'),
     text('scenes.txt'),
@@ -46,10 +47,10 @@ async function load() {
   groups.slice(0, index.groups.length).forEach((group, g) =>
     group.expressions.forEach((entry, i) => cards.set(`${g + 1}.${i + 1}`, { ...entry, id: `${g + 1}.${i + 1}`, group: g + 1 })),
   );
-  return { index, cast, story: parseScript(story).missions, scenes: parseScript(scenes).missions, cards };
+  return { index, cast, story: parseScript(story).missions, scenes: parseScript(scenes).missions, cards, assets };
 }
 
-function start({ index, cast, story, scenes, cards }) {
+function start({ index, cast, story, scenes, cards, assets }) {
   const store = openStore(slug);
   const total = index.groups.length;
   const KEY = cityKey(slug);
@@ -109,7 +110,7 @@ function start({ index, cast, story, scenes, cards }) {
   const spots = columnSpots(total);
   let world;
   try {
-    world = createWorld({ stage, spots, cast, reduced, saved: city.chapterStarted ? city : null });
+    world = createWorld({ stage, spots, cast, reduced, assets, saved: city.chapterStarted ? city : null });
   } catch (error) {
     console.error(error);
     return message('No 3D here', 'This browser could not start 3D graphics. The expressions work without it.', h('a.button', { href: '../' }, 'Open the cards'));

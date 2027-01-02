@@ -77,11 +77,11 @@ function spawnTile(player, view, near, far) {
   return fallback;
 }
 
-const COLOURS = ['#e9eeef', '#2c3a41', '#b12e18', '#1f2e78', '#8fa3ab', '#24452f', '#efb32b', '#6a7a82'];
+const COLOURS = ['#dfe2e3', '#16191b', '#8e1a12', '#16264f', '#8c9499', '#2a2e31', '#c98a1a', '#4f5a60', '#1f3d33', '#b9bdbe'];
 
 export class Traffic {
   constructor(count) {
-    this.cars = Array.from({ length: count }, (_, i) => ({ kind: i % 6 === 5 ? 'van' : 'car', colour: COLOURS[i % COLOURS.length], x: -999, z: -999, yaw: 0, speed: 0, wait: 0, aside: 0 }));
+    this.cars = Array.from({ length: count }, (_, i) => ({ kind: i % 6 === 5 ? 'van' : 'car', estate: i % 2 === 1, colour: COLOURS[i % COLOURS.length], x: -999, z: -999, yaw: 0, speed: 0, wait: 0, aside: 0 }));
   }
   place(car, player, view, near) {
     const at = spawnTile(player, view, near, 130);

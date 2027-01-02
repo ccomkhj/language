@@ -141,3 +141,15 @@ export function columnSpots(count) {
   const first = chosen.slice(0, FIRST).sort((a, b) => fromStart(a) - fromStart(b));
   return [...first, ...chosen.slice(FIRST)].slice(0, count).map(([x, z]) => ({ x, z }));
 }
+
+// The carriageway lies a step below the pavement.
+export const STEP = 0.13;
+export function groundY(x, z) {
+  const [c, r] = [Math.floor(x / T), Math.floor(z / T)];
+  if (!isRoad(tile(c, r))) return 0;
+  const [dx, dz] = [x - (c + 0.5) * T, z - (r + 0.5) * T];
+  const [a, b] = [Math.abs(dx), Math.abs(dz)];
+  if (a > CURB && b > CURB) return 0;
+  const outside = a > CURB ? isRoad(tile(c + Math.sign(dx), r)) : b > CURB ? isRoad(tile(c, r + Math.sign(dz))) : true;
+  return outside ? -STEP : 0;
+}
