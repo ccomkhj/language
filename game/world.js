@@ -623,8 +623,10 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     },
     lookAtSpeaker(body) {
       talking = true;
-      if (body && !body.gone) onCamera = body;
-      if (body && !partner) partner = body;
+      // An announcement has a voice but nobody to look at: the camera stays with the player.
+      if (!body || body.gone) return;
+      onCamera = body;
+      partner ??= body;
     },
     endTalk() {
       talking = false;
