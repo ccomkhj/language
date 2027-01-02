@@ -221,7 +221,7 @@ export class Walkers {
         pace = 0;
       }
       p.hop = Math.max(0, p.hop - dt);
-      p.y = Math.sin((p.hop / 0.5) * Math.PI) * 0.5;
+      p.y = Math.sin((p.hop / 0.5) * Math.PI) * 0.09;
       p.x += (dx / d) * pace * dt;
       p.z += (dz / d) * pace * dt;
       const yaw = Math.atan2(dx, dz);

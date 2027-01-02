@@ -51,6 +51,10 @@ const MIRROR = /* glsl */ `
     float line = 0.1 + 0.2 * h1 - 0.1 * abs(fract(turn) - 0.5) * step(0.5, h1);
     vec3 house = uLow * mix(vec3(0.3, 0.24, 0.19), vec3(0.5, 0.45, 0.38), h1);
     house *= 1.0 - 0.45 * step(0.45, fract(turn * 5.0)) * step(0.5, fract(way.y * 22.0));
+    // After dark their windows and the lamps are what shines in paint and glass.
+    float lit = step(0.45, fract(turn * 5.0)) * step(0.5, fract(way.y * 22.0)) * step(0.55, hash21(floor(vec2(turn * 5.0, way.y * 22.0))));
+    lit = mix(0.15, lit, smoothstep(0.6, 0.15, fwidth(way.y) * 22.0) * smoothstep(0.6, 0.15, fwidth(turn) * 5.0));
+    house += vec3(1.0, 0.62, 0.3) * uDark * (lit * 0.4 + 0.05);
     float soft = 0.006 + fwidth(way.y);
     c = mix(house, c, smoothstep(line - soft, line + soft, way.y));
     return mix(c, uLow * vec3(0.2, 0.19, 0.18), smoothstep(0.015 + soft, -0.02 - soft, way.y));
@@ -125,6 +129,16 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       float low = 1.0 - smoothstep(0.0, 4.5, vWorld.y);
       float corner = mix(1.0, below.r, low);
       reflectedLight.indirectDiffuse *= corner;
+      {
+        // Shade is not one grey: cool where the open sky reaches it, warm where sunlit paving throws light back,
+        // brighter on the side of the sun, and dimmer at the bottom of a street.
+        vec3 way = inverseTransformDirection(normal, viewMatrix);
+        float sky = clamp(way.y * 0.5 + 0.5 + vWorld.y * 0.022, 0.0, 1.0);
+        vec3 tint = mix(vec3(1.17, 1.0, 0.8), vec3(0.93, 0.99, 1.1), sky);
+        float side = 0.9 + 0.26 * dot(normal, uSunView);
+        float street = mix(mix(0.74, 1.06, smoothstep(0.0, 9.0, vWorld.y)), 1.0, smoothstep(0.5, 0.9, abs(way.y)));
+        reflectedLight.indirectDiffuse *= mix(vec3(1.0), tint * side * street, 1.0 - 0.75 * uDark);
+      }
       reflectedLight.indirectSpecular *= mix(1.0, corner, 0.8);
       reflectedLight.directDiffuse *= mix(1.0, corner, 0.25);
       vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);

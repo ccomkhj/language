@@ -4,11 +4,12 @@ import { LAYER } from './look.js';
 import { Cards, foliage, foliageShadow } from './materials.js';
 import { Mesher, ink, seeded } from './mesher.js';
 
-const TWIG = [0.004, 0.008, 0.496, 0.992];
-const TWIG2 = [0.502, 0.008, 0.746, 0.492];
-const GRASS = [0.504, 0.504, 0.746, 0.992];
-const BOX = [0.754, 0.008, 0.996, 0.496];
-const FLOWERS = [0.754, 0.504, 0.996, 0.992];
+// Where things are in leaves.webp: three branches, a small one for hedges, and the rest.
+const TWIGS = [[0.004, 0.504, 0.496, 0.996], [0.004, 0.004, 0.496, 0.496], [0.504, 0.004, 0.996, 0.496]];
+const TWIG2 = [0.502, 0.504, 0.746, 0.746];
+const GRASS = [0.504, 0.754, 0.746, 0.996];
+const BOX = [0.754, 0.504, 0.996, 0.746];
+const FLOWERS = [0.754, 0.754, 0.996, 0.996];
 
 // A crown: clumps of leaves on a few large boughs. Every clump is light on top and dark below,
 // and so is the crown as a whole. That is what makes a tree look like one.
@@ -52,7 +53,7 @@ function crown(random, { count, size, balls, middle, clumps = 3 }) {
         const crownwise = 0.3 + 0.7 * deep ** 1.5 + Math.max(-0.14, Math.min(0.1, (q[1] - middle[1]) * 0.08));
         return Math.max(0.1, Math.min(0.98, crownwise * (0.66 + 0.34 * rise) * own));
       };
-      cards.add(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), TWIG, normal, undefined, dark);
+      cards.add(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), TWIGS[i % 3], normal, undefined, dark);
     }
   }
   return cards.geometry();
@@ -172,10 +173,10 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
   // Short grass right around the player. The tufts move along with them, a whole field further each time.
   let lawn = null;
   if (tier.tufts) {
-    const field = 12;
+    const field = 13;
     const short = foliage(look, map, field / 2);
     const spots = Array.from({ length: tier.lawn }, () => ({ u: random() * field, v: random() * field, a: random() * 7, s: 0.5 + random() * 0.55, x: Infinity, z: Infinity, y: 0 }));
-    const mesh = new InstancedMesh(tuft(GRASS, 0.19, 0.12), short, spots.length);
+    const mesh = new InstancedMesh(tuft(GRASS, 0.2, 0.19), short, spots.length);
     mesh.receiveShadow = true;
     mesh.frustumCulled = false;
     const tones = ['#e6ebb4', '#d6e2a4', '#efe4b8', '#c8d698', '#dcdcae'];

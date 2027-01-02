@@ -592,6 +592,7 @@ function start({ index, cast, story, scenes, cards, assets }) {
 
   /* ---------- Notebook ---------- */
 
+  const credit = (href, name) => h('a', { href, target: '_blank', rel: 'noopener' }, name);
   const book = h('dialog.book', { 'aria-label': 'Notebook' });
   layer.append(book);
   book.addEventListener('close', () => (input.enabled = !talk.isOpen()));
@@ -620,6 +621,7 @@ function start({ index, cast, story, scenes, cards, assets }) {
       h('div.switches', {}, toggle('sound', 'Sound'), toggle('voice', 'Spoken German'), toggle('english', 'Always show English')),
       h('div.book-links', {}, h('a.button.button-second', { href: '../' }, 'Open the cards'), h('a.button.button-second', { href: '../#/progress' }, 'Save your progress')),
       h('p.book-note', {}, 'On foot and on wheels: left thumb moves, right thumb looks around. On a keyboard: W A S D or arrows, E to act, F to get on or off, M for this page.'),
+      h('p.book-note', {}, 'Made with ', credit('https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5', 'Generic passenger car pack'), ' by comrade1280 (', credit('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), ', changed), people from ', credit('https://github.com/microsoft/Microsoft-Rocketbox', 'Microsoft Rocketbox'), ', scans from ', credit('https://polyhaven.com', 'Poly Haven'), ' and ', credit('https://threejs.org', 'three.js'), '.'),
     );
     book.showModal();
   }

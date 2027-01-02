@@ -201,7 +201,7 @@ export class Fleet {
           float pane = step(made.r, 0.1);
           if (pane > 0.5 && made.b < 0.05) reflectedLight.indirectDiffuse += cabin(vOwn, normalize(vOwn - vOwnEye)) * (1.0 - 0.97 * uDark);
           vec3 seen = mirrored(normal, normalize(vViewPosition));
-          reflectedLight.indirectSpecular += seen * (1.0 - made.g) * step(made.r, 0.45) * mix((0.05 + 0.6 * pow(1.0 - facing, 3.6)) * (1.0 - 0.6 * max(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)), 0.0)), 0.09 + 0.75 * pow(1.0 - facing, 2.8), pane);
+          reflectedLight.indirectSpecular += seen * (1.0 - made.g) * step(made.r, 0.45) * mix((0.06 + 0.72 * pow(1.0 - facing, 3.2)) * (1.0 - 0.6 * max(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)), 0.0)), (0.045 + 0.8 * pow(1.0 - facing, 4.0)) * (1.0 - 0.3 * uDark), pane);
         }
       `,
     });

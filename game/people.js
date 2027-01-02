@@ -176,7 +176,7 @@ export class Library {
       start: 'bend();',
       turn: 'objectNormal = pNormal;',
       vertex: 'transformed = pAt;\nvTone = vec3(aFace.z, uv);',
-      fragmentPars: 'varying vec3 vTone;\nuniform float uTalk;\nuniform sampler2D uFolds;',
+      fragmentPars: 'varying vec3 vTone;\nuniform float uTalk;\nuniform sampler2D uFolds;\nfloat sunk = 0.0;',
       // Nobody covers the whole picture: whoever is right at the camera dissolves.
       colour: 'if (smoothstep(1.0, 0.45, vViewPosition.z) > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.98 + 0.01) discard;\n\nfloat dye = floor(vTone.x / 10.0);\ndiffuseColor.rgb *= vTone.x - dye * 10.0;' + DYE,
       // Head: skin is brighter than hair, and hair shines far less.
@@ -188,11 +188,13 @@ export class Library {
         vec2 s0 = dFdx(vMapUv), s1 = dFdy(vMapUv);
         vec3 r1 = cross(q1, normal), r0 = cross(normal, q0);
         vec3 T = r1 * s0.x + r0 * s1.x, B = r1 * s0.y + r0 * s1.y;
+        // Deep folds get less light from all around.
+        sunk = smoothstep(0.12, 0.85, length(lean)) * (vTone.y > 0.5 ? 0.15 : 0.42);
         float most = max(dot(T, T), dot(B, B));
         if (most > 0.0) normal = normalize((T * lean.x + B * lean.y) * inversesqrt(most) + normal * sqrt(max(0.05, 1.0 - dot(lean, lean))));
       }` : '',
       // Nobody stands in complete shade, or faces could not be read. Skin lets a little light through.
-      light: 'reflectedLight.indirectDiffuse *= 1.3;\nif (vTone.y > 0.5 && vTone.z < 0.75) reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.16, 0.05, 0.03) * (1.0 - uDark);' + STUDIO,
+      light: 'reflectedLight.indirectDiffuse *= 1.3 * (1.0 - sunk);\nreflectedLight.directDiffuse *= 1.0 - sunk * 0.5;\nif (vTone.y > 0.5 && vTone.z < 0.75) reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.16, 0.05, 0.03) * (1.0 - uDark);' + STUDIO,
     });
     const depth = new MeshDepthMaterial();
     depth.onBeforeCompile = (shader) => {
@@ -314,8 +316,13 @@ export class Crowd {
   }
 }
 
+// Whoever was just dealt out does not come again at once, so no twins walk side by side.
+const recent = { true: [], false: [] };
 export function randomLook(random = Math.random) {
   const female = random() < 0.5;
-  const list = female ? WOMEN : MEN;
-  return { female, avatar: list[Math.floor(random() * list.length)], tone: 0.86 + random() * 0.24, dye: Math.floor(random() * 7) };
+  const list = (female ? WOMEN : MEN).filter((id) => !recent[female].includes(id));
+  const avatar = list[Math.floor(random() * list.length)];
+  recent[female].push(avatar);
+  if (recent[female].length > (female ? WOMEN : MEN).length * 0.7) recent[female].shift();
+  return { female, avatar, tone: 0.86 + random() * 0.24, dye: Math.floor(random() * 7) };
 }

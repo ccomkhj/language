@@ -18,8 +18,8 @@ const ASSETS = new URL('assets/', import.meta.url);
 
 // What the device has to draw. Starts with a guess and gives up detail when the picture stutters.
 const TIERS = {
-  high: { film: true, nooks: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 440, tufts: true, lawn: 6000, near: 7, sharp: 8, fine: 60, cars: 20, walkers: 64 },
-  middle: { film: true, nooks: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 330, tufts: true, lawn: 4200, near: 4.5, sharp: 4, fine: 40, cars: 16, walkers: 50 },
+  high: { film: true, nooks: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 440, tufts: true, lawn: 8500, near: 7, sharp: 8, fine: 60, cars: 20, walkers: 64 },
+  middle: { film: true, nooks: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 330, tufts: true, lawn: 6000, near: 4.5, sharp: 4, fine: 40, cars: 16, walkers: 50 },
   low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 170, tufts: false, near: 3, sharp: 2, fine: 26, cars: 12, walkers: 36 },
 };
 function guessTier() {
@@ -669,7 +669,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     walkers.update(dt, player, view, player.vehicle ? [...traffic.cars, player.vehicle] : traffic.cars, (body) => world.onBark(body, 'danger'));
 
     for (const tick of [...ticks]) tick(dt);
-    town.update(dt, darkness(hour), camera.position, running ? { x: player.x + Math.sin(yaw) * 5, z: player.z + Math.cos(yaw) * 5 } : camera.position);
+    town.update(dt, darkness(hour), camera.position, running ? { x: player.x + Math.sin(yaw) * 1.5, z: player.z + Math.cos(yaw) * 1.5 } : camera.position);
     aim(dt);
 
     look.shared.uTalk.value += ((talking && partner ? 1 : 0) - look.shared.uTalk.value) * Math.min(1, dt * 6);

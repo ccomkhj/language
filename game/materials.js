@@ -161,29 +161,32 @@ export const water = (look) =>
     name: 'water',
     fragmentPars: /* glsl */ `
       // The channel is straight, so a ray can simply be followed to its walls and bridges.
-      vec3 channel(vec3 p, vec3 way) {
-        vec3 open = vec3(-1.0);
+      // The last number says how much of it is wall: waves blur the edge towards the sky.
+      vec4 channel(vec3 p, vec3 way) {
         vec3 stone = (uLow * 0.34 + vec3(0.03)) * vec3(0.78, 0.7, 0.58);
         float best = 1e5;
-        vec3 c = open;
+        vec3 c = stone * 0.6;
+        float much = 0.0;
         float tz = ((way.z > 0.0 ? 228.0 : 192.0) - p.z) / (abs(way.z) < 0.0001 ? 0.0001 : way.z);
         float y = p.y + tz * way.y;
-        if (tz > 0.0 && y < 0.15) { best = tz; c = stone * 0.62 * (0.75 + 0.35 * noise2(vec2(p.x + tz * way.x, y * 3.0) * 1.6)); }
+        if (tz > 0.0) { float blur = 0.12 + tz * 0.05; much = smoothstep(0.15 + blur, 0.15 - blur, y); if (much > 0.0) best = tz; c = stone * 0.62 * (0.75 + 0.35 * noise2(vec2(p.x + tz * way.x, y * 3.0) * 1.6)); }
         for (int i = 0; i < 3; i++) {
           float x = 114.0 + float(i) * 96.0;
           float side = way.x > 0.0 ? x - 6.0 : x + 6.0;
           float t = (side - p.x) / (abs(way.x) < 0.0001 ? 0.0001 : way.x);
           bool below = abs(p.x - x) < 6.0;
-          if (below) { if (way.y > 0.02) { float up = (1.2 / way.y); if (up < best && abs(p.x + up * way.x - x) < 6.0) { best = up; c = stone * 0.1; } } continue; }
+          if (below) { if (way.y > 0.02) { float up = (1.2 / way.y); if (up < best && abs(p.x + up * way.x - x) < 6.0) { best = up; much = 1.0; c = stone * 0.1; } } continue; }
           if (t <= 0.0 || t >= best) continue;
           vec3 hit = p + way * t;
-          if (hit.y > 1.1) continue;
+          float blur = 0.12 + t * 0.05, wall = smoothstep(1.1 + blur, 1.1 - blur, hit.y);
+          if (wall <= 0.0) continue;
           float v = mod(hit.z, 12.0) - 6.0;
           float arch = -2.2 + 1.55 * sqrt(max(0.0, 1.0 - v * v / 29.16));
           best = t;
-          c = hit.y < arch ? stone * 0.12 : stone * (0.8 + 0.4 * noise2(hit.zy * vec2(1.2, 2.4)));
+          c = mix(mix(c, stone, 1.0 - much), stone * mix(0.8 + 0.4 * noise2(hit.zy * vec2(1.2, 2.4)), 0.12, smoothstep(arch + blur, arch - blur, hit.y)), wall);
+          much = max(much, wall);
         }
-        return c;
+        return vec4(c, much);
       }
     `,
     colour: /* glsl */ `
@@ -194,9 +197,10 @@ export const water = (look) =>
       {
         float away = length(vViewPosition);
         vec2 q = vWorld.xz;
-        float e = 0.08;
+        float e = 0.08 + away * 0.004; // Far waves are averaged, or they would flicker.
         vec2 f1 = vec2(uTime * 0.55, uTime * 0.12), f2 = vec2(uTime * 0.2, -uTime * 0.35);
-        #define WAVE(o) (noise2((q + o) * 0.9 + f1) * 0.6 + noise2((q + o) * vec2(2.3, 2.9) + f2 * 2.0) * 0.3 + noise2((q + o) * 6.1 - f1 * 3.0) * 0.1)
+        float fine = smoothstep(26.0, 9.0, away);
+        #define WAVE(o) (noise2((q + o) * 0.9 + f1) * 0.6 + noise2((q + o) * vec2(2.3, 2.9) + f2 * 2.0) * 0.3 + noise2((q + o) * 6.1 - f1 * 3.0) * 0.1 * fine)
         float h = WAVE(vec2(0.0));
         vec2 slope = vec2(WAVE(vec2(e, 0.0)) - h, WAVE(vec2(0.0, e)) - h) / e;
         slope *= 0.15 / (1.0 + away * 0.05);
@@ -211,8 +215,8 @@ export const water = (look) =>
         vec3 eye = normalize(vViewPosition);
         vec3 seen = mirrored(normal, eye);
         if (vWorld.z > 190.0 && vWorld.z < 230.0) {
-          vec3 wall = channel(vWorld, inverseTransformDirection(reflect(-eye, normal), viewMatrix));
-          if (wall.x >= 0.0) seen = wall;
+          vec4 wall = channel(vWorld, inverseTransformDirection(reflect(-eye, normal), viewMatrix));
+          seen = mix(seen, wall.rgb, wall.a);
           // Hardly any light gets below a bridge.
           float over = abs(mod(vWorld.x - 114.0 + 48.0, 96.0) - 48.0);
           float deep = smoothstep(7.5, 4.5, over) * 0.85;
@@ -247,7 +251,7 @@ export function foliage(look, map, reach = 0) {
     normal: '#ifdef DOUBLE_SIDED\n normal *= faceDirection;\n#endif',
     colour: /* glsl */ `
       // Small pictures of leaves lose their cover, so far trees would grow bald.
-      if (vLit < 0.995) { diffuseColor = texture2D(map, vMapUv, -0.9) * vec4(diffuseColor.rgb / max(texture2D(map, vMapUv).rgb, vec3(0.002)), 1.0); vec2 px = fwidth(vMapUv) * vec2(1024.0, 512.0); diffuseColor.a *= 1.0 + 0.27 * max(0.0, log2(max(px.x, px.y))); }
+      if (vLit < 0.995) { diffuseColor = texture2D(map, vMapUv, -0.9) * vec4(diffuseColor.rgb / max(texture2D(map, vMapUv).rgb, vec3(0.002)), 1.0); vec2 px = fwidth(vMapUv) * vec2(1024.0); diffuseColor.a *= 1.0 + 0.27 * max(0.0, log2(max(px.x, px.y))); }
       // Cards of a crown that are seen from the side would look like stripes.
       if (vLit < 0.995) {
         float turned = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), normalize(vViewPosition)));
@@ -261,7 +265,7 @@ export function foliage(look, map, reach = 0) {
         near *= smoothstep(0.62, 0.3, length(off * vec2(1.0, 0.8)));
         near = max(near, smoothstep(4.6, 3.2, vViewPosition.z)) * smoothstep(0.9, 1.6, vWorld.y);
         // Leaf by leaf, not in a pattern of dots.
-        if (near > (noise2(vMapUv * vec2(58.0, 29.0) + vWorld.y * 0.01) * 0.7 + 0.15)) discard;
+        if (near > (noise2(vMapUv * vec2(64.0) + vWorld.y * 0.01) * 0.7 + 0.15)) discard;
       }
     `,
     fragmentPars: 'varying float vLit;\nuniform float uFree; uniform vec2 uView;',

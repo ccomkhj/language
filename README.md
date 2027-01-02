@@ -110,8 +110,10 @@ Fonts: Paytone One and Rubik, both under the SIL Open Font License (`app/fonts/`
 |---|---|---|
 | Surfaces in `game/assets/surface.webp` and `relief.webp` | [Poly Haven](https://polyhaven.com) | CC0 |
 | People and movements in `game/people/` | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) | MIT, see `game/people/LICENSE.txt` |
+| Cars in `game/assets/cars.*` | [Generic passenger car pack](https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5) by [comrade1280](https://sketchfab.com/comrade1280). Changed: five of the ten cars, hidden faces removed, lighter versions added, paint made recolourable, new number plates | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Branches and grass in `game/assets/leaves.webp` | Poly Haven: [Island Tree 01](https://polyhaven.com/a/island_tree_01), [Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | CC0 |
 | `game/vendor/three.js` | [three.js](https://threejs.org) | MIT, see `game/vendor/LICENSE-three.txt` |
-| Cars, leaves, houses, everything else | made here, by `scripts/assets/` and `game/` | |
+| Houses, streets, bicycles, flowers, everything else | made here, by `scripts/assets/` and `game/` | |
 
 The scripts in `scripts/assets/` rebuild these files. They are only needed to change them and say at the top
 what they expect. The site itself has no build step.

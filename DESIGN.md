@@ -85,7 +85,8 @@ houses around it in its two inks.
 - **Surfaces:** sixteen scans in one picture (`game/assets/surface.webp` and `relief.webp`). Houses, streets and
   furniture are built in code (`houses.js`, `town.js`) and name a layer, a tint, roughness and metal.
 - **People** are ready-made bodies with recorded movements. The player wears a red jacket with the L of
-  Letternau, so that they can be found in a crowd. **Cars** come from `scripts/assets/cars.py`, of no real make.
+  Letternau, so that they can be found in a crowd. **Cars** are
+  everyday models of no real make; `scripts/assets/traffic.py` prepares them.
 - **The interface stays flat.** Two inks and solid panels, so it never competes with the picture.
 - **Lettering in the world** (columns, gates, signs) is Paytone One in a group's two inks.
 - **On top of the picture:** solid panels only, no glass. The sheet with a conversation takes the ink of
@@ -93,7 +94,7 @@ houses around it in its two inks.
 - **During a ride** only the sentence and its two answers are shown.
 - **A phone held sideways** gets the sheet on the right half, so the face stays visible.
 - **Light** follows the hour. Lamps, windows and headlights come on at dusk.
-- **Budget:** 12 MB to download, 200 draw calls, 750,000 triangles, 100 MB of pictures in memory. Three
+- **Budget:** 14 MB to download, 260 draw calls, 1,100,000 triangles, 110 MB of pictures in memory. Three
   levels (`?graphics=high|middle|low`); the device picks one, and gives up sharpness first, then shadows, when
   it cannot keep up.
 - **Reduced motion:** no confetti, no camera flight, houses change colour at once.

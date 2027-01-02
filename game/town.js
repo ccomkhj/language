@@ -88,7 +88,7 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
           m.face([p(a, 0.014, 0.12), p(b, 0.014, 0.12), p(b, 0.014, 1.7), p(a, 0.014, 1.7)], '#efece5');
           // Dirt and water collect in the gutter.
           m.use(LAYER.concrete, 0.4);
-          m.face([p(a, -STEP + 0.009, -2), p(b, -STEP + 0.009, -2), p(b, -STEP + 0.009, 0), p(a, -STEP + 0.009, 0)], '#85827b', [0.85, 0.85, 0.5, 0.5]);
+          m.face([p(a, -STEP + 0.009, -2), p(b, -STEP + 0.009, -2), p(b, -STEP + 0.009, 0), p(a, -STEP + 0.009, 0)], '#66635d', [0.9, 0.9, 0.42, 0.42]);
         };
         if (!road[0]) { paving(-6, -6, 6, -H); kerb([6, -H], [-6, -H]); }
         if (!road[2]) { paving(-6, H, 6, 6); kerb([-6, H], [6, H]); }
@@ -159,6 +159,21 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
               // The vault under the road, in its own shadow.
               if (s > 0) for (const [p, w, v] of [[x - 6.02, x, 0.5], [x, x + 6.02, 0.5]]) m.face([[p, arch(a), z + a], [w, arch(a), z + a], [w, arch(b), z + b], [p, arch(b), z + b]], '#7d7365', v);
             }
+          }
+          // A ring of cut stones around each arch.
+          for (const s of [-1, 1]) {
+            const out = x + s * 6.06;
+            const ring = (i, more) => {
+              const a = Math.PI * (i / 19);
+              return [out, QUAY - 0.3 + Math.sin(a) * (1.55 + more), z - Math.cos(a) * (5.4 + more)];
+            };
+            m.use(LAYER.granite, 0.5);
+            for (let i = 0; i < 19; i++) {
+              const thick = i === 9 ? 0.5 : 0.36;
+              const q = [ring(i + 0.04, 0), ring(i + 0.96, 0), ring(i + 0.96, thick), ring(i + 0.04, thick)];
+              m.face(s > 0 ? q.reverse() : q, ['#e2d6c0', '#cdbfa6', '#d9ccb4', '#c4b69e'][(i * 7) % 4]);
+            }
+            m.use(LAYER.stone, 0.5);
           }
           river.push([x, z]);
         }

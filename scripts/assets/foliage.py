@@ -1,6 +1,7 @@
-# Draws leaves, grass and flowers into one picture with holes (left: twig, right: grass, flowers, small twig, window box).
+# Puts branches, grass and flowers into one picture with holes.
+# Left: two branches. Right: grass, daisies, a small branch for hedges, a window box, and below them a third branch.
 #
-#   python foliage.py <output folder>
+#   python foliage.py <pictures from branches.py> <output folder>
 import math
 import random
 import sys
@@ -10,19 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 S = 4  # Drawn four times as large, then reduced, so edges are smooth.
 random.seed(7)
-
-
-def leaf(d, x, y, angle, length, width, colour):
-    """One leaf: two halves, the one towards the light a little brighter, and a vein."""
-    ca, sa = math.cos(angle), math.sin(angle)
-    at = lambda u, v: (x + u * ca - v * sa, y + u * sa + v * ca)
-    edge = [(t / 10, math.sin(math.pi * (t / 10) ** 0.8)) for t in range(11)]
-    upper = [at(u * length, v * width) for u, v in edge]
-    lower = [at(u * length, -v * width) for u, v in edge]
-    lighter = tuple(min(255, int(c * 1.12)) for c in colour)
-    d.polygon(upper + [at(length, 0), at(0, 0)], fill=(*colour, 255))
-    d.polygon(lower + [at(length, 0), at(0, 0)], fill=(*lighter, 255))
-    d.line([at(0, 0), at(length, 0)], fill=(*[min(255, int(c * 1.2)) for c in colour], 255), width=S)
+SCANS, OUT = sys.argv[1:3]
 
 
 def green(light):
@@ -30,93 +19,65 @@ def green(light):
     return tuple(int(min(255, c)) for c in base)
 
 
-def twig(size):
-    image = Image.new('RGBA', (size * S, size * S), (58, 78, 30, 0))
-    d = ImageDraw.Draw(image)
-    m = size * S / 2
-    fine = 0.62 if size > 300 else 0.85
-    # Twigs in all directions, each with its own small cloud of leaves.
-    ends = [(m + math.cos(a) * q * m, m + math.sin(a) * q * m, random.uniform(0.15, 0.24) * m) for a, q in ((i * 2.4, 0.16 + 0.58 * math.sqrt(i / 30)) for i in range(30))]
-    for x, y, _ in ends:
-        d.line([(m, m), (x, y)], fill=(70, 58, 38, 255), width=int(size * S * 0.006))
-    for layer in range(5):
-        for x0, y0, wide in ends:
-            for _ in range(8 if size > 300 else 5):
-                a, r = random.random() * 2 * math.pi, math.sqrt(random.random()) * wide * 1.25
-                x, y = x0 + math.cos(a) * r, y0 + math.sin(a) * r
-                out = math.atan2(y - m, x - m) + random.uniform(-1.3, 1.3)
-                leaf(d, x, y, out, size * S * random.uniform(0.075, 0.12) * fine, size * S * random.uniform(0.02, 0.032) * fine, green(layer / 4 * 0.75 + random.random() * 0.3 - (y - y0) / wide * 0.12))
-    return image.resize((size, size), Image.LANCZOS)
+def loose(solid, least):
+    """Marks everything that hangs together in pieces smaller than this many dots."""
+    parts = np.where(solid, np.arange(1, solid.size + 1).reshape(solid.shape), 0)
+    while True:
+        wide = np.pad(parts, 1)
+        most = np.maximum.reduce([wide[1:-1, 1:-1], wide[:-2, 1:-1], wide[2:, 1:-1], wide[1:-1, :-2], wide[1:-1, 2:]])
+        most = np.where(solid, most, 0)
+        # A piece takes over the number its own number has found in the meantime.
+        flat = most.reshape(-1)
+        most = np.where(solid, np.maximum(most, flat[np.maximum(most, 1) - 1]), 0)
+        if (most == parts).all():
+            break
+        parts = most
+    numbers, where, sizes = np.unique(parts, return_inverse=True, return_counts=True)
+    return solid & (sizes[where.reshape(solid.shape)] < least)
 
 
-def spray(size):
-    """A branch with side twigs, seen flat. Gaps between the leaves let sky and light through."""
-    image = Image.new('RGBA', (size * S, size * S), (52, 72, 26, 0))
-    d = ImageDraw.Draw(image)
-    n = size * S
-    twigs = []
-
-    def grow(x, y, angle, length, depth):
-        bend = random.uniform(-0.5, 0.5)
-        points = []
-        for i in range(13):
-            points.append((x, y, angle))
-            angle += bend / 12
-            x += math.cos(angle) * length / 12
-            y += math.sin(angle) * length / 12
-        twigs.append((points, depth))
-        if depth == 2:
-            return
-        for i in range(2 if depth else 1, 13, 2 if depth else 1):
-            px, py, a = points[i]
-            side = 1 if (i // (2 if depth else 1)) % 2 else -1
-            grow(px, py, a + side * random.uniform(0.6, 1.15), length * random.uniform(0.28, 0.42) * (1.1 - i / 26), depth + 1)
-
-    for start, reach in ((-0.62, 0.56), (0.02, 0.74), (0.66, 0.52)):
-        grow(n * (0.5 + start * 0.1), n * 0.93, -math.pi / 2 + start, n * reach, 0)
-    for points, depth in twigs:
-        d.line([(x, y) for x, y, _ in points], fill=(74, 60, 42, 255), width=max(2, int(n * (0.008, 0.004, 0.002)[depth])))
-    leaves = []
-    for points, depth in twigs:
-        own = random.random()  # Every twig hangs in its own light.
-        for i in range(3 if depth < 2 else 1, 13, 2):
-            x, y, a = points[i]
-            for side in (-1, 1):
-                if random.random() < 0.52:
-                    continue
-                leaves.append((own * 0.72 + random.random() * 0.28, x, y, a + side * random.uniform(0.35, 1.1)))
-        x, y, a = points[-1]
-        leaves.append((own * 0.72 + 0.28, x, y, a))
-    leaves.sort()
-    for light, x, y, a in leaves:
-        if not (0.03 * n < x < 0.97 * n and 0.03 * n < y < 0.97 * n):
-            continue
-        leaf(d, x, y, a, n * random.uniform(0.04, 0.06), n * random.uniform(0.012, 0.018), green(-0.28 + light * 1.42))
-    return image.resize((size, size), Image.LANCZOS)
+def scanned(name, size, box=None):
+    """A piece of a real plant, as branches.py photographed it, without loose bits and in a summery green."""
+    image = Image.open(f'{SCANS}/{name}.png').convert('RGBA')
+    a = np.asarray(image, np.float32).copy()
+    a[loose(a[..., 3] > 60, 260), 3] = 0
+    rgb = a[..., :3] / 255
+    grey = rgb.mean(2, keepdims=True)
+    leafy = np.clip((rgb[..., 1:2] - rgb[..., 2:3]) * 9, 0, 1)
+    rgb = grey + (rgb - grey) * (1 + 0.3 * leafy)
+    rgb = np.clip(rgb * (1 + leafy * (np.array([0.86, 1.1, 0.72]) - 1)), 0, 1) ** 1.12 * 1.12
+    a[..., :3] = np.clip(rgb, 0, 1) * 255
+    image = Image.fromarray(np.uint8(a))
+    if box is None:
+        x0, y0, x1, y1 = image.getchannel('A').point(lambda v: 255 * (v > 60)).getbbox()
+        box = (x0 - 3, y0 - 3, x1 + 3, y1 + 3)
+    return image.crop(box).resize((size, size), Image.LANCZOS)
 
 
-def grass(w, h, flowers):
-    image = Image.new('RGBA', (w * S, h * S), (70, 92, 34, 0))
-    d = ImageDraw.Draw(image)
-    for i in range(150):
-        x = random.gauss(0.5, 0.17) * w * S
-        tall = random.uniform(0.35, 0.92) * h * S * (1 - abs(x / (w * S) - 0.5))
-        lean = random.uniform(-0.3, 0.3) * tall
-        b = random.uniform(1.2, 2.6) * S
-        light = i / 150
-        colour = tuple(int(c * (0.55 + 0.6 * light)) for c in (84, 112, 40))
-        points = [(x + lean * t * t + s * b * (1 - t), h * S - tall * t) for s, ts in ((-1, (0, 0.25, 0.5, 0.75, 1)), (1, (0.75, 0.5, 0.25, 0))) for t in ts]
-        d.polygon(points, fill=(*colour, 255))
-    if flowers:
-        for _ in range(26):
-            x, y = random.gauss(0.5, 0.17) * w * S, random.uniform(0.12, 0.55) * h * S
-            r = random.uniform(3.2, 5.2) * S
-            d.line([(x, y), (x + random.uniform(-6, 6) * S, h * S)], fill=(70, 100, 36, 255), width=S)
-            for k in range(6):
-                a = k * math.pi / 3
-                d.ellipse([x + math.cos(a) * r - r * 0.62, y + math.sin(a) * r - r * 0.62, x + math.cos(a) * r + r * 0.62, y + math.sin(a) * r + r * 0.62], fill=(236, 232, 228, 255))
-            d.ellipse([x - r * 0.5, y - r * 0.5, x + r * 0.5, y + r * 0.5], fill=(214, 160, 40, 255))
-    return image.resize((w, h), Image.LANCZOS)
+def grass(size, flowers):
+    """A few tufts behind one another; for the meadow with daisies."""
+    image = Image.new('RGBA', (size, size), (70, 92, 34, 0))
+    for name, dx, wide in (('grass_large_b', -0.12, 0.9), ('grass_small_a', 0.18, 0.8), ('grass_large_c', 0.1, 0.9), ('grass_mid_c', -0.16, 0.75), ('grass_large_a', 0.0, 1.0)):
+        w = int(size * wide)
+        tuft = scanned(name, w, (0, 76, 256, 256))
+        x = int(size * (0.5 + dx * (1 - wide) * 2) - w / 2)
+        image.alpha_composite(tuft, (max(0, min(size - w, x)), size - w))
+    if not flowers:
+        return image
+    big = image.resize((size * S, size * S), Image.LANCZOS)
+    d = ImageDraw.Draw(big)
+    for _ in range(24):
+        x, y = random.gauss(0.5, 0.17) * size * S, random.uniform(0.06, 0.5) * size * S
+        r = random.uniform(3.6, 5.6) * S
+        flat = random.uniform(0.45, 1)
+        d.line([(x, y), (x + random.uniform(-6, 6) * S, size * S)], fill=(78, 104, 44, 255), width=S)
+        for k in range(11):
+            a = k * 2 * math.pi / 11
+            px, py = x + math.cos(a) * r * 0.9, y + math.sin(a) * r * 0.9 * flat
+            light = int(238 - 30 * (k % 2) + 10 * math.sin(a * 3))
+            d.ellipse([px - r * 0.34, py - r * 0.34 * flat, px + r * 0.34, py + r * 0.34 * flat], fill=(light, light, light - 6, 255))
+        d.ellipse([x - r * 0.45, y - r * 0.45 * flat, x + r * 0.45, y + r * 0.45 * flat], fill=(206, 150, 34, 255))
+    return big.resize((size, size), Image.LANCZOS)
 
 
 def geraniums(w, h):
@@ -147,11 +108,13 @@ def geraniums(w, h):
     return image.resize((w, h), Image.LANCZOS)
 
 
-sheet = Image.new('RGBA', (1024, 512), (60, 82, 30, 0))
-sheet.paste(spray(512), (0, 0))
-sheet.paste(grass(256, 256, False), (512, 0))
-sheet.paste(grass(256, 256, True), (768, 0))
-sheet.paste(twig(256), (512, 256))
+sheet = Image.new('RGBA', (1024, 1024), (60, 82, 30, 0))
+sheet.paste(scanned('branch0', 512), (0, 0))
+sheet.paste(scanned('branch3', 512), (0, 512))
+sheet.paste(scanned('branch9', 512), (512, 512))
+sheet.paste(grass(256, False), (512, 0))
+sheet.paste(grass(256, True), (768, 0))
+sheet.paste(scanned('branch0', 256), (512, 256))
 sheet.paste(geraniums(256, 256), (768, 256))
 # Colour runs on under the holes, so no dark seams appear at a distance.
 a = np.asarray(sheet, np.float32)
@@ -164,4 +127,4 @@ for radius in (2, 4, 8, 16, 32):
     fill[hole & ~done, :3] = np.minimum(near[hole & ~done], 255)
     fill[hole, 3] = 255
 fill[..., 3] = a[..., 3]
-Image.fromarray(np.uint8(fill)).save(f'{sys.argv[1]}/leaves.webp', quality=80, method=6, exact=True)
+Image.fromarray(np.uint8(fill)).save(f'{OUT}/leaves.webp', quality=80, method=6, exact=True)
