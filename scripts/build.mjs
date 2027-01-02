@@ -4,10 +4,13 @@
 //   node scripts/build.mjs --check         check only; fails if generated files are stale
 //   node scripts/build.mjs --list german   print every published expression
 //
+// A language with a "town" in language.json also gets the game: town/story.txt, scenes.txt, cast.json.
 // A language is any folder holding a language.json. Its groups are groups/001.json, 002.json, …
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PLACES } from '../game/map.mjs';
+import { cardsOf, parseScript } from '../game/script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GROUP_SIZE = 10;
@@ -96,7 +99,39 @@ function loadLanguage(slug) {
     groups.push({ ...group, file });
   });
 
+  if (info.town) checkTown(slug, groups);
   return { slug, info, groups };
+}
+
+// The game: every line must parse, every card, person and place must exist.
+function checkTown(slug, groups) {
+  const cast = readJson(`${slug}/town/cast.json`);
+  if (!cast) return;
+  const names = new Set(['Du', ...Object.values(cast.people).map(({ name }) => name)]);
+  for (const { name, place } of Object.values(cast.people)) if (!PLACES[place]) errors.push(`${slug}/town/cast.json: ${name} stands at unknown place "${place}"`);
+  for (const key of Object.keys(PLACES)) if (!cast.places[key]) errors.push(`${slug}/town/cast.json: place "${key}" has no name`);
+
+  for (const file of ['story.txt', 'scenes.txt']) {
+    const path = `${slug}/town/${file}`;
+    const { missions, errors: found } = parseScript(readFileSync(join(ROOT, path), 'utf8'));
+    found.forEach((message) => errors.push(`${path}: ${message}`));
+    const story = file === 'story.txt';
+    for (const mission of missions) {
+      const where = `${path} "${mission.title}"`;
+      for (const id of cardsOf(mission)) {
+        const [group, card] = id.split('.');
+        if (!groups[group - 1]?.expressions?.[card - 1]) errors.push(`${where}: there is no card ${id}`);
+      }
+      for (const step of mission.steps) {
+        const [who, at] = (step.who ?? '').split('@');
+        if (who && !cast.people[who]) errors.push(`${where}: unknown person "${who}"`);
+        for (const place of [at, step.place]) if (place && !PLACES[place]) errors.push(`${where}: unknown place "${place}"`);
+        for (const { kind, name } of step.lines) if (story && kind === 'say' && !names.has(name)) errors.push(`${where}: "${name}" is not in cast.json`);
+      }
+      if (story && !mission.chapter) errors.push(`${where}: needs a @chapter before it`);
+      if (!story && !['woman', 'man', 'anybody'].includes(mission.titleEn)) errors.push(`${where}: say who can play it: woman, man or anybody`);
+    }
+  }
 }
 
 const escapeHtml = (text) =>
@@ -139,6 +174,25 @@ ${generatedNote}
 </html>
 `;
 
+const townPage = ({ info, slug }) => `${head({
+  title: info.town,
+  description: `A small town that teaches ${info.name} expressions. Walk, ride and talk.`,
+  base: '../../',
+})}
+<link rel="stylesheet" href="../../game/style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="modulepreload" href="../../game/vendor/three.js">
+<script type="module" src="../../game/main.js"></script>
+</head>
+<body>
+${generatedNote}
+<div id="town" data-code="${escapeHtml(info.code)}" data-speech="${escapeHtml(info.speech)}" data-slug="${escapeHtml(slug)}">
+<noscript><p class="message">The game needs JavaScript.</p></noscript>
+</div>
+</body>
+</html>
+`;
+
 const manifest = ({ info }) =>
   json({
     name: `${info.name} expressions`,
@@ -160,6 +214,7 @@ const groupIndex = ({ info, groups }) =>
     name: info.name,
     native: info.native,
     summary: info.summary,
+    ...(info.town && { town: info.town }),
     groups: groups.map(({ file, title, titleEn, level }) => ({ file, title, titleEn, level })),
   });
 
@@ -210,6 +265,7 @@ for (const language of languages) {
   outputs.set(`${language.slug}/index.html`, languagePage(language));
   outputs.set(`${language.slug}/manifest.webmanifest`, manifest(language));
   outputs.set(`${language.slug}/groups.json`, groupIndex(language));
+  if (language.info.town) outputs.set(`${language.slug}/town/index.html`, townPage(language));
 }
 
 if (checkOnly && !errors.length) {

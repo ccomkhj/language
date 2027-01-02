@@ -107,14 +107,30 @@ notes, sensible `*` marking. It should report exact replacements and edit nothin
 finding, apply the ones that are right, and look for the same problem in the other cards. Without
 subagents, reread every card yourself after all of them are written.
 
-## 5. Build
+## 5. The town (optional)
+
+If `<language>/town/` exists, the same expressions are also played in a game. Nothing has to be done:
+every new group gets its own column in town, and its cards turn up in rides and jobs.
+
+Add to the story when the request asks for it, or offer it in the report:
+
+- `town/scenes.txt`: short street scenes, each built around one or two cards. Ten new groups deserve
+  three to five new scenes.
+- `town/story.txt`: missions. Only append after the last one, because saves count missions by position.
+- `town/cast.json`: people and places.
+
+Read the existing text first and keep its format. A wrong option must be a real expression that is wrong
+in this situation, and the reply should make that clear, ideally with humour. Give the new lines to
+the proofreader as well. The build checks the format, card numbers, people and places.
+
+## 6. Build
 
     node scripts/build.mjs
 
 This checks every file and refreshes `groups.json` and the generated pages. Fix whatever it reports.
 Never edit `index.html`, `groups.json` or `manifest.webmanifest` by hand.
 
-## 6. Publish
+## 7. Publish
 
 Commit the new groups, improved cards and generated files together, never `progress/`, and push to `main`, which GitHub Pages serves
 within a few minutes. If you can't push there, push your branch and say that merging makes it live.

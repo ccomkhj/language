@@ -1,0 +1,142 @@
+// Short scenes with people in the street. Same format as the story. The second half of the title
+// says who can play it: woman, man or anybody.
+
+# Touristin | woman
+Touristin: Entschuldigung, ist das Museum hier um die Ecke? Ich laufe schon seit einer Stunde im Kreis! | Excuse me, is the museum round the corner? I've been walking in circles for an hour!
+? She is obviously lost. Ask her about it.
++ 19.7 | Haben Sie *sich verlaufen*? | Have you got lost?
+- Haben Sie sich auseinandergelebt? | Have you grown apart? > Mit wem denn? Ich reise allein! | From whom? I'm travelling alone!
+- Haben Sie sich krankgemeldet? | Have you called in sick? > Nein, ich habe Urlaub! | No, I'm on holiday!
+
+# Radfahrer | man
+Radfahrer: Mist! Vor fünf Minuten ist mir der Zug vor der Nase weggefahren. | Damn! Five minutes ago the train pulled out right in front of me.
+? He had to change trains here. Ask whether he missed his connection.
++ 19.2 | Haben Sie *den Anschluss verpasst*? | Did you miss your connection?
+- Haben Sie den Nagel auf den Kopf getroffen? | Did you hit the nail on the head? > Nein, nur den Bahnsteig, mit dem Knie. | No, only the platform, with my knee.
+- Haben Sie den Müll getrennt? | Did you separate the rubbish? > Den Müll? Ich rede vom Zug! | The rubbish? I'm talking about the train!
+
+# Studentin | woman
+Studentin: Oh Gott, in einer Stunde ist meine Prüfung! | Oh God, my exam is in an hour!
+? Wish her luck: you will keep your fingers crossed.
++ 29.1 | Ich *drücke* dir *die Daumen*! | I'll keep my fingers crossed for you!
+- Ich zerbreche dir den Kopf! | I'll break your head! > Bitte nicht, den brauche ich gleich noch! | Please don't, I'll be needing it shortly!
+- Ich wünsche dir gute Besserung! | Get well soon! > Ich bin nicht krank, nur nervös! | I'm not ill, just nervous!
+
+# Student | man
+Student: Ich hab bei der Prüfung keine einzige Frage verstanden. Und dann hab ich überall C angekreuzt … und bestanden! | I didn't understand a single question in the exam. So I ticked C everywhere … and passed!
+? Tell him he was lucky. Keep it casual.
++ 30.2 | Da *hast* du aber *Schwein gehabt*! | You really got lucky there!
+- Da hast du aber einen Kater gehabt! | You really had a hangover there! > Nee, den hab ich erst morgen. | Nah, I won't have that until tomorrow.
+- Da bist du aber durch die Prüfung gefallen! | You really failed the exam there! > Nein, eben nicht! Hör mir doch zu! | No, that's just it, I didn't! Listen to me!
+
+# Nachbarin | woman
+Nachbarin: Mein Mann hat mir Blumen mitgebracht, das Bad geputzt und gekocht. Ich frage mich, was er angestellt hat. | My husband brought me flowers, cleaned the bathroom and cooked. I wonder what he's been up to.
+? Say that it looks as if he had something on his mind.
++ 29.6 | Vielleicht *hat* er *etwas auf dem Herzen*. | Maybe he has something on his mind.
+- Vielleicht hat er Tomaten auf den Augen. | Maybe he can't see what's in front of him. > Im Gegenteil, er hat jeden Fleck gefunden! | On the contrary, he found every stain!
+- Vielleicht hat er ein dickes Fell. | Maybe he is thick-skinned. > Ein dickes Fell? Wenn ich schimpfe, weint er sofort! | Thick-skinned? When I tell him off, he cries straight away!
+
+# Nachbar | man
+Nachbar: Bei uns fällt ständig die Heizung aus, und der Vermieter tut einfach so, als wäre nichts. | Our heating keeps breaking down, and the landlord just pretends nothing is wrong.
+? Say that he is burying his head in the sand.
++ 14.6 | Er *steckt* also *den Kopf in den Sand*. | So he's burying his head in the sand.
+- Er lässt also die Seele baumeln. | So he's relaxing and doing nothing. > Ja, und zwar in seinem warmen Wohnzimmer! | Yes, and in his nice warm living room!
+- Er geht also mit gutem Beispiel voran. | So he's setting a good example. > Wollen Sie mich auf den Arm nehmen? | Are you pulling my leg?
+
+# Kollegin | woman
+Kollegin: Schon wieder zehn Stunden im Büro! Und morgen dasselbe. | Another ten hours at the office! And the same again tomorrow.
+? Sympathise: she has a lot on her plate.
++ 10.6 | Du *hast* zurzeit wirklich *viel um die Ohren*. | You really have a lot on your plate at the moment.
+- Du hast zurzeit wirklich ein dickes Fell. | You really are thick-skinned at the moment. > Dick? Meinst du die Schokolade im Büro? | Thick? Do you mean the chocolate at the office?
+- Du hast zurzeit wirklich Schwein. | You really are lucky at the moment. > Glück nennst du das? | You call that luck?
+
+# Kollege | man
+Kollege: In jeder Sitzung redet der Chef eine Stunde lang über den Parkplatz. | In every meeting the boss talks about the car park for an hour.
+? Suggest that he should get to the point.
++ 4.2 | Er sollte mal *zur Sache kommen*. | He should get to the point.
+- Er sollte mal zu Fuß kommen. | He should come on foot. > Stimmt, dann hätte sich das Thema erledigt! Aber ich meinte seine Rede. | True, that would settle the matter! But I meant his speech.
+- Er sollte mal abstürzen. | He should crash. > So schlimm ist er nun auch wieder nicht! | He's not that bad!
+
+# Oma | woman
+Oma: Mein Enkel hat mir ein Tablet geschenkt. Jetzt ist der Bildschirm schwarz und nichts geht mehr. | My grandson gave me a tablet. Now the screen is black and nothing works any more.
+? Your diagnosis: it has given up the ghost.
++ 22.7 | Ich glaube, es hat *den Geist aufgegeben*. | I think it's given up the ghost.
+- Ich glaube, es hat die Ressourcen geschont. | I think it has saved resources. > Ja, und jetzt schont es mich auch noch! | Yes, and now it's sparing me as well!
+- Ich glaube, es hat Feierabend gemacht. | I think it has finished work for the day. > Um elf Uhr vormittags? So gut möchte ich es auch haben! | At eleven in the morning? I wish I had it that good!
+
+# Opa | man
+Opa: Früher bin ich jeden Tag zehn Kilometer gelaufen. Jetzt schaffe ich noch zwei. | I used to walk ten kilometres every day. Now I can only manage two.
+? Compliment him on keeping fit.
++ 18.10 | Toll, wie Sie *sich fit halten*! | It's great how you keep fit!
+- Toll, wie Sie sich verspäten! | It's great how late you are! > Zu spät? Ich bin Rentner, ich bin nie zu spät! | Late? I'm a pensioner, I'm never late!
+- Toll, wie Sie sich gehen lassen! | It's great how you let yourself go! > Na, hören Sie mal! Ich rasiere mich jeden Tag! | I beg your pardon! I shave every day!
+
+# Mutter | woman
+Mutter: Mein Sohn isst seit drei Tagen nur Nudeln mit Ketchup. Soll ich nachgeben oder streng bleiben? | My son has eaten nothing but pasta with ketchup for three days. Should I give in or stay strict?
+? It is only pasta. Tell her to turn a blind eye.
++ 8.10 | *Drücken* Sie doch mal *ein Auge zu*. | Why not turn a blind eye for once?
+- Drücken Sie ihm doch mal die Daumen. | Why not keep your fingers crossed for him? > Wofür denn? Für die nächste Portion? | What for? For the next helping?
+- Legen Sie doch mal Einspruch ein. | Why not lodge an objection? > Bei wem denn? Beim Nudelamt? | With whom? The pasta office?
+
+# Vater | man
+Vater: Wir wollten eigentlich ans Meer fahren. Jetzt sind beide Kinder krank. | We were actually going to the seaside. Now both children are ill.
+? Express that it is a pity something came up.
++ 9.8 | Schade, dass Ihnen das *dazwischengekommen* ist. | It's a pity something came up.
+- Schade, dass Sie sich wieder vertragen haben. | It's a pity you've made up again. > Wie bitte? Wir haben uns doch gar nicht gestritten. | Pardon? We never had a row.
+- Schade, dass Sie pappsatt sind. | It's a pity you're completely full. > Satt? Von Kamillentee? | Full? From camomile tea?
+
+# Musikerin | woman
+Musikerin: Morgen spiele ich zum ersten Mal vor tausend Leuten. Ich würde am liebsten absagen! | Tomorrow I'm playing in front of a thousand people for the first time. I feel like calling it off!
+? Encourage her to take the plunge.
++ 30.6 | Du musst einfach *ins kalte Wasser springen*! | You just have to take the plunge!
+- Du musst einfach ins Fettnäpfchen treten! | You just have to put your foot in it! > Genau davor habe ich ja Angst! | That's exactly what I'm afraid of!
+- Du musst einfach auf die Bremse treten! | You just have to hit the brakes! > Das sage ich ja. Ich sage ab! | That's what I'm saying. I'll cancel!
+
+# Verkäufer | man
+Verkäufer: Dieses Handy ist ganz neu, nur ohne Karton, ohne Rechnung und ohne Garantie! Hundert Euro! | This phone is brand new, just without a box, a receipt or a guarantee! A hundred euros!
+? Turn him down: you don't want to buy a pig in a poke.
++ 40.3 | Nein danke, ich *kaufe* nicht gern *die Katze im Sack*. | No thanks, I don't like buying a pig in a poke.
+- Nein danke, ich habe keinen Bärenhunger. | No thanks, I'm not starving. > Hunger? Das ist ein Handy! | Hungry? It's a phone!
+- Nein danke, ich lasse die Katze aus dem Sack. | No thanks, I'm letting the cat out of the bag. > Was für ein Geheimnis denn? Psst, doch nicht hier! | What secret? Shh, not here!
+
+# Chefin | woman
+Chefin: Der Bericht ist seit Montag fällig! Und was höre ich? „Kommt bald, kommt bald!“ | The report has been due since Monday! And what do I hear? “Coming soon, coming soon!”
+? Apologise formally and promise to meet the next deadline.
++ 13.1 | Es tut mir leid. Die nächste *Frist halte* ich *ein*. | I'm sorry. I'll meet the next deadline.
+- Es tut mir leid. Die nächste Frist esse ich auf. | I'm sorry. I'll eat up the next deadline. > Essen Sie meinetwegen zu Mittag, aber dann an die Arbeit! | Have lunch if you must, but then get to work!
+- Ist doch nicht mein Bier. | Not my problem, is it? > Doch, genau das ist es! Und nicht in diesem Ton! | Yes, that's exactly what it is! And not in that tone!
+
+# Freundin | woman
+Freundin: Ich hab zwei Jobs angeboten bekommen! Einer ist gut bezahlt, der andere macht Spaß. Hilfe! | I've been offered two jobs! One is well paid, the other is fun. Help!
+? Tell your friend that she is spoilt for choice.
++ 1.5 | Da *hast* du wirklich *die Qual der Wahl*. | You're really spoilt for choice there.
+- Da bist du wirklich ein schwarzes Schaf. | You're really a black sheep there. > Wieso, was habe ich denn getan? | Why, what have I done?
+- Da bist du wirklich nachtragend. | You really do bear grudges. > Wem soll ich denn hier böse sein? | Who am I supposed to be angry with?
+
+# Freund | man
+Freund: Sie hat mir geschrieben! Ich kann nicht essen, nicht schlafen, und ich grinse den ganzen Tag. | She texted me! I can't eat, I can't sleep, and I grin all day long.
+? He is in love. Say it with an idiom.
++ 40.5 | Du *hast* ja *Schmetterlinge im Bauch*! | You've got butterflies in your stomach!
+- Du hast dir ja was eingefangen! | You've caught something! > Ja, aber dagegen will ich gar keine Medizin! | Yes, but I don't want any medicine for it!
+- Du hast ja den Überblick behalten! | You've kept track of everything! > Überblick? Ich weiß nicht mal, welcher Tag heute ist! | Keep track? I don't even know what day it is!
+
+# Gärtnerin | woman
+Gärtnerin: Jedes Jahr gibt es hier weniger Bienen. Jemand muss endlich etwas sagen! | Every year there are fewer bees here. Somebody finally has to say something!
+? Agree: it is time to raise the alarm.
++ 25.9 | Stimmt, man muss *Alarm schlagen*. | True, somebody has to raise the alarm.
+- Stimmt, man muss Schulden machen. | True, one has to get into debt. > Für Bienen? Die arbeiten doch umsonst. | For bees? But they work for free.
+- Stimmt, man muss die Sache stornieren. | True, one has to cancel the whole thing. > Die Natur kann man nicht stornieren! | You can't cancel nature!
+
+# Wanderer | man
+Wanderer: Das Hotel war schrecklich, es hat nur geregnet, und dann haben wir zufällig die schönste Burg der Welt gefunden! | The hotel was terrible, it did nothing but rain, and then by chance we found the most beautiful castle in the world!
+? Ask whether the area is worth a trip.
++ 19.10 | *Ist* die Gegend denn *eine Reise wert*? | So is the area worth a trip?
+- Ist die Gegend denn nachtragend? | So does the area bear grudges? > Die Gegend nicht, aber ich, wegen des Hotels! | Not the area, but I do, because of the hotel!
+- Ist die Gegend denn vom Aussterben bedroht? | So is the area threatened with extinction? > Nur das Frühstück. | Only the breakfast.
+
+# Rentnerin | woman
+Rentnerin: Meine beste Freundin und ich telefonieren seit vierzig Jahren jeden Sonntag. | My best friend and I have been phoning each other every Sunday for forty years.
+? Say how nice it is that they have stayed in touch.
++ 7.2 | Schön, dass Sie *in Kontakt geblieben* sind! | How nice that you've stayed in touch!
+- Schön, dass Sie im Stau gestanden haben! | How nice that you were stuck in traffic! > Im Stau? Wir telefonieren doch! | In traffic? We're on the phone!
+- Schön, dass Sie sich aus dem Weg gehen! | How nice that you avoid each other! > Im Gegenteil! Jeden Sonntag, pünktlich um drei! | On the contrary! Every Sunday, three o'clock sharp!

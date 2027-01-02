@@ -1,0 +1,63 @@
+{
+  "people": {
+    "emine": { "name": "Emine", "role": "Kiosk", "place": "kiosk", "look": { "female": true, "skin": "#c99772", "hair": "#2a1d1a", "long": true, "top": "#b12e18", "legs": "#1f2e78" }, "pitch": 1.0 },
+    "mila": { "name": "Mila", "role": "WG", "place": "wg", "offset": [-1.2, 0], "look": { "female": true, "skin": "#f0c8a6", "hair": "#c2571f", "long": true, "top": "#24452f", "legs": "#2b3a55" }, "pitch": 1.2 },
+    "jonas": { "name": "Jonas", "role": "WG", "place": "wg", "offset": [1.6, 0], "look": { "skin": "#e8b894", "hair": "#6b4426", "top": "#efb32b", "legs": "#33424a" }, "pitch": 0.9 },
+    "krause": { "name": "Krause", "role": "Bürgeramt", "place": "buergeramt", "look": { "skin": "#eabf9f", "hair": "#b9b4ab", "top": "#7c8a8f", "legs": "#3c4347" }, "pitch": 0.8 },
+    "hilde": { "name": "Hilde", "role": "Café Kurve", "place": "cafe", "look": { "female": true, "skin": "#f2cfb3", "hair": "#e9e6df", "top": "#f4f4f0", "legs": "#4a1522" }, "pitch": 1.05 },
+    "weiss": { "name": "Dr. Weiß", "role": "Praxis", "place": "praxis", "look": { "female": true, "skin": "#8a5a3c", "hair": "#1d1613", "top": "#f7f9f9", "legs": "#f7f9f9" }, "pitch": 1.1 },
+    "anselm": { "name": "Anselm", "role": "Druckerei", "place": "druckerei", "look": { "skin": "#e9bd9b", "hair": "#efece6", "top": "#0f3f46", "legs": "#4b3a2c" }, "pitch": 0.7 },
+    "samira": { "name": "Samira", "role": "Letternauer Bote", "place": "bote", "look": { "female": true, "skin": "#c28d63", "hair": "#17110f", "long": true, "top": "#f9b69b", "legs": "#182126" }, "pitch": 1.15 },
+    "brandner": { "name": "Brandner", "role": "Brandner Immobilien", "place": "brandner", "look": { "skin": "#edc3a3", "hair": "#3a2a1c", "top": "#182126", "legs": "#182126" }, "pitch": 0.75 },
+    "vogt": { "name": "Bürgermeisterin Vogt", "role": "Rathaus", "place": "rathaus", "offset": [2.5, 0], "look": { "female": true, "skin": "#f0c9ab", "hair": "#8c6a3f", "top": "#1f2e78", "legs": "#1f2e78" }, "pitch": 1.0 },
+    "assistent": { "name": "Assistent", "role": "", "place": "promenade", "hidden": true, "look": { "skin": "#f0caa9", "hair": "#8f5a2b", "top": "#5d6a70", "legs": "#22292d" }, "pitch": 1.0 },
+    "durchsage": { "name": "Durchsage", "role": "", "place": "bahnhof", "hidden": true, "look": {}, "pitch": 1.1 }
+  },
+  "passer": "Jemand",
+  "visits": [
+    { "de": "Schön, dich zu sehen! Ich habe gerade viel um die Ohren.", "en": "Good to see you! I have a lot on my plate right now." },
+    { "de": "Hast du die neuen Farben gesehen? Die ganze Straße leuchtet!", "en": "Have you seen the new colours? The whole street is glowing!" },
+    { "de": "Mach ruhig mal eine Pause, du siehst müde aus.", "en": "Do take a break, you look tired." },
+    { "de": "Na, was gibt's Neues?", "en": "So, what's new?" }
+  ],
+  "jobs": {
+    "gates": { "de": "Gut, dass du kommst! Ich habe eine Lieferung, die schnell wegmuss. Kannst du das übernehmen?", "en": "Good thing you're here! I have a delivery that needs to go out quickly. Can you take it?" },
+    "hunt": { "de": "Der Wind hat schon wieder Buchstaben über den Marktplatz geweht. Hilfst du mir, sie einzusammeln?", "en": "The wind has blown letters across the market square again. Will you help me collect them?" }
+  },
+  "free": { "de": "Bring ganz Letternau zum Leuchten.", "en": "Make all of Letternau glow." },
+  "signs": {
+    "bahnhof": "Letternau Hbf",
+    "kiosk": "Emines Kiosk",
+    "wg": "Haus Nr. 7",
+    "cafe": "Café Kurve",
+    "rathaus": "Rathaus",
+    "buergeramt": "Bürgeramt",
+    "bote": "Letternauer Bote",
+    "bibliothek": "Stadtbibliothek",
+    "brandner": "Brandner Immobilien",
+    "praxis": "Praxis Dr. Weiß",
+    "druckerei": "Druckerei Anselm"
+  },
+  "places": {
+    "bahnhof": "Bahnhof", "kiosk": "Kiosk", "wg": "WG", "cafe": "Café Kurve", "markt": "Marktplatz",
+    "rathaus": "Rathaus", "buergeramt": "Bürgeramt", "bote": "Zeitung", "bibliothek": "Bibliothek",
+    "brandner": "Brandner", "praxis": "Praxis", "kirche": "Kirche", "park": "Stadtpark",
+    "promenade": "Promenade", "druckerei": "Druckerei"
+  },
+  "barks": {
+    "danger": ["Pass doch auf!", "Hey! Augen auf!", "Hier ist Tempo 30!", "Haben Sie Tomaten auf den Augen?", "Das war knapp!"],
+    "bump": ["Hoppla!", "Entschuldigung!", "Nicht so eilig!", "Vorsicht!"],
+    "idle": ["Schönes Wetter heute!", "Moin!", "Na, alles klar?", "Hast du die neuen Plakate gesehen?", "Endlich Feierabend!"]
+  },
+  "families": [
+    ["an", "auf", "aus", "bei", "durch", "für", "gegen", "in", "mit", "nach", "über", "um", "unter", "von", "vor", "zu"],
+    ["am", "im", "zum", "zur", "ins", "ans", "vom", "beim"],
+    ["mich", "dich", "sich", "mir", "dir", "uns", "euch", "ihm", "ihn", "ihr", "ihnen"],
+    ["der", "die", "das", "den", "dem", "des"],
+    ["ein", "eine", "einen", "einem", "einer", "eines"],
+    ["darauf", "daran", "darum", "dafür", "damit", "davon", "darüber", "dazu", "danach"],
+    ["habe", "hast", "hat", "haben", "hatte", "hatten", "bin", "bist", "ist", "sind", "war", "waren", "wird", "wurde"],
+    ["bekommen", "machen", "nehmen", "geben", "stellen", "setzen", "legen", "halten", "bringen", "ziehen", "kommen", "gehen", "stehen", "lassen"],
+    ["an", "ab", "auf", "aus", "ein", "vor", "zu", "um", "nach", "mit", "zurück", "herum"]
+  ]
+}

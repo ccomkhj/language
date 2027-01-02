@@ -2,6 +2,7 @@
   "name": "German",
   "native": "Deutsch",
   "summary": "Expressions from B1 to B2",
+  "town": "Letternau",
   "groups": [
     {
       "file": "001.json",

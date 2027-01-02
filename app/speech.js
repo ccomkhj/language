@@ -11,12 +11,13 @@ const voiceFor = (locale) => {
 export const canSpeak = (locale) =>
   Boolean(synth) && (synth.getVoices().length === 0 || Boolean(voiceFor(locale)));
 
-export function speak(text, locale) {
+export function speak(text, locale, { pitch = 1 } = {}) {
   synth.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = locale;
   utterance.voice = voiceFor(locale) ?? null;
   utterance.rate = 0.92;
+  utterance.pitch = pitch;
   synth.speak(utterance);
 }
 

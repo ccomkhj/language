@@ -75,9 +75,27 @@ None. Flat colour only: no shadows, gradients, glass or outlines around cards.
 Two movements: the answer rises (320 ms) and the next expression arrives (220 ms). Both disappear
 with reduced motion.
 
+## Letternau
+
+The poster colours are the reward. A blank town is paper white and grey; every printed column paints the
+houses around it in its two inks.
+
+- **Shapes:** low polygons, flat colours per face, no textures except lettering. Everything is built in
+  code (`game/town.js`, `people.js`, `vehicles.js`); there are no model files.
+- **Lettering in the world** (columns, gates, signs) is Paytone One in a group's two inks.
+- **On top of the picture:** solid panels only, no glass. The sheet with a conversation takes the ink of
+  whoever speaks. Goal at the top left, map at the top right, one action button at the lower right.
+- **During a ride** only the sentence and its two answers are shown.
+- **A phone held sideways** gets the sheet on the right half, so the face stays visible.
+- **Light** follows the hour. Lamps, windows and headlights come on at dusk.
+- **Budget:** about 50 draw calls. If a device drops below 30 frames a second, the picture gives up
+  sharpness first, then shadows.
+- **Reduced motion:** no confetti, no camera flight, houses change colour at once.
+
 ## Do's and Don'ts
 
 - Do keep one obvious next action.
 - Do test at 320 px, in both colour schemes, with the longest expression in the set.
-- Don't add streaks, points, badges or settings.
+- Don't add streaks, points, badges or settings to the cards. The town has euros and a count of inks, both earned
+  with German; it has no streaks, no timers that punish and nothing to buy.
 - Don't put a second colour pair on a card.

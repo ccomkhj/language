@@ -1,0 +1,307 @@
+// The story of Letternau. The format is explained at the top of game/script.mjs.
+
+@chapter Ankommen | Arriving
+
+# Der falsche Koffer | The wrong suitcase
+@hour 9
+Durchsage: Letternau, hier Letternau. Endstation. Bitte alle aussteigen! | Letternau, this is Letternau. Last stop. All change, please!
+Du: Endlich da. Moment mal … das ist ja gar nicht mein Koffer! | Here at last. Hang on … this isn't my suitcase!
+@talk emine | Frag Emine am Kiosk. | Ask Emine at the kiosk.
+Emine: Na, du siehst ja aus, als hättest du ein Gespenst gesehen. | Well, you look as if you'd seen a ghost.
+? Explain what happened: you took the wrong suitcase by mistake.
++ 34.7 | Ich habe *aus Versehen* den falschen Koffer mitgenommen. | I took the wrong suitcase by mistake.
+- Ich habe mit Absicht den falschen Koffer mitgenommen. | I took the wrong suitcase on purpose. > Mit Absicht? Und das erzählst du mir einfach so? | On purpose? And you just tell me that?
+- Ich habe auf Anhieb den falschen Koffer mitgenommen. | I took the wrong suitcase at the first attempt. > Gleich beim ersten Versuch? Herzlichen Glückwunsch! | At the very first try? Congratulations!
+Emine: Das passiert den Besten. Der alte Anselm von der Druckerei ist gerade hier vorbeigerannt, mit genau so einem Koffer. | It happens to the best of us. Old Anselm from the printing works just ran past here with exactly the same suitcase.
+? Ask whether he was in a hurry.
++ 9.3 | *Hatte* er *es eilig*? | Was he in a hurry?
+- Hatte er Feierabend? | Had he finished work? > Anselm? Der macht nie Feierabend. | Anselm? He never finishes work.
+- Hatte er einen Vogel? | Was he crazy? > Na hör mal! Anselm ist ein feiner Kerl. | I beg your pardon! Anselm is a good man.
+Emine: Und wie! Er wollte zur Bank, bevor es dort voll wird. Ans Handy geht er auch nicht. | And how! He wanted to get to the bank before it gets busy. He's not answering his phone either.
+? Ask her to let you know when he turns up again.
++ 4.10 | Kannst du mir *Bescheid geben*, wenn er wieder auftaucht? | Can you let me know when he turns up again?
+- Kannst du mir die Meinung sagen, wenn er wieder auftaucht? | Can you give me a piece of your mind when he turns up again? > Die Meinung sage ich dir gern auch sofort. | I'm happy to give you a piece of my mind right now.
+- Kannst du mir kündigen, wenn er wieder auftaucht? | Can you give me notice when he turns up again? > Dir kündigen? Du arbeitest doch gar nicht hier! | Give you notice? You don't even work here!
+Emine: Mach ich. Siehst du die weiße Säule da drüben? Früher hingen hier die schönsten Plakate im ganzen Land. | Will do. See the white column over there? The most beautiful posters in the country used to hang here.
+Emine: Dann kamen keine neuen mehr, und die ganze Stadt ist blass geworden. | Then no new ones came, and the whole town turned pale.
+Du: In dem Koffer liegen Druckfarben. Und Buchstaben aus Blei! | There are printing inks in this suitcase. And letters made of lead!
+Emine: Dann probier es aus! Mein Opa hat immer gesagt: Wer die richtigen Worte findet, der kann auch drucken. | Then try it! My grandpa always said: if you can find the right words, you can print.
+@poster 1 | Drucke das Plakat auf der Säule am Bahnhof. | Print the poster on the column by the station.
+@talk emine | Erzähl Emine davon. | Tell Emine about it.
+Emine: Das gibt's doch nicht! Die Häuser haben wieder Farbe! | I don't believe it! The houses have their colour back!
+? You could not believe your luck either. Say that it worked straight away.
++ 14.10 | Es hat sogar *auf Anhieb* geklappt. | It even worked first time.
+- Es ist sogar schiefgegangen. | It even went wrong. > Schiefgegangen? Schau dich doch mal um! | Went wrong? Just look around you!
+- Es hat sogar den Geist aufgegeben. | It even gave up the ghost. > Was denn? Die Farbe hält doch prima. | What did? The colour is holding up nicely.
+Emine: So, und jetzt brauchst du ein Zimmer. Mila und Jonas suchen jemanden für ihre WG, drüben auf der anderen Seite vom Fluss. | Right, and now you need a room. Mila and Jonas are looking for someone for their shared flat, over on the other side of the river.
+Emine: Nimm eins von den Leihrädern. Die kosten hier nichts. | Take one of the hire bikes. They're free here.
+@pay 20
+
+# Ein Dach über dem Kopf | A roof over your head
+@gates wg | Fahr mit dem Rad zur WG. | Cycle to the shared flat. | 19.1, 19.6, 19.7, 1.9, 16.10, 9.5
+@talk mila | Klingle bei Mila. | Ring Mila's bell.
+Mila: Du bist bestimmt wegen des Zimmers hier. Ich bin Mila. Ich sag's dir gleich: Ich bin ziemlich direkt. | You must be here about the room. I'm Mila. I'll tell you straight away: I'm pretty direct.
+? Say that you don't mind that at all.
++ 5.10 | Das *macht* mir gar *nichts aus*. | I don't mind that at all.
+- Davon habe ich die Nase voll. | I'm fed up with that. > Jetzt schon? Wir kennen uns seit zehn Sekunden. | Already? We've known each other for ten seconds.
+- Das liegt mir auf der Zunge. | It's on the tip of my tongue. > Was liegt dir auf der Zunge? Spuck's aus! | What's on the tip of your tongue? Spit it out!
+Mila: Sehr gut. Und was ist dir in einer WG wichtig? | Very good. And what matters to you in a shared flat?
+! 16.6 | Ich *nehme* immer *Rücksicht auf* die anderen. | I'm always considerate of the others. | für, gebe
+Mila: Das hat der Letzte auch gesagt. Dann hat er nachts Schlagzeug geübt. | That's what the last one said too. Then he practised the drums at night.
+? Ask how much the deposit is.
++ 16.8 | Wie hoch ist denn *die Kaution*? | How much is the deposit?
+- Wie hoch ist denn das Dach? | How high is the roof? > Zwölf Meter. Warum, willst du da oben einziehen? | Twelve metres. Why, do you want to move in up there?
+- Wie hoch sind denn eure Schulden? | How high are your debts? > Welche Schulden? Hat Jonas wieder geplaudert? | What debts? Has Jonas been blabbing again?
+Mila: Zwei Monatsmieten. In der Miete sind die Nebenkosten schon drin. Also, was sagst du? | Two months' rent. Bills are included in the rent. So, what do you say?
+? You would like to sleep on it.
++ 1.7 | Ich würde gern *eine Nacht darüber schlafen*. | I'd like to sleep on it.
+- Ich würde gern die Schuld auf euch schieben. | I'd like to put the blame on you. > Auf uns? Wir haben doch noch gar nichts gemacht. | On us? We haven't even done anything yet.
+- Ich würde gern auf den letzten Drücker schlafen. | I'd like to sleep at the last minute. > Hä? Schlafen kannst du hier auch früher. | Huh? You can go to sleep earlier than that here.
+Mila: Dann schlaf doch gleich hier drüber. Das Bett ist frei, und du hast ja nur diesen einen Koffer. | Then why not sleep on it right here? The bed is free, and you've only got that one suitcase.
+Du: Na gut. Ihr habt mich überzeugt. | All right. You've convinced me.
+Mila: Willkommen! Morgen musst du aufs Bürgeramt. Viel Spaß mit Herrn Krause. | Welcome! Tomorrow you have to go to the citizens' office. Have fun with Mr Krause.
+
+# Zimmer 84 | Room 84
+@hour 10
+@talk krause | Geh zum Bürgeramt und melde dich um. | Go to the citizens' office and register your new address.
+Krause: Guten Tag. Sie haben keinen Termin. | Good morning. You do not have an appointment.
+? Say politely that you would like to make one.
++ 9.1 | Dann würde ich gern *einen Termin vereinbaren*. | Then I'd like to make an appointment.
+- Dann würde ich gern einen Termin verpassen. | Then I'd like to miss an appointment. > Das schaffen die meisten auch ohne meine Hilfe. | Most people manage that without my help.
+- Dann würde ich gern Feierabend machen. | Then I'd like to finish work for the day. > Ich auch. Aber es ist erst zehn Uhr. | So would I. But it is only ten o'clock.
+Krause: Der nächste freie Termin ist im Oktober. Oder jetzt. Es hat gerade jemand abgesagt. | The next free appointment is in October. Or now. Someone has just cancelled.
+Krause: Was kann ich für Sie tun? | What can I do for you?
+! 17.3 | Ich bin umgezogen und möchte *mich ummelden*. | I've moved and would like to register my new address. | mir, umdrehen
+Krause: Haben Sie die Bestätigung von Ihrer Vermieterin dabei? | Do you have the confirmation from your landlady with you?
+? You forgot it. Offer to hand it in later.
++ 17.8 | Leider nicht. Kann ich sie *nachreichen*? | I'm afraid not. Can I hand it in later?
+- Leider nicht. Kann ich sie stornieren? | I'm afraid not. Can I cancel it? > Das ist eine Bestätigung und keine Pauschalreise. | That is a confirmation, not a package holiday.
+- Leider nicht. Können Sie sie nachmachen? | I'm afraid not. Can you forge it? > Das habe ich jetzt nicht gehört. | I did not hear that.
+Krause: Bis Freitag. Moment mal. Ist das etwa Druckfarbe an Ihren Händen? | By Friday. Wait a moment. Is that printing ink on your hands?
+Du: Äh, ja. Ich habe am Bahnhof ein Plakat gedruckt. | Er, yes. I printed a poster at the station.
+Krause: Das waren Sie? Also … meine Großmutter hat früher in der Druckerei gearbeitet. | That was you? Well … my grandmother used to work at the printing works.
+? Ask who is responsible for the posters in town.
++ 10.8 | Wer *ist* denn hier *für* die Plakate *zuständig*? | So who is responsible for the posters here?
+- Wer leidet denn hier unter den Plakaten? | So who suffers from the posters here? > Ich. Seit es keine mehr gibt. | I do. Ever since there haven't been any.
+- Wer ist denn hier pleite? | So who is broke here? > Die Stadt. Aber das haben Sie nicht von mir. | The town. But you did not hear that from me.
+Krause: Offiziell die Stadt. In der Praxis niemand. Fragen Sie Hilde im Café, die weiß alles. | Officially, the town. In practice, nobody. Ask Hilde at the café, she knows everything.
+Krause: Außerdem sucht sie Personal. | She is also looking for staff.
+
+# Sahne und Kurven | Cream and corners
+@talk hilde | Geh zu Hilde ins Café Kurve. | Go and see Hilde at Café Kurve.
+Hilde: Du bist also das neue Gesicht. Setz dich! Ein Stück Torte? | So you're the new face. Sit down! A slice of cake?
+? Turn it down politely: you are completely full.
++ 20.8 | Nein danke, ich *bin pappsatt*. | No thanks, I'm completely full.
+- Nein danke, ich bin pleite. | No thanks, I'm broke. > Die Torte geht aufs Haus. Aber hast du denn überhaupt Hunger? | The cake is on the house. But are you actually hungry?
+- Nein danke, ich habe einen Vogel. | No thanks, I'm crazy. > Das dachte ich mir schon. Aber Torte hilft auch dagegen. | I thought as much. But cake helps with that too.
+Hilde: Schade! Krause meint, du suchst Arbeit. Warum gerade bei mir? | Pity! Krause says you're looking for work. Why here, of all places?
+? Say that you would like to gain some experience.
++ 12.3 | Ich würde gern *Erfahrung* im Café *sammeln*. | I'd like to gain some experience in a café.
+- Ich würde gern Überstunden im Café machen. | I'd like to work overtime in a café. > Überstunden? Fang doch erst mal mit normalen Stunden an. | Overtime? Why don't you start with normal hours?
+- Ich würde gern im Café einen Kater haben. | I'd like to have a hangover in a café. > Dafür gehst du besser in die Kneipe. | You'd be better off in a pub for that.
+Hilde: Ehrlich bist du. Pass auf: Die Praxis wartet auf drei Torten, und mein Fahrer hat sich krankgemeldet. | You're honest. Listen: the doctor's surgery is waiting for three cakes, and my driver has called in sick.
+! 10.5 | Kein Problem, ich *springe für* ihn *ein*. | No problem, I'll fill in for him. | um, aus
+Hilde: Du bist ein Schatz! Nimm meinen Lieferwagen. Aber vorsichtig in den Kurven, das ist Sahne! | You're a treasure! Take my van. But careful on the corners, that's cream!
+@gates praxis | Bring die Torten zur Praxis. | Take the cakes to the surgery. | 19.3, 19.4, 9.2, 20.5, 20.10, 18.9, 10.6
+@talk weiss | Gib Dr. Weiß die Torten. | Give Dr Weiß the cakes.
+Dr. Weiß: Ah, die Torten, wunderbar! Sie sind aber blass. Fühlen Sie sich nicht wohl? | Ah, the cakes, wonderful! But you look pale. Aren't you feeling well?
+? You are fine, just a bit stressed.
++ 6.1 | Doch, ich *stehe* nur ein bisschen *unter Stress*. | I am, I'm just a bit stressed.
+- Doch, ich habe nur einen Kater. | I am, I just have a hangover. > Und damit setzen Sie sich ans Steuer? | And you get behind the wheel like that?
+- Doch, ich habe nur Fernweh. | I am, I just long to travel. > Dagegen kann ich Ihnen leider nichts verschreiben. | I'm afraid I can't prescribe anything for that.
+Dr. Weiß: Dann legen Sie mal eine Pause ein. Das ist ein ärztlicher Rat! | Then take a break. Doctor's orders!
+@pay 40
+
+@chapter Dazugehören | Belonging
+
+# Dicke Luft | A tense atmosphere
+@hour 19
+@phone jonas | Jonas ruft an. | Jonas is calling.
+Jonas: Hi, hier ist Jonas aus der WG. Kannst du bitte nach Hause kommen? Mila redet nicht mehr mit mir. | Hi, it's Jonas from the flat. Can you please come home? Mila isn't speaking to me any more.
+? Tell him you are setting off right away.
++ 19.1 | Ich *mache mich* sofort *auf den Weg*. | I'm setting off right away.
+- Ich mache sofort einen Rückzieher. | I'm backing out right away. > Na toll. Danke für gar nichts! | Great. Thanks for nothing!
+- Ich mache sofort Schulden. | I'm getting into debt right away. > Was? Nein, komm doch einfach her! | What? No, just come here!
+@talk jonas | Sprich mit Jonas vor der WG. | Talk to Jonas outside the flat.
+Jonas: Ich hab ihren Joghurt gegessen. Einen einzigen Joghurt! Und sie schreit das ganze Haus zusammen. | I ate her yoghurt. One single yoghurt! And she's screaming the house down.
+! 8.7 | *Macht* sie da nicht *aus einer Mücke einen Elefanten*? | Isn't she making a mountain out of a molehill? | Hund, in
+Jonas: Genau! Na ja, es war allerdings schon der fünfte diese Woche. | Exactly! Well, it was actually the fifth one this week.
+? Suggest that he take a look at himself first.
++ 34.8 | Vielleicht solltest du *dich* mal *an die eigene Nase fassen*. | Maybe you should take a look at yourself first.
+- Vielleicht solltest du mal die Nase voll haben. | Maybe you should be fed up for once. > Voll hab ich nur den Bauch. Mit Erdbeerjoghurt. | The only thing that's full is my stomach. With strawberry yoghurt.
+- Vielleicht hast du Tomaten auf den Augen. | Maybe you can't see what's in front of you. > Tomaten? Die gehören auch Mila. | Tomatoes? They belong to Mila too.
+Jonas: Autsch. Aber du hast ja recht. | Ouch. But you're right.
+@talk mila | Sprich jetzt mit Mila. | Now talk to Mila.
+Mila: Wenn es um Jonas geht: Mir reicht's! | If this is about Jonas: I've had enough!
+? Ask her not to hold it against him.
++ 8.2 | *Nimm* es ihm bitte nicht *übel*. | Please don't hold it against him.
+- Nimm es bitte in Kauf. | Please put up with it. > Fünf Joghurts? Ganz sicher nicht! | Five yoghurts? Most certainly not!
+- Nimm ihn bitte auf den Arm. | Please pull his leg. > Nach Witzen ist mir gerade nicht. | I'm not in the mood for jokes right now.
+Mila: Er könnte sich wenigstens mal entschuldigen. | He could at least say sorry for once.
+? Suggest that they reach a compromise.
++ 8.5 | Könnt ihr nicht *einen Kompromiss schließen*? | Can't you two reach a compromise?
+- Könnt ihr nicht Widerstand leisten? | Can't you two put up resistance? > Gegen wen denn? Gegen den Kühlschrank? | Against whom? Against the fridge?
+- Könnt ihr nicht kalte Füße bekommen? | Can't you two get cold feet? > Im Hochsommer? Wohl kaum. | In the middle of summer? Hardly.
+Mila: Na gut. Er kauft neuen Joghurt, und ich höre auf zu schreien. | Fine. He buys new yoghurt, and I stop screaming.
+Mila: Du kannst das richtig gut, weißt du das? Ach ja, Anselm hat angerufen. Er hat deinen Koffer! | You're really good at this, you know that? Oh, and Anselm rang. He's got your suitcase!
+
+# Blei und Wind | Lead and wind
+@hour 11
+@talk anselm | Triff Anselm vor der Druckerei. | Meet Anselm outside the printing works.
+Anselm: Da ist ja mein Koffer! Und hier steht deiner. Ich habe nicht hineingeschaut, Ehrenwort. | There's my suitcase! And here's yours. I didn't look inside, word of honour.
+? Tell him what a weight off your mind that is.
++ 5.6 | Da *fällt* mir *ein Stein vom Herzen*! | That's a weight off my mind!
+- Da läuft mir das Wasser im Mund zusammen! | That makes my mouth water! > Wegen eines Koffers? Hast du Hunger? | Because of a suitcase? Are you hungry?
+- Da falle ich aus allen Wolken! | I'm completely stunned! > So überraschend ist das nun auch wieder nicht. | It's not that much of a surprise.
+Anselm: Und du hast also das Plakat am Bahnhof gedruckt. Ich habe geweint wie ein kleines Kind. | So you're the one who printed the poster at the station. I cried like a little child.
+Anselm: Leider ist es zu spät. Falk Brandner will das Grundstück kaufen und Luxuswohnungen bauen. | Sadly it's too late. Falk Brandner wants to buy the land and build luxury flats.
+! 24.5 | Dann müssen wir *Widerstand leisten*! | Then we have to put up resistance! | Abstand, stellen
+Anselm: Du bist jung, du hast leicht reden. Heute Nacht hat jemand meine Setzkästen auf dem Marktplatz ausgekippt. | You're young, that's easy for you to say. Last night somebody emptied my type cases on the market square.
+? Say that this seems strange to you.
++ 37.6 | Das *kommt* mir aber *komisch vor*. | That does seem strange to me.
+- Das kommt mir aber sehr entgegen. | That suits me very well. > Wie bitte? Das kommt dir entgegen? | Pardon? That suits you?
+- Das ist aber nicht mein Bier. | That's not my problem, though. > Ach so. Und ich dachte, du wolltest mir helfen. | I see. And there I was thinking you wanted to help me.
+Anselm: Mir auch. Ohne die Buchstaben kann ich jedenfalls nichts mehr drucken. | To me too. Without the letters I can't print anything, that's for sure.
+@hunt markt | Sammle die Bleibuchstaben auf dem Marktplatz. | Collect the lead type on the market square. | 7.5, 10.10, 38.4, 29.10
+@talk anselm | Bring Anselm die Buchstaben zurück. | Take the letters back to Anselm.
+Anselm: Alle wieder da! Nicht ein einziges E fehlt! | All back! Not a single E is missing!
+? Promise him that he can rely on you.
++ 7.3 | Du kannst *dich auf* mich *verlassen*. | You can rely on me.
+- Du kannst dich mit mir anlegen. | You can pick a fight with me. > Anlegen? Ich bin achtundsiebzig! | A fight? I'm seventy-eight!
+- Du kannst mich im Stich lassen. | You can let me down. > Das habe ich eigentlich nicht vor. | I wasn't actually planning to.
+Anselm: Dann machen wir weiter. Druck, so viel du kannst! Die Stadt soll sehen, dass wir noch da sind. | Then we carry on. Print as much as you can! The town should see that we're still here.
+
+# Taxi! | Taxi!
+@phone emine | Emine ruft an. | Emine is calling.
+Emine: Mein Cousin fährt Taxi und liegt mit Grippe im Bett. Kannst du eine Fahrt für ihn machen? | My cousin drives a taxi and is in bed with flu. Can you do a trip for him?
+? Say that you will see to it.
++ 10.3 | Klar, ich *kümmere mich darum*. | Sure, I'll see to it.
+- Klar, ich rede um den heißen Brei herum. | Sure, I'll beat about the bush. > Nicht reden, fahren! | Don't talk, drive!
+- Klar, ich stecke den Kopf in den Sand. | Sure, I'll bury my head in the sand. > Lass den Kopf lieber oben, sonst siehst du die Straße nicht. | Better keep your head up, or you won't see the road.
+Emine: Der Fahrgast wartet am Rathaus. Ein feiner Herr im Anzug. | The passenger is waiting at the town hall. A fine gentleman in a suit.
+@talk brandner@rathaus | Hol den Fahrgast am Rathaus ab. | Pick up the passenger at the town hall.
+Brandner: Na endlich! Zur Bibliothek, und zwar schnell. Ich werde dort erwartet. | At last! To the library, and quickly. I'm expected there.
+@gates bibliothek | Fahr den Mann zur Bibliothek. | Drive the man to the library. | 9.8, 32.10, 15.7, 37.10, 39.10, 22.8, 9.7, 19.5
+Brandner: Ja, ich bin's. Der Alte unterschreibt schon noch. Und wenn nicht, haben wir ja das andere Papier. | Yes, it's me. The old man will sign in the end. And if he doesn't, we still have the other document.
+Brandner: Nein, das merkt keiner. Moment … haben Sie etwa zugehört? | No, nobody will notice. Hang on … have you been listening?
+? Act as if you had not understood a word.
++ 30.3 | Ich? Ich *verstehe nur Bahnhof*. | Me? It's all Greek to me.
+- Ich? Ich bin auf dem Laufenden. | Me? I'm up to date. > So, so. Dann vergessen Sie das ganz schnell wieder. | Is that so? Then forget it again, and quickly.
+- Ich? Ich gehe der Sache auf den Grund. | Me? I'm getting to the bottom of this. > An Ihrer Stelle würde ich das lassen. | If I were you, I'd leave it alone.
+Brandner: Gut. Behalten Sie den Rest. | Good. Keep the change.
+@pay 50
+Du: Ein „anderes Papier“? Damit sollte ich zur Zeitung gehen. | “Another document”? I should go to the newspaper with that.
+
+# Schlagzeilen | Headlines
+@talk samira | Geh zur Redaktion des Letternauer Boten. | Go to the offices of the Letternauer Bote.
+Samira: Samira Haddad, Lokalredaktion. Emine sagt, du hast etwas gehört? | Samira Haddad, local news. Emine says you've heard something?
+! 37.9 | Ich *habe den Verdacht, dass* Brandner etwas fälscht. | I suspect that Brandner is forging something. | das, mache
+Samira: Das ist ein schwerer Vorwurf. Kannst du ihn beweisen? | That's a serious accusation. Can you prove it?
+? Admit that you are still in the dark.
++ 37.4 | Nein, ich *tappe* noch *im Dunkeln*. | No, I'm still in the dark.
+- Nein, ich habe Schmetterlinge im Bauch. | No, I have butterflies in my stomach. > Das freut mich für dich. Ein Beweis ist das aber nicht. | I'm happy for you. But it's not proof.
+- Nein, ich habe einen Frosch im Hals. | No, I have a frog in my throat. > Möchtest du ein Glas Wasser? | Would you like a glass of water?
+Samira: Ohne Beweise kann ich nichts drucken. Meine Chefin nimmt nichts für bare Münze. | I can't print anything without proof. My boss takes nothing at face value.
+? Say that you will get to the bottom of it.
++ 14.8 | Dann *gehe* ich der Sache *auf den Grund*. | Then I'll get to the bottom of it.
+- Dann gehe ich der Sache aus dem Weg. | Then I'll steer clear of it. > Dann bist du hier falsch. Wir sind eine Zeitung! | Then you're in the wrong place. We're a newspaper!
+- Dann kehre ich die Sache unter den Teppich. | Then I'll sweep it under the carpet. > Genau das will Brandner doch! | That's exactly what Brandner wants!
+Samira: So gefällt mir das. Aber zuerst brauchen wir die Leute auf unserer Seite. | That's what I like to hear. But first we need the people on our side.
+! 23.3 | Mit mehr Plakaten können wir *Aufmerksamkeit erregen*. | With more posters we can attract attention. | Vorsicht, geben
+Samira: Genau. Druck weiter! Ich frage inzwischen im Archiv nach. | Exactly. Keep printing! Meanwhile I'll ask at the archive.
+@poster 4 | Drucke insgesamt vier Farben auf die Säulen. | Print four inks on the columns in all.
+@phone samira | Samira ruft an. | Samira is calling.
+Samira: Die ganze Stadt redet über die Plakate! Und rate mal, wer sich gerade bei mir gemeldet hat: Herr Krause! | The whole town is talking about the posters! And guess who just got in touch with me: Mr Krause!
+Samira: Er wartet an der Bibliothek auf dich. Und er klang nervös. | He's waiting for you at the library. And he sounded nervous.
+
+@chapter Farbe bekennen | Nailing your colours to the mast
+
+# Das andere Papier | The other document
+@hour 18
+@talk krause@bibliothek | Triff Herrn Krause an der Bibliothek. | Meet Mr Krause at the library.
+Krause: Nicht so laut! Ich bin eigentlich gar nicht hier. | Not so loud! I am not really here.
+? Ask to talk to him in private.
++ 29.8 | Können wir *unter vier Augen* sprechen? | Can we talk in private?
+- Können wir hinter vier Augen sprechen? | Can we talk behind four eyes? > Hinter welchen Augen? Sie meinen etwas anderes. | Behind which eyes? You mean something else.
+- Können wir Hals über Kopf sprechen? | Can we talk in a mad rush? > In einer Bibliothek? Auf keinen Fall. | In a library? Certainly not.
+Krause: Im Archiv liegt der alte Vertrag. Darin steht: Solange in der Druckerei gedruckt wird, darf das Haus nicht verkauft werden. | The old contract is in the archive. It says: as long as printing goes on at the printing works, the building may not be sold.
+Krause: In Herrn Brandners Kopie fehlt genau dieser Satz. | In Mr Brandner's copy, that exact sentence is missing.
+? Say that it is obvious: the copy is forged.
++ 37.8 | Dann *liegt* es *auf der Hand*: Die Kopie ist gefälscht. | Then it's obvious: the copy is forged.
+- Dann liegt es im Zeitplan: Die Kopie ist gefälscht. | Then it's on schedule: the copy is forged. > Mit dem Zeitplan hat das nun wirklich nichts zu tun. | That really has nothing to do with the schedule.
+- Dann bezweifle ich es: Die Kopie ist gefälscht. | Then I doubt it: the copy is forged. > Was denn nun? Zweifeln Sie, oder sind Sie sicher? | Which is it? Do you doubt it, or are you sure?
+Krause: Ich prüfe seit dreißig Jahren jedes Dokument. Und ausgerechnet hier habe ich nicht genau hingesehen. | I have been checking every document for thirty years. And this is the very one I did not look at properly.
+! 34.2 | Sie können *zu* Ihrem Fehler *stehen*, heute Abend noch. | You can own up to your mistake, this very evening. | für, liegen
+Krause: Sie haben recht. Hier, in dieser Mappe ist … Halt! Der Mann da hat sie mir aus der Hand gerissen! | You are right. Here, in this folder is … Stop! That man has just snatched it out of my hand!
+@chase promenade | Hol dir die Mappe zurück! | Get the folder back! | 14.5, 29.5, 32.2, 9.10, 33.6, 35.6, 38.9, 32.4
+Assistent: Schon gut, schon gut! Hier ist die Mappe! Ich kriege keine Luft mehr … | All right, all right! Here's the folder! I can't breathe …
+Assistent: Ehrlich gesagt habe ich von Herrn Brandner auch die Nase voll. | To be honest, I'm fed up with Mr Brandner too.
+? Say that you have sympathy for him. It can't be an easy job.
++ 5.9 | Irgendwie *habe* ich ja *Mitleid mit* Ihnen. | I do feel sorry for you, somehow.
+- Irgendwie habe ich ja Anspruch auf Sie. | Somehow I'm entitled to you. > Auf mich? Ich bin doch kein Kindergeld! | To me? I'm not child benefit!
+- Irgendwie habe ich Sie ja ins Herz geschlossen. | Somehow I've grown very fond of you. > Äh, danke. Das geht mir jetzt etwas zu schnell. | Er, thanks. That's going a bit fast for me.
+
+# Am längeren Hebel | The upper hand
+@talk brandner | Stell Brandner vor seinem Büro zur Rede. | Confront Brandner outside his office.
+Brandner: Sie schon wieder. Reden wir Klartext: Ich gebe Ihnen zehntausend Euro für die Mappe. | You again. Let's talk plainly: I'll give you ten thousand euros for the folder.
+? Turn him down. There is no way you would do that.
++ 3.6 | *Auf keinen Fall*! | No way!
+- Von mir aus! | Fine by me! > Sehr vernünftig. Moment, warum lachen Sie? | Very sensible. Wait, why are you laughing?
+- Auf gut Glück! | On the off chance! > Wie bitte? Ist das jetzt ein Ja oder ein Nein? | Pardon? Is that a yes or a no?
+Brandner: Sie überschätzen sich. In dieser Stadt sitze ich am längeren Hebel. | You overestimate yourself. In this town, I'm the one with the upper hand.
+! 31.7 | Sie können keinen *Druck auf* mich *ausüben*. | You can't put pressure on me. | für, leisten
+Brandner: Zwanzigtausend. Und eine Wohnung mit Blick auf den Fluss. | Twenty thousand. And a flat with a view of the river.
+? Insist that the printing works stays.
++ 31.2 | Ich *bestehe darauf*, dass die Druckerei bleibt. | I insist that the printing works stays.
+- Ich verzichte darauf, dass die Druckerei bleibt. | I can do without the printing works staying. > Wunderbar! Dann sind wir uns ja einig. | Wonderful! Then we agree.
+- Ich stoße darauf an, dass die Druckerei bleibt. | I drink to the printing works staying. > Anstoßen? Ich habe leider keinen Sekt da. | Drink to it? I'm afraid I don't have any sparkling wine here.
+Brandner: Dann sehen wir uns auf der Bürgerversammlung. Ziehen Sie sich warm an! | Then I'll see you at the public meeting. Brace yourself!
+Du: Dafür brauche ich die ganze Stadt auf meiner Seite. | For that I need the whole town on my side.
+@poster 8 | Drucke insgesamt acht Farben auf die Säulen. | Print eight inks on the columns in all.
+
+# Die Versammlung | The public meeting
+@hour 19
+@talk anselm@rathaus | Triff Anselm vor dem Rathaus. | Meet Anselm outside the town hall.
+Anselm: Ich habe kalte Füße bekommen. Vor so vielen Leuten kann ich nicht reden. | I've got cold feet. I can't speak in front of so many people.
+? Tell him that you will be there for him.
++ 7.6 | Keine Sorge, ich *bin für* dich *da*. | Don't worry, I'm here for you.
+- Keine Sorge, ich nehme dich auf den Arm. | Don't worry, I'm pulling your leg. > Für Witze habe ich gerade keinen Kopf. | I'm in no state for jokes right now.
+- Keine Sorge, ich gehe dir aus dem Weg. | Don't worry, I'll keep out of your way. > Bloß nicht! Bleib hier! | Don't you dare! Stay here!
+Anselm: Dann sprich du für uns. Du hast die richtigen Worte. | Then you speak for us. You have the right words.
+@duel vogt@rathaus | Überzeuge die Versammlung. | Win over the meeting.
+Bürgermeisterin Vogt: Meine Damen und Herren, heute Abend geht es um die Zukunft der Druckerei. Wer möchte anfangen? | Ladies and gentlemen, this evening is about the future of the printing works. Who would like to start?
+? Say that you would like to take the floor.
++ 11.5 | Ich würde gern *das Wort ergreifen*. | I'd like to take the floor.
+- Ich würde Ihnen gern ins Wort fallen. | I'd like to interrupt you. > Das tun hier schon genug Leute. | Enough people here do that already.
+- Ich würde gern den Faden verlieren. | I'd like to lose my train of thought. > Warten Sie damit doch, bis Sie angefangen haben. | Why not wait until you've started?
+Brandner: Diese Druckerei kostet nur Geld. Kein Mensch braucht sie. | This printing works only costs money. Nobody needs it.
+? Contradict him: it is quite the opposite.
++ 3.5 | *Ganz im Gegenteil*! Die Plakate locken Gäste in die Stadt. | Quite the opposite! The posters are drawing visitors to the town.
+- Da ist etwas dran! Die Plakate locken Gäste in die Stadt. | There's something in that! The posters are drawing visitors to the town. > Sehen Sie? Sogar die Gegenseite gibt mir recht. | You see? Even the other side agrees with me.
+- Unter Umständen! Die Plakate locken Gäste in die Stadt. | Possibly! The posters are drawing visitors to the town. > Das klingt ja nicht gerade überzeugt. | You don't sound exactly convinced.
+Bürgermeisterin Vogt: Können Sie das belegen? | Can you back that up?
+! 28.3 | Ich kann gern *ein Beispiel anführen*: Hildes Café ist jeden Tag voll. | I'm happy to give an example: Hilde's café is full every day. | einen, verführen
+Hilde: Das stimmt! Ich komme mit dem Backen gar nicht mehr hinterher! | That's true! I can't keep up with the baking any more!
+Brandner: Schön für Sie. Aber hier ist der Vertrag, und der erlaubt den Verkauf. | Good for you. But here is the contract, and it allows the sale.
+? Announce what has come to light: his copy is forged.
++ 23.4 | Es hat *sich herausgestellt*, dass Ihre Kopie gefälscht ist! | It has turned out that your copy is forged!
+- Es hat sich ausgezahlt, dass Ihre Kopie gefälscht ist! | It has paid off that your copy is forged! > Für mich ja! Äh, ich meine … das ist eine Lüge! | For me, yes! Er, I mean … that's a lie!
+- Es ist mir gelungen, Ihre Kopie zu fälschen! | I have managed to forge your copy! > Ach! Dann waren Sie das also? | Oh! So it was you, then?
+Bürgermeisterin Vogt: Ruhe, bitte! Herr Krause, können Sie das bestätigen? | Quiet, please! Mr Krause, can you confirm that?
+Krause: Ja. Ich habe einen Fehler gemacht, und dazu stehe ich. Hier ist das Original. | Yes. I made a mistake, and I own up to it. Here is the original.
+Brandner: Das … das ist doch alles ein Missverständnis! | This … this is all just a misunderstanding!
+? Sum up your argument for everybody in the room.
++ 28.6 | *Zusammenfassend lässt sich sagen*: Ohne die Druckerei verliert Letternau seine Farbe. | To sum up: without the printing works, Letternau loses its colour.
+- Offen gestanden ist mir die Druckerei egal. | Frankly, I don't care about the printing works. > Da bin ich ja ganz Ihrer Meinung! | On that I agree with you completely!
+- Wir sollten die Sache auf die lange Bank schieben. | We should put the matter off. > Ausgezeichnete Idee! Am besten bis nach dem Abriss. | Excellent idea! Ideally until after the demolition.
+Bürgermeisterin Vogt: Wer ist dafür, dass die Druckerei bleibt? … Das sind alle. Fast alle, Herr Brandner. | Who is in favour of the printing works staying? … That's everyone. Almost everyone, Mr Brandner.
+@hour 21
+@talk anselm | Feiere mit Anselm an der Druckerei. | Celebrate with Anselm at the printing works.
+Anselm: Sie bleibt! Meine alte Druckerei bleibt! Ich weiß gar nicht, was ich sagen soll. | It's staying! My old printing works is staying! I don't know what to say.
+? Propose a toast to the printing works.
++ 20.7 | Lass uns *auf* die Druckerei *anstoßen*! | Let's drink to the printing works!
+- Lass uns auf die Druckerei verzichten! | Let's do without the printing works! > Bist du verrückt? Wir haben sie doch gerade erst gerettet! | Are you mad? We've only just saved it!
+- Lass uns die Druckerei krankschreiben! | Let's sign the printing works off sick! > Krank? So gesund war sie seit Jahren nicht! | Sick? It hasn't been this healthy for years!
+Anselm: Auf die Druckerei. Und auf dich! Ohne dich hätte ich aufgegeben. | To the printing works. And to you! Without you I would have given up.
+Anselm: Es stehen aber noch viele weiße Säulen in der Stadt. Morgen machen wir weiter, ja? | There are still plenty of white columns in town, though. We carry on tomorrow, right?
+@pay 200

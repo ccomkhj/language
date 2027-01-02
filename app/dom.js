@@ -20,6 +20,7 @@ const PATHS = {
   repeat: 'M5 11a7 7 0 0 1 12-4.2L19 9M19 4.5V9h-4.5M19 13a7 7 0 0 1-12 4.2L5 15M5 19.5V15h4.5',
   star: 'M12 4l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6L4 9.9l5.6-.7L12 4z',
   groups: 'M5 6.5h14M5 12h14M5 17.5h14',
+  close: 'M6 6l12 12M18 6L6 18',
 };
 
 export function icon(name) {

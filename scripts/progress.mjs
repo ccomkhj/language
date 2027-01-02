@@ -9,7 +9,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emptyProgress, fromText, isKnown, merge, toText } from '../app/progress.mjs';
+import { emptyProgress, fromText, isKnown, merge, mergeCity, toText } from '../app/progress.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -42,11 +42,13 @@ const groups = readdirSync(join(ROOT, language, 'groups'))
 const entries = new Map(groups.flatMap(({ number, expressions }) => expressions.map((entry, i) => [`${number}.${i + 1}`, entry])));
 
 const saved = join(ROOT, 'progress', `${language}.json`);
-let progress = existsSync(saved) ? read(saved).progress : emptyProgress();
+const before = existsSync(saved) ? read(saved) : null;
+let progress = before?.progress ?? emptyProgress();
+const town = before?.city && incoming?.city ? mergeCity(before.city, incoming.city) : (incoming?.city ?? before?.city ?? null);
 if (incoming) {
   progress = merge(progress, incoming.progress);
   mkdirSync(dirname(saved), { recursive: true });
-  writeFileSync(saved, toText(language, progress, (id) => entries.get(id)?.de));
+  writeFileSync(saved, toText(language, progress, (id) => entries.get(id)?.de, town));
 } else if (!existsSync(saved)) {
   fail(`No progress for ${language} yet. Copy it in the app under "Your progress".`);
 }

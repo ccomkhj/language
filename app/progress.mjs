@@ -49,13 +49,47 @@ export function merge(mine, theirs) {
   return merged;
 }
 
+/* ---------- The game ---------- */
+
+// Kept under its own key, but carried along in the same copy:
+//   mission, step: how far the story has come     posters: inks printed, by group number (1 or 2)
+//   seen: by card id, [answers right in a row, time of the last one]     scenes: street scenes played
+export const cityKey = (language) => `language:${language}:town`;
+export const emptyCity = () => ({ mission: 0, step: 0, euros: 0, posters: {}, seen: {}, scenes: [] });
+
+export function cleanCity(raw) {
+  const city = emptyCity();
+  if (!isObject(raw)) return city;
+  for (const name of ['mission', 'step', 'euros']) if (Number.isInteger(raw[name]) && raw[name] >= 0) city[name] = raw[name];
+  for (const [group, inks] of Object.entries(raw.posters ?? {})) if (isCount(+group) && (inks === 1 || inks === 2)) city.posters[group] = inks;
+  for (const [id, memory] of Object.entries(raw.seen ?? {})) {
+    if (/^\d+\.\d+$/.test(id) && Array.isArray(memory) && memory.length === 2 && memory.every(Number.isFinite)) city.seen[id] = memory;
+  }
+  if (Array.isArray(raw.scenes)) city.scenes = raw.scenes.filter((title) => typeof title === 'string');
+  for (const name of ['x', 'z', 'hour']) if (Number.isFinite(raw[name])) city[name] = raw[name];
+  for (const name of ['voice', 'english', 'sound', 'finished', 'chapterStarted']) if (typeof raw[name] === 'boolean') city[name] = raw[name];
+  return city;
+}
+
+export function mergeCity(mine, theirs) {
+  const further = theirs.mission - mine.mission || theirs.step - mine.step;
+  const merged = { ...(further > 0 ? { ...theirs, voice: mine.voice, english: mine.english, sound: mine.sound } : mine) };
+  merged.euros = Math.max(mine.euros, theirs.euros);
+  merged.posters = { ...mine.posters };
+  for (const [group, inks] of Object.entries(theirs.posters)) merged.posters[group] = Math.max(inks, merged.posters[group] ?? 0);
+  merged.seen = { ...mine.seen };
+  for (const [id, memory] of Object.entries(theirs.seen)) if (!merged.seen[id] || memory[1] > merged.seen[id][1]) merged.seen[id] = memory;
+  merged.scenes = [...new Set([...mine.scenes, ...theirs.scenes])];
+  return cleanCity(merged);
+}
+
 // One card per line, with the expression itself, so a person or Claude can read it as it is.
-export function toText(language, progress, expressionOf) {
+export function toText(language, progress, expressionOf, city) {
   const byPosition = ([a], [b]) => a.split('.')[0] - b.split('.')[0] || a.split('.')[1] - b.split('.')[1];
   const cards = Object.entries(progress.cards)
     .sort(byPosition)
     .map(([id, card]) => `    ${JSON.stringify(id)}: ${JSON.stringify({ expression: expressionOf(id), ...card })}`);
-  const head = { app: APP, language, saved: new Date().toISOString(), last: progress.last, done: progress.done, at: progress.at };
+  const head = { app: APP, language, saved: new Date().toISOString(), last: progress.last, done: progress.done, at: progress.at, ...(city && { town: city }) };
   const lines = Object.entries(head).map(([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)},`);
   return `{\n${lines.join('\n')}\n  "cards": {${cards.length ? `\n${cards.join(',\n')}\n  ` : ''}}\n}\n`;
 }
@@ -69,7 +103,7 @@ export function fromText(text) {
     throw new Error('This is not a complete progress copy. Copy it again and paste all of it.');
   }
   if (raw?.app !== APP || typeof raw.language !== 'string') throw new Error('This text is not progress from this app.');
-  return { language: raw.language, saved: raw.saved, progress: clean(raw) };
+  return { language: raw.language, saved: raw.saved, progress: clean(raw), city: raw.town ? cleanCity(raw.town) : null };
 }
 
 export const cardsMarked = (progress, test) => Object.keys(progress.cards).filter((id) => test(progress.cards[id]));

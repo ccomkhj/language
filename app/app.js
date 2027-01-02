@@ -1,6 +1,6 @@
 import { h, icon } from './dom.js';
 import { canSpeak, speak, stopSpeaking } from './speech.js';
-import { fromText, toText } from './progress.mjs';
+import { cityKey, cleanCity, fromText, mergeCity, toText } from './progress.mjs';
 import { openStore } from './store.js';
 import { headword, longestWord, sentence, spokenHeadword, spokenSentence } from './text.js';
 
@@ -149,6 +149,14 @@ function showHome() {
             ],
         pile.length > 0 && h('a.button.button-second', { href: '#/repeat' }, icon('repeat'), `Repeat ${plural(pile.length, 'expression')}`),
       ),
+      index.town &&
+        h(
+          'a.town-link',
+          { href: 'town/', 'data-ink': 3 },
+          h('img', { src: 'town/cover.webp', alt: '', width: 1000, height: 443 }),
+          h('span.town-name', { lang: code }, index.town),
+          h('span.town-text', {}, 'Play: a town to walk, ride and talk your way through, with the same expressions.'),
+        ),
       levels.map(({ level, rows }) =>
         h('section.level', {}, h('h2.level-title', {}, `Level ${level.replace('–', ' to ')}`), h('ol.rows', {}, rows)),
       ),
@@ -420,12 +428,22 @@ const rerun = (href) => location.hash === href && route();
 
 /* ---------- Progress ---------- */
 
+// What the game has saved, if it was ever played.
+function readTown() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(cityKey(slug)));
+    return saved && cleanCity(saved);
+  } catch {
+    return null;
+  }
+}
+
 // Loads what the page needs and returns the function that draws it.
 async function prepareProgress() {
   // Prepared up front: phones only allow copying straight from the tap.
   const { cards } = store.progress();
   const byId = new Map((await loadCards(Object.keys(cards))).map((card) => [card.id, card.de]));
-  const text = () => toText(slug, store.progress(), (id) => byId.get(id));
+  const text = () => toText(slug, store.progress(), (id) => byId.get(id), readTown());
   const counts = store.counts();
 
   const copyStatus = h('p.status', { role: 'status' });
@@ -451,9 +469,10 @@ async function prepareProgress() {
   const field = h('textarea', { id: 'load-text', rows: 4, spellcheck: 'false', autocomplete: 'off' });
   const load = (source) => {
     try {
-      const { language, progress } = fromText(source);
+      const { language, progress, city } = fromText(source);
       if (language !== slug) throw new Error(`This is progress for ${language}, not for ${slug}.`);
       store.take(progress);
+      if (city) localStorage.setItem(cityKey(slug), JSON.stringify(mergeCity(readTown() ?? cleanCity(null), city)));
       prepareProgress().then((draw) => {
         draw();
         app.querySelector('.load .status').textContent = 'Loaded.';
