@@ -68,7 +68,8 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
   const nothing = new DataTexture(new Uint8Array([255, 0, 0, 255]), 1, 1);
   nothing.needsUpdate = true;
   const shared = {
-    uTime: { value: 0 },
+    uTime: { value: 0 }, uFree: { value: 0 }, // How far from the camera the player stands: leaves in between dissolve.
+    uView: { value: new Vector2(1, 1) },
     uDark: { value: 0 },
     uWet: { value: 0 },
     uSunView: { value: new Vector3() },
@@ -116,8 +117,8 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       float away = length(vViewPosition);
       vec3 towards = -vViewPosition / max(away, 0.001);
       float sunny = pow(max(dot(towards, uSunView), 0.0), 6.0);
-      float thick = 1.0 - exp(-pow(away * 0.0036, 1.6));
-      outgoingLight = mix(outgoingLight, mix(uLow, uGlow, sunny * 0.55), min(thick, 0.9));
+      float thick = 1.0 - exp(-pow(away * 0.0029, 1.7));
+      outgoingLight = mix(outgoingLight, mix(mix(uLow, vec3(dot(uLow, vec3(0.33))) * vec3(1.03, 1.0, 0.95), 0.35), uGlow, sunny * 0.55), min(thick, 0.82));
     }
     #include <opaque_fragment>
   `;
@@ -195,6 +196,12 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
         // Large, slow differences hide that the scan repeats.
         float broad = texture(uColour, vec3(vFlat * 0.13 + 0.37, 5.0)).g;
         diffuseColor.rgb *= mix(flatUp ? 0.78 : 0.88, flatUp ? 1.16 : 1.08, smoothstep(0.35, 0.75, broad));
+        if (flatUp && abs(vLayer - 10.0) < 0.5) {
+          // A lawn is never one green: dry patches, clover, worn places.
+          float patch1 = fbm(vWorld.xz * 0.16), patch2 = noise2(vWorld.xz * 0.9 + 4.0), fine = noise2(vWorld.xz * 7.0);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.35, 1.12, 0.8), smoothstep(0.45, 0.72, patch1) * 0.8);
+          diffuseColor.rgb *= mix(0.72, 1.12, smoothstep(0.2, 0.8, patch2)) * mix(0.82, 1.1, fine);
+        }
         if (!flatUp && vLayer < 6.5) {
           // Rain has run down the walls, and dirt splashes up from the street.
           float streak = texture(uColour, vec3(vFlat.x * 0.9, vFlat.y * 0.06, 4.0)).g;
@@ -254,9 +261,9 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
             vec3 cloud = mix(uCloud * 0.62, uCloud * 1.25, lit) + uGlow * pow(sun, 5.0) * 0.55;
             colour = mix(colour, cloud, thick * edge * 0.88);
             ${simple ? '' : `seen = thick * edge;
-            vec2 grid = way.xz / (1.0 + way.y) * 210.0;
+            vec2 grid = way.xz / (1.0 + way.y) * 430.0;
             float star = hash21(floor(grid));
-            colour += step(0.994, star) * smoothstep(0.42, 0.1, length(fract(grid) - 0.5)) * uDark * (1.0 - seen) * smoothstep(0.05, 0.3, way.y) * 0.9;`}
+            colour += step(0.9955, star) * smoothstep(0.34, 0.05, length(fract(grid) - 0.5)) * pow(uDark, 5.0) * (1.0 - seen) * smoothstep(0.05, 0.4, way.y) * (0.15 + 1.1 * pow(fract(star * 7919.0), 3.0));`}
           }
           ${simple ? '' : `float disc = mix(0.99985, 0.99955, uDark);
           colour += mix(vec3(26.0, 21.0, 15.0), vec3(1.5, 1.6, 1.7), uDark) * smoothstep(disc, disc + 0.00012, sun) * (1.0 - seen * 0.94);`}
@@ -354,6 +361,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
   let glows = [];
   const target = (w, h, samples = 0) => new WebGLRenderTarget(w, h, { type: HalfFloatType, samples, depthBuffer: samples >= 0, colorSpace: LinearSRGBColorSpace });
   function resize(w, h) {
+    shared.uView.value.set(w, h);
     full?.dispose();
     glows.forEach((t) => t.dispose());
     full = null;

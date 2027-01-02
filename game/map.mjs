@@ -39,7 +39,7 @@ export const PLAN = [
 export const COLS = PLAN[0].length;
 export const ROWS = PLAN.length;
 export const CURB = 3.6; // Half the width of the carriageway. The pavement takes the rest of the tile.
-export const WALK = 4.8; // Middle of the pavement, measured from the middle of the road.
+export const WALK = 5.25; // Where people walk on the pavement, measured from the middle of the road.
 
 export const tile = (c, r) => PLAN[r]?.[c] ?? 't';
 export const tileAt = (x, z) => tile(Math.floor(x / T), Math.floor(z / T));

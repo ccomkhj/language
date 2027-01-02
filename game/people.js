@@ -136,7 +136,8 @@ export class Library {
       turn: 'objectNormal = pNormal;',
       vertex: 'transformed = pAt;\nvTone = vec3(aFace.z, uv);',
       fragmentPars: 'varying vec3 vTone;',
-      colour: 'diffuseColor.rgb *= vTone.x;',
+      // Nobody covers the whole picture: whoever is right at the camera dissolves.
+      colour: 'if (smoothstep(1.0, 0.45, vViewPosition.z) > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.98 + 0.01) discard;\ndiffuseColor.rgb *= vTone.x;',
       // Head: skin is brighter than hair, and hair shines far less.
       rough: 'float skin = vTone.y > 0.5 ? smoothstep(0.1, 0.3, diffuseColor.r) : 0.0;\nroughnessFactor = mix(0.84, 0.56, skin);',
       // Nobody stands in complete shade, or faces could not be read. Skin lets a little light through.
@@ -182,7 +183,7 @@ const TALKS = ['talk', 'talk2', 'talk3'];
 export class Crowd {
   constructor(scene, library, camera, tier) {
     Object.assign(this, { scene, library, camera, tier, placed: new Set() });
-    this.shade = new InstancedMesh(new PlaneGeometry(1.05, 1.05).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#0c0f12', transparent: true, opacity: 0.5, depthWrite: false, map: glow() }), 90);
+    this.shade = new InstancedMesh(new PlaneGeometry(1.2, 1.2).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#0c0f12', transparent: true, opacity: 0.85, depthWrite: false, map: glow() }), 90);
     this.shade.frustumCulled = false;
     this.shade.renderOrder = 2;
     scene.add(this.shade);
@@ -227,7 +228,7 @@ export class Crowd {
     const level = body.levels[far < this.tier.near ? 0 : far < 22 ? 1 : 2];
     if (level.count >= ROOM) return;
     const speaking = p.pose === 'talk';
-    const wanted = speaking ? Math.max(0, Math.sin(time * 11.3 + s.wink) * 0.5 + Math.sin(time * 17.9) * 0.4 + 0.25) : 0;
+    const wanted = speaking ? Math.max(0, Math.sin(time * 11.3 + s.wink) * 0.34 + Math.sin(time * 17.9) * 0.26 + 0.12) : 0;
     s.mouth += (wanted - s.mouth) * Math.min(1, dt * 22);
     const lid = (time + s.wink) % 4.1;
     const fade = s.fade * s.fade * (3 - 2 * s.fade);

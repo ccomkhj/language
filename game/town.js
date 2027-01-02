@@ -256,6 +256,7 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
   };
   const spire = (h, x, z, y, peak, r, n) => {
     h.cylinder(x, z, y, y + (peak - y) * 0.12, r, r * 0.72, 'roof', n, false);
+    h.cylinder(x, z, y - 0.01, y, 0, r, 'trim', n, false); // Seen from below.
     h.cylinder(x, z, y + (peak - y) * 0.12, peak, r * 0.72, 0, 'roof', n);
     h.use(LAYER.plain, 0.25, 0.9);
     h.lathe(x, z, [[0.06, peak - 0.2], [0.05, peak + 0.5], [0.24, peak + 0.75], [0.05, peak + 1], [0.02, peak + 2.1]], '#c9a445', 8);
@@ -319,7 +320,11 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
       const w = rows(h, side, rect, random, { to: 4, levels: [0.35], gap: front ? 3.1 : 2.8, size: [front ? 2.2 : 1.5, 2.7], kind: PANE.arch, role: 'base', doors: front ? [[mid - 1.2, mid + 1.2, 3.1]] : [], trim: false });
       rows(h, side, rect, random, { from: 4, to: 11, levels: [4.9, 8.1], gap: 2.6, size: [1.3, 2], kind: PANE.home });
       for (const [a, out, tall] of [[3.7, 0.22, 0.3], [7.4, 0.12, 0.2], [10.5, 0.4, 0.5]]) w.slab(-0.1, a, w.width + 0.1, a + tall, 0, out, 'trim');
-      for (let u = 0.2; u <= w.width; u += 5.2) w.slab(u - 0.2, 4, u + 0.2, 10.5, 0, 0.14, 'trim', 'FLR');
+      // Pilasters at the corners and between every second pair of windows.
+      const many = Math.floor((w.width - 1) / 2.6);
+      const first = (w.width - (many - 1) * 2.6) / 2;
+      const between = Array.from({ length: Math.ceil(many / 2) - 1 }, (_, n) => first + (n * 2 + 1.5) * 2.6).filter((u) => u < w.width - 1.5);
+      for (const u of [0.2, ...between, w.width - 0.2]) w.slab(u - 0.2, 4, u + 0.2, 10.5, 0, 0.14, 'trim', 'FLR');
     }
     const z1 = rect[3];
     for (let step = 0; step < 6; step++) {
@@ -452,6 +457,16 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
     m.box(x - 1.9, 1, back + 0.9, x - 1.6, 2.25, back + 1, '#9c2b1a', 'ESW');
     m.box(x + 1.6, 1, back + 0.9, x + 1.9, 2.25, back + 1, '#9c2b1a', 'ESW');
     panes.face([[x - 1.6, 1, back + 0.85], [x + 1.6, 1, back + 0.85], [x + 1.6, 2.25, back + 0.85], [x - 1.6, 2.25, back + 0.85]], '#d8d0be', [3.2, 1.25], PANE.shop, 0.42);
+    // Windows to both sides, a shutter and crates at the back.
+    for (const s of [-1, 1]) {
+      const e = x + s * 1.92;
+      const q = [[e, 1.1, back + s * 0.7], [e, 1.1, back - s * 0.9], [e, 2.2, back - s * 0.9], [e, 2.2, back + s * 0.7]];
+      panes.face(q, '#d8d0be', [1.6, 1.1], PANE.shop, 0.3 + s * 0.1);
+    }
+    m.use(LAYER.plain, 0.4, 0.5);
+    for (let i = 0; i < 12; i++) m.box(x - 0.9, 0.2 + i * 0.16, back - 1.235, x + 0.9, 0.34 + i * 0.16, back - 1.2, '#8f9490', 'NTB');
+    m.use(LAYER.planks, 0.5);
+    for (const [q, w, y] of [[-1.5, 0.3, 0], [-1.45, 0.25, 0.36], [1.5, 0.3, 0]]) m.box(x + q - w, y, back - 1.75, x + q + w, y + 0.34, back - 1.3, '#b99a68', 'NESWT');
     m.use(LAYER.planks, 0.3);
     m.box(x - 1.95, 0.95, back + 1, x + 1.95, 1.05, back + 1.5, '#d9c3a0', 'NESWTB');
     m.use(LAYER.plain, 0.5);
@@ -462,7 +477,17 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
       const u = x - 1.75 + i * 0.25;
       m.face([[u, 0.28, back + 1.16], [u + 0.21, 0.28, back + 1.16], [u + 0.21, 0.62, back + 1.03], [u, 0.62, back + 1.03]], ['#dcd6c8', '#b12e18', '#1f2e78', '#efb32b', '#e9e4da', '#24452f'][Math.floor(r() * 6)]);
     }
-    for (let i = 0; i < 9; i++) m.box(x - 1.5 + i * 0.33, 1.05, back + 1.1, x - 1.3 + i * 0.33, 1.16 + r() * 0.12, back + 1.36, ['#c8402c', '#e0b23c', '#ece7da', '#3f7a4a'][i % 4]);
+    // Sweets in jars, and papers in piles.
+    for (let i = 0; i < 11; i++) {
+      const u = x - 1.6 + i * 0.3;
+      if (i % 4 === 3) {
+        for (let n = 0; n < 4; n++) m.box(u - 0.13 + r() * 0.02, 1.05 + n * 0.025, back + 1.1 + r() * 0.03, u + 0.11 + r() * 0.02, 1.075 + n * 0.025, back + 1.4, n % 2 ? '#dcd8cc' : '#c9c5b8', 'NESWT');
+        m.box(u - 0.1, 1.151, back + 1.14, u + 0.08, 1.153, back + 1.2, '#8a2a20', 'T');
+      } else {
+        m.lathe(u, back + 1.24, [[0.07, 1.05], [0.085, 1.07], [0.085, 1.2], [0.06, 1.23]], ['#a8422e', '#c79a3a', '#6f8f5a', '#a5536f', '#8a5a34'][i % 5], 12);
+        m.lathe(u, back + 1.24, [[0.07, 1.23], [0.07, 1.26], [0.002, 1.265]], '#4a4e50', 12);
+      }
+    }
     walls.push([x - 1.9, back - 1.2, x + 1.9, back + 1.4, 3]);
 
     const [fx, fz] = [13.5 * T, 11.4 * T];
@@ -691,10 +716,10 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
         }
       }
       if (t === 'g' || (t === 't' && !inside && r > 0 && c > 0)) {
-        const n = t === 'g' ? 22 : 7;
+        const n = t === 'g' ? 60 : 10;
         for (let i = 0; i < n; i++) {
           const [a, b] = [x + (random() - 0.5) * 11.6, z + (random() - 0.5) * 11.6];
-          (i % 6 || t === 't' ? tufts : flowerSpots).push({ x: a, z: b, s: 0.6 + random() * 0.6, a: random() * 7 });
+          (i % 6 || t === 't' ? tufts : flowerSpots).push({ x: a, z: b, s: 0.45 + random() * 0.5, a: random() * 7 });
         }
       }
       if (t === 'g') {
@@ -844,15 +869,16 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
     const r = seeded(8);
     const waves = Array.from({ length: 12 }, (_, i) => [i * 2 + 2, r() * 7, 1 / (i * 0.8 + 1.4)]);
     const [cx, cz] = [(COLS * T) / 2, (ROWS * T) / 2];
-    const n = 96;
+    const n = 160;
+    const noiseAt = (a, b) => 0.5 + 0.25 * Math.sin(a * 2.1 + b) + 0.25 * Math.sin(a * 5.3 + b * 2);
     const hill = (i, ring) => {
       const a = (i / n) * 2 * Math.PI;
-      const rough = waves.reduce((sum, [f, p, w]) => sum + Math.sin(a * f + p + ring) * w, 0);
-      const d = [225, 300, 380, 470][ring];
-      const y = [-3, 9 + rough * 5, 26 + rough * 11, 40 + rough * 20][ring];
+      const rough = waves.reduce((sum, [f, p, w]) => sum + Math.sin(a * f + p + ring * 0.5) * w, 0);
+      const d = [225, 262, 300, 340, 385, 430, 480][ring];
+      const y = [-3, 5 + rough * 2, 12 + rough * 5, 20 + rough * 8, 29 + rough * 12, 37 + rough * 16, 43 + rough * 21][ring] + (ring ? Math.sin((i % n) * 1.9 + ring * 2.4) * (0.5 + ring * 0.35) : 0);
       return [cx + Math.sin(a) * d * 1.12, y, cz + Math.cos(a) * d];
     };
-    for (let ring = 0; ring < 3; ring++) for (let i = 0; i < n; i++) m.face([hill(i, ring), hill(i, ring + 1), hill(i + 1, ring + 1), hill(i + 1, ring)], ring ? '#5d7a4c' : '#8fa678');
+    for (let ring = 0; ring < 6; ring++) for (let i = 0; i < n; i++) m.face([hill(i, ring), hill(i, ring + 1), hill(i + 1, ring + 1), hill(i + 1, ring)], ['#56733f', '#4a6639', '#6d874a', '#7d9254', '#516d40'][Math.floor((noiseAt(i * 0.23, ring * 3) * 0.7 + r() * 0.3) * 5)]);
     const mesh = new Mesh(m.geometry(), look.surface);
     mesh.frustumCulled = false;
     scene.add(mesh);
@@ -1134,13 +1160,35 @@ function addPosters(scene, spots, look) {
       g.clip();
       g.fillStyle = stage ? ground : '#e2e1da';
       g.fillRect(x, y, size, size);
+      if (!stage) {
+        // What is left of old posters: torn layers, washed-out print, glue.
+        const r = seeded(group * 31);
+        const greys = ['#cfcdc4', '#bdbcb4', '#d8d5ca', '#a9aaa5', '#c6c0b2'];
+        for (let i = 0; i < 7; i++) {
+          const [px, py, w, h] = [x + r() * size * 0.8 - 20, y + r() * size * 0.8 - 10, 50 + r() * 120, 50 + r() * 110];
+          g.fillStyle = greys[Math.floor(r() * 5)];
+          g.beginPath();
+          for (let n = 0; n < 22; n++) {
+            const a = (n / 22) * 2 * Math.PI;
+            const k = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)));
+            const torn = k * (n % 2 ? 0.94 : 1) * (0.9 + r() * 0.13);
+            g.lineTo(px + w / 2 + (Math.cos(a) * torn * w) / 2, py + h / 2 + (Math.sin(a) * torn * h) / 2);
+          }
+          g.fill();
+          g.fillStyle = 'rgba(70, 74, 74, 0.32)';
+          const lines = 2 + Math.floor(r() * 4);
+          for (let n = 0; n < lines; n++) g.fillRect(px + w * 0.16, py + h * (0.2 + n * 0.15), w * (0.3 + r() * 0.36), n ? 4 : 11);
+        }
+        g.fillStyle = 'rgba(110, 104, 92, 0.13)';
+        for (let i = 0; i < 9; i++) g.fillRect(x + r() * size, y, 3 + r() * 14, size * (0.4 + r() * 0.6));
+      }
       const words = title.split(/[\s-]+/);
       const lines = words.reduce((list, word) => {
         if (list.length && (list.at(-1) + word).length < 9) list[list.length - 1] += ` ${word}`;
         else list.push(word);
         return list;
       }, []);
-      const colour = stage >= 2 ? letter : stage ? mixed(ground, letter, 0.35) : '#b4b6b2';
+      const colour = stage >= 2 ? letter : stage ? mixed(ground, letter, 0.35) : '#7f827e';
       g.fillStyle = colour;
       g.textBaseline = 'alphabetic';
       if (stage) {

@@ -17,7 +17,7 @@ function crown(random, { count, size, balls, middle }) {
     const [bx, by, bz, br] = balls[i % balls.length];
     const [a, b] = [random() * 2 * Math.PI, Math.acos(1 - 2 * ((i + 0.5) / count))];
     const out = [Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a)];
-    const r = br * (0.72 + random() * 0.28);
+    const r = br * (i % 4 ? 0.74 + random() * 0.3 : 0.4 + random() * 0.3);
     const p = [bx + out[0] * r, by + out[1] * r, bz + out[2] * r];
     const turn = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), new Vector3(out[0] + (random() - 0.5) * 1.1, out[1] * 0.6 + (random() - 0.5) * 0.9 + 0.25, out[2] + (random() - 0.5) * 1.1).normalize());
     turn.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), random() * 7));
@@ -28,7 +28,12 @@ function crown(random, { count, size, balls, middle }) {
       const l = Math.hypot(...n) || 1;
       return n.map((v) => v / l);
     };
-    cards.add(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), TWIG, normal);
+    // Deep inside and low down a crown is dark.
+    const dark = (q) => {
+      const deep = Math.hypot((q[0] - middle[0]) / 2.3, (q[1] - middle[1]) / 2.6, (q[2] - middle[2]) / 2.3);
+      return Math.min(1, 0.3 + 0.62 * deep ** 1.6 + Math.max(-0.12, (q[1] - middle[1]) * 0.09));
+    };
+    cards.add(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), TWIG, normal, undefined, dark);
   }
   return cards.geometry();
 }
@@ -74,8 +79,13 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
     const trunk = new Mesher().use(LAYER.bark, 0.5);
     const rise = [[0, 0, 0, 0.3], [0.02, 0.35, 0, 0.2], [0.06, 1.6, 0.03, 0.165], [0, 2.9, 0, 0.14], [0.05, 4.6, 0.02, 0.06]];
     for (let i = 0; i + 1 < rise.length; i++) trunk.bar(rise[i].slice(0, 3), rise[i + 1].slice(0, 3), rise[i][3], '#b8a488', 8, rise[i + 1][3]);
-    for (const [x, y, z] of balls) trunk.bar([0.02, 2.3 + r() * 0.8, 0], [x * 0.85, y, z * 0.85], 0.075, '#b8a488', 5, 0.02);
-    return { trunk: trunk.geometry(), crown: crown(r, { count: tier.leaves, size: 1.75, balls, middle: [0, 4, 0] }), far: crown(r, { count: 16, size: 3.3, balls, middle: [0, 4, 0] }) };
+    for (const [x, y, z, b] of balls) {
+      const knee = [x * 0.5 + (r() - 0.5) * 0.3, 2.9 + r() * 0.5, z * 0.5 + (r() - 0.5) * 0.3];
+      trunk.bar([0.02, 2 + r() * 0.5, 0], knee, 0.1, '#b8a488', 6, 0.07);
+      trunk.bar(knee, [x * 0.9, y, z * 0.9], 0.07, '#b8a488', 5, 0.025);
+      for (let n = 0; n < 3; n++) trunk.bar([(knee[0] + x * 0.9) / 2, (knee[1] + y) / 2, (knee[2] + z * 0.9) / 2], [x + (r() - 0.5) * b * 1.5, y + (r() - 0.2) * b, z + (r() - 0.5) * b * 1.5], 0.035, '#b8a488', 4, 0.01);
+    }
+    return { trunk: trunk.geometry(), crown: crown(r, { count: tier.leaves, size: 1.2, balls, middle: [0, 4, 0] }), far: crown(r, { count: 26, size: 2.5, balls, middle: [0, 4, 0] }) };
   });
   const green = ['#ffffff', '#e8f2d0', '#d6e6c2', '#f4ecc4', '#cfdcc8'];
   kinds.forEach((kind, k) => {
@@ -113,12 +123,12 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
     }
     return cards.geometry();
   };
-  const blades = tuft(GRASS, 0.42, 0.42);
+  const blades = tuft(GRASS, 0.34, 0.3);
   const blossoms = tuft(FLOWERS, 0.34, 0.5);
   if (tier.tufts) {
-    for (const list of byRegion(tufts, 60)) set(blades, leaves, list, { shadow: false, tint: ['#d5dd9a', '#c2d48c', '#dfdda8'] });
+    for (const list of byRegion(tufts, 60)) set(blades, leaves, list, { shadow: false, tint: ['#ffffc0', '#f4ffb8', '#ffffd8'] });
   }
-  const petals = ['#ffffff', '#ffd9a0', '#f4b8c8', '#ffe066', '#e2b6ff', '#ff9a86'];
+  const petals = ['#ffffff', '#fffbe0', '#ffffff', '#f6ffe0'];
   for (const list of byRegion(flowers, 80)) set(blossoms, leaves, list, { shadow: false, tint: petals });
 
   /* Window boxes. They belong to the houses, so they are one piece per part of the town. */

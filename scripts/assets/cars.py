@@ -35,27 +35,34 @@ CARS = {
         half=0.965, tumble=0.13, wheels=(1.55, -1.45), radius=0.345, windows=[[(1.72, 1.2), (1.34, 1.74), (1.18, 1.82), (0.72, 1.84), (0.72, 1.18)]],
         doors=[1.72, 0.62, -0.5], screen=((1.88, 1.26), (1.38, 1.86)), back=None, lights=(0.66, 0.86), tails=(0.72, 1.12), nose=2.5, tail=-2.52),
 }
-T = [0, 0.14, 0.34, 0.55, 0.78, 0.93, 1]  # Side of the body from the sill up to the belt line.
+T_NEAR = [0, 0.14, 0.34, 0.55, 0.78, 0.93, 1]
+T_FAR = [0, 0.45, 0.8, 1]  # Side of the body from the sill up to the belt line.
 
 
-def loft(c, row):
+def loft(c, row, far=False):
+    """The body. The far version has about a third of the triangles."""
+    T = T_FAR if far else T_NEAR
     top = np.array(c['top'][::-1])
     belt = np.array(c['belt'][::-1])
     z0, z1, R = c['tail'], c['nose'], c['radius'] + 0.055
     stations = set(np.round(top[:, 0], 3))
     for w in c['wheels']:
-        stations |= set(np.round(w + R * np.cos(np.linspace(0, np.pi, 15)), 3)) | {round(w - R - 0.01, 3), round(w + R + 0.01, 3)}
-    stations |= set(np.round(np.linspace(z0 + 0.1, z1 - 0.1, 16), 3))
+        stations |= set(np.round(w + R * np.cos(np.linspace(0, np.pi, 5 if far else 15)), 3)) | {round(w - R - 0.01, 3), round(w + R + 0.01, 3)}
+    stations |= set(np.round(np.linspace(z0 + 0.6, z1 - 0.6, 3 if far else 12), 3))
+    ends = (0, 0.1, 0.35) if far else (0, 0.012, 0.035, 0.07, 0.12, 0.19, 0.28, 0.4)
+    stations |= {round(z0 + d, 3) for d in ends} | {round(z1 - d * 1.3, 3) for d in ends}
     Z = sorted(stations)
-    Z = [z for i, z in enumerate(Z) if i == 0 or z - Z[i - 1] > 0.006]
+    Z = [z for i, z in enumerate(Z) if i == 0 or z - Z[i - 1] > (0.05 if far else 0.006)]
+    Z[-1] = z1
     rows = []
     for z in Z:
         yt, yb = np.interp(z, top[:, 0], top[:, 1]), np.interp(z, belt[:, 0], belt[:, 1])
         yb = min(yb, yt - 0.015)
-        # Seen from above the corners are round.
-        end = min((z - z0) / 0.5, (z1 - z) / 0.62, 1)
-        w = c['half'] * (1 - 0.3 * (1 - max(end, 0)) ** 2.6)
-        y0 = 0.2 + 0.1 * (1 - min(min(z - z0, z1 - z) / 0.25, 1)) ** 2
+        # Seen from above the corners are round, and the whole car narrows a little towards both ends.
+        back, ahead = z - z0, z1 - z
+        d, reach, least = (back, 0.3, 0.84) if back < ahead else (ahead, 0.52, 0.72)
+        w = c['half'] * (least + (1 - least) * np.sqrt(1 - (1 - min(d / reach, 1)) ** 2)) * (1 - 0.05 * (1 - min(d / 1.3, 1)) ** 2)
+        y0 = 0.2 + 0.12 * (1 - min(d / 0.5, 1)) ** 1.5
         for wheel in c['wheels']:
             if abs(z - wheel) < R:
                 y0 = max(y0, c['radius'] + np.sqrt(R * R - (z - wheel) ** 2))
@@ -69,7 +76,15 @@ def loft(c, row):
         xt = xb - c['tumble'] * rise - 0.02
         edge = min(rise * 0.35, 0.07)
         p += [(xb - 0.02 - (xb - xt) * 0.45, yb + rise * 0.5), (xt + edge * 0.1, yt - edge), (xt - edge * 0.9, yt - edge * 0.25), (xt * 0.55, yt + 0.012), (0, yt + 0.02)]
-        rows.append([(x, y, z) for x, y in p])
+        # Bumpers stand out a little.
+        out_ = 0.055 * (1 - min(d / 0.42, 1)) * (-1 if back < ahead else 1)
+        bump = lambda y: np.interp(y, [0.26, 0.31, 0.46, 0.51], [0, 1, 1, 0])
+        rows.append([(x + 0.02 * (x > 0) * bump(y) * (d < 0.42), y, z + out_ * bump(y)) for x, y in p])
+    # Front and back close in the middle, slightly rounded.
+    first, final = rows[0], rows[-1]
+    for k, more in ((0.55, 0.02), (0, 0.032)):
+        rows.insert(0, [(x * k, y, z - more) for x, y, z in first])
+        rows.append([(x * k, y, z + more) for x, y, z in final])
     P = np.array(rows)
     n, m, _ = P.shape
     pos, uv, tri = [], [], []
@@ -84,9 +99,7 @@ def loft(c, row):
                 for q in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
                     N[q] += f
         N[:, -1, 0] = 0
-        # The ends look forwards and backwards.
-        N[0, :, 2] -= 0.02
-        N[-1, :, 2] += 0.02
+        N[0, :, 0] = N[-1, :, 0] = 0
         return N / np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
 
     N = smooth()
@@ -121,17 +134,8 @@ def loft(c, row):
                 if np.dot(np.cross(b - a, c2 - a), f * flip) < 0:
                     order = [order[k] for k in (0, 2, 1, 3, 5, 4)]
                 tri += order
-        # Front and back close the body, slightly rounded.
-        for i, where, d in ((0, 'back', -1), (n - 1, 'front', 1)):
-            for j in range(m - 1):
-                quad = []
-                for a, mid in ((j, 1), (j, 0), (j + 1, 0), (j + 1, 1)):
-                    p = P[i, a] * flip if mid else P[i, a] * (0, 1, 1) + (0, 0, 0.035 * d)
-                    nor = np.array((0.35 * s * mid, 0.0, d * 1.0))
-                    quad.append(vertex(p, nor / np.linalg.norm(nor), where, ('end', i, a, mid, s)))
-                a, b, c2, d2 = (out[o][0] for o in quad)
-                f = np.cross(c2 - a, d2 - b)
-                tri += [quad[k] for k in ((0, 1, 2, 0, 2, 3) if f[2] * d > 0 else (0, 2, 1, 0, 3, 2))]
+        if far:
+            continue
         # Inside of the wheel arches, and the floor.
         dark = (0.02, TALL + 0.02)
         for wheel in c['wheels']:
@@ -153,6 +157,8 @@ def loft(c, row):
                     out.append((np.array(p), np.array((s, 0, 0)), (dark[0] / W, (dark[1] * K + row * int(H * K)) / SHEET[1])))
                 a, b, c2 = (out[centre + o2][0] for o2 in range(3))
                 tri += [centre, centre + 1, centre + 2] if np.cross(b - a, c2 - a)[0] * s > 0 else [centre, centre + 2, centre + 1]
+    if far:
+        return out, tri
     # A mirror on each side.
     paint = (0.06, TALL + 0.06)
     for s in (1, -1):
@@ -180,28 +186,31 @@ def loft(c, row):
     return out, tri
 
 
-def wheel():
+def wheel(far=False):
     """Radius one, standing like a wheel, outside towards +x. Scaled by the game."""
     out, tri = [], []
     profile = [(0.02, 0.0), (0.1, 0.62), (0.2, 0.69), (0.28, 0.72), (0.34, 0.9), (0.28, 0.99), (0.0, 1.0), (-0.28, 0.99), (-0.34, 0.9), (-0.3, 0.6)]
+    if far:
+        profile = [(0.02, 0.0), (0.3, 0.92), (0.0, 1.0)]
     cx, cy, r = 80, SHEET[1] - 80, 74
     nor = []
     for k, (x, rad) in enumerate(profile):
         a, b = profile[max(0, k - 1)], profile[min(len(profile) - 1, k + 1)]
         d = np.array((b[0] - a[0], b[1] - a[1]))
         nor.append(np.array((d[1], -d[0])) / np.linalg.norm(d))
-    m = 20
+    m = 9 if far else 20
     for k, (x, rad) in enumerate(profile):
         for i in range(m + 1):
             a = 2 * np.pi * i / m
-            show = min(rad, 0.97) if k < 6 else 0.97
+            show = min(rad, 0.97) if k < (1 if far else 6) else 0.97
             out.append((np.array((x, np.sin(a) * rad, np.cos(a) * rad)), np.array((nor[k][0], nor[k][1] * np.sin(a), nor[k][1] * np.cos(a))), ((cx + np.cos(a) * show * r) / SHEET[0], (cy - np.sin(a) * show * r) / SHEET[1])))
     for k in range(len(profile) - 1):
         for i in range(m):
             a, b = k * (m + 1) + i, (k + 1) * (m + 1) + i
             tri += [a, b, b + 1, a, b + 1, a + 1]
-    p = [out[t][0] for t in tri[m * 6 * 3:m * 6 * 3 + 3]]
-    n = out[tri[m * 6 * 3]][1]
+    mid = 0 if far else 6
+    p = [out[t][0] for t in tri[m * mid * 3:m * mid * 3 + 3]]
+    n = out[tri[m * mid * 3]][1]
     if np.dot(np.cross(p[1] - p[0], p[2] - p[0]), n) < 0:
         tri = [tri[i + o] for i in range(0, len(tri), 3) for o in (0, 2, 1)]
     return out, tri
@@ -213,7 +222,8 @@ big = (SHEET[0] * SS, SHEET[1] * SS)
 colour = Image.new('RGBA', big, (0, 0, 0, 0))  # Paint everywhere to begin with.
 gloss = Image.new('RGB', big, (62, 40, 0))
 dc, dg = ImageDraw.Draw(colour), ImageDraw.Draw(gloss)
-GLASS, RUBBER, CHROME, PLASTIC = ((30, 35, 38), (12, 255, 0)), ((20, 20, 21), (190, 0, 0)), ((190, 194, 196), (50, 255, 0)), ((34, 35, 36), (140, 0, 0))
+GLASS, RUBBER, CHROME, PLASTIC = ((40, 47, 50), (12, 0, 0)), ((20, 20, 21), (190, 0, 0)), ((190, 194, 196), (50, 255, 0)), ((34, 35, 36), (140, 0, 0))
+SEAT = ((20, 23, 25), (12, 0, 0))
 GAP = ((14, 14, 15), (170, 0, 0))
 LAMP, TAIL, AMBER = ((224, 230, 234), (24, 90, 255)), ((140, 10, 12), (40, 0, 128)), ((210, 110, 20), (40, 0, 0))
 
@@ -253,6 +263,12 @@ def draw(c, row, name):
     # Side: windows, doors, handles, sill.
     for window in c['windows']:
         poly([side(*p) for p in window], GLASS, (RUBBER, 0.035))
+        # Seats behind the glass.
+        xs = [p[0] for p in window]
+        for seat in np.arange(max(xs) - 0.62, min(xs) + 0.15, -0.82):
+            floor = np.interp(seat, np.array(c['belt'][::-1])[:, 0], np.array(c['belt'][::-1])[:, 1]) + (0.1 if name != 'van' else 0.14)
+            rounded(*side(seat + 0.1, floor + 0.07), *side(seat - 0.14, floor - 0.02), 0.03, SEAT)
+            rounded(*side(seat + 0.02, floor + 0.2), *side(seat - 0.1, floor + 0.08), 0.03, SEAT)
     belt = np.array(c['belt'][::-1])
     at = lambda z: np.interp(z, belt[:, 0], belt[:, 1])
     line([side(z, at(z) + 0.035) for z in np.linspace(c['windows'][-1][-1][0], c['windows'][0][0][0], 20)], CHROME if name == 'estate' else RUBBER, 0.018)
@@ -294,6 +310,8 @@ def draw(c, row, name):
         (ya, yb) = (c['back'][0][1], c['back'][1][1])
         for view in (lambda x, y: back(x, y), lambda x, y: above(np.interp(y, [yb, ya], [c['back'][1][0], c['back'][0][0]]), x)):
             poly([view(-0.56, ya), view(0.56, ya), view(0.66, yb), view(-0.66, yb)], GLASS, (RUBBER, 0.035))
+            for x in (-0.33, 0.33):
+                rounded(*view(x - 0.13, yb + 0.16), *view(x + 0.13, yb + 0.03), 0.03, SEAT) if view(0, 1)[1] > view(0, 1.1)[1] else None
         line([back(-0.1, yb + 0.01), back(0.34, yb + 0.06)], RUBBER, 0.014)
     else:
         for s in (-1, 1):
@@ -363,8 +381,11 @@ Image.fromarray(np.uint8(a)).resize(small, Image.BOX).save(f'{OUT}/cars.webp', q
 gloss.resize(small, Image.LANCZOS).save(f'{OUT}/cars-gloss.webp', quality=84, method=6)
 
 header, blocks, at = {}, [], 0
-for n, (name, c) in enumerate([*CARS.items(), ('wheel', None)]):
-    out, tri = loft(c, n) if c else wheel()
+order = list(CARS)
+for name in [*CARS, 'wheel', *(f'{k}-far' for k in CARS), 'wheel-far']:
+    near, far = name.removesuffix('-far'), name.endswith('-far')
+    c = CARS.get(near)
+    out, tri = loft(c, order.index(near), far) if c else wheel(far)
     parts = {
         'pos': np.round(np.array([o[0] for o in out]) * 8192).astype('<i2'),
         'nor': np.round(np.array([(*o[1], 0) for o in out]) * 127).astype('i1'),

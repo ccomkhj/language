@@ -1,11 +1,11 @@
 // Cars, vans and bicycles. Bodies come from assets/cars.bin, one draw call for each kind and one for all wheels.
 import {
-  BufferAttribute, BufferGeometry, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, TextureLoader, Vector3,
+  BufferAttribute, BufferGeometry, DataTexture, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, LinearFilter, Matrix4, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, TextureLoader, Vector3,
 } from './vendor/three.js';
 import { groundY } from './map.mjs';
 import { Mesher, ink } from './mesher.js';
 
-const MAX = 40;
+const MAX = 56;
 const TYRE = '#1b1c1d';
 
 function bike() {
@@ -73,6 +73,20 @@ export const KINDS = {
   bike: { top: 8.4, pull: 6, brake: 11, turn: 2.4, radius: 0.45, length: 0.4, seat: 1 },
 };
 
+function under() {
+  const size = 64;
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const edge = Math.min(Math.min(x, size - 1 - x) / 14, Math.min(y, size - 1 - y) / 8, 1);
+      data[(y * size + x) * 4 + 3] = 205 * edge * edge * (3 - 2 * edge);
+    }
+  }
+  const texture = new DataTexture(data, size, size);
+  Object.assign(texture, { magFilter: LinearFilter, minFilter: LinearFilter, needsUpdate: true });
+  return texture;
+}
+
 export class Fleet {
   constructor(scene, look, base) {
     Object.assign(this, { scene, look });
@@ -85,6 +99,10 @@ export class Fleet {
     this.euler = new Euler();
     this.at = new Vector3();
     this.size = new Vector3(1, 1, 1);
+    // Under every car it is dark, whatever the sun does.
+    this.shade = new InstancedMesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: under(), transparent: true, depthWrite: false }), MAX);
+    Object.assign(this.shade, { frustumCulled: false, count: 0 });
+    scene.add(this.shade);
     this.ready = this.load(base);
   }
   instanced(geometry, material, tint = true, count = MAX) {
@@ -131,7 +149,7 @@ export class Fleet {
       light: /* glsl */ `
         {
           float facing = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
-          reflectedLight.indirectSpecular += radiance * (1.0 - made.g) * step(made.r, 0.45) * (0.05 + 0.5 * pow(1.0 - facing, 4.0));
+          reflectedLight.indirectSpecular += radiance * (1.0 - made.g) * step(made.r, 0.45) * ((made.r < 0.1 ? 0.16 : 0.05) + 0.45 * pow(1.0 - facing, 4.0));
         }
       `,
     });
@@ -142,15 +160,17 @@ export class Fleet {
       geometry.setAttribute('normal', new BufferAttribute(block('nor', Int8Array), 4, true));
       geometry.setAttribute('uv', new BufferAttribute(block('uv', Uint16Array), 2, true));
       geometry.setIndex(new BufferAttribute(block('index', Uint16Array), 1));
-      this.meshes[name] = this.instanced(geometry, material, true, name === 'wheel' ? MAX * 4 : MAX);
+      this.meshes[name] = this.instanced(geometry, material, true, name.startsWith('wheel') ? MAX * 4 : MAX);
     }
   }
-  draw(list) {
+  draw(list, eye) {
+    this.shade.count = 0;
     for (const mesh of Object.values(this.meshes)) mesh.count = 0;
-    const wheel = this.meshes.wheel;
     for (const v of list) {
       const kind = v.kind === 'car' && v.estate ? 'estate' : v.kind;
-      const mesh = this.meshes[kind];
+      const level = kind !== 'bike' && Math.hypot(v.x - eye.x, v.z - eye.z) > 32 ? '-far' : '';
+      const mesh = this.meshes[kind + level];
+      const wheel = this.meshes[`wheel${level}`];
       if (!mesh || mesh.count >= MAX) continue;
       const [dx, dz] = [v.x - (v.wasX ?? v.x), v.z - (v.wasZ ?? v.z)];
       const step = dx * Math.sin(v.yaw) + dz * Math.cos(v.yaw);
@@ -164,14 +184,15 @@ export class Fleet {
       const braking = pull < -0.06 || Math.abs(v.speed ?? 0) < 0.05;
       Object.assign(v, { wasX: v.x, wasZ: v.z, wasYaw: v.yaw, wasSpeed: v.speed ?? 0 });
       this.size.setScalar(1);
-      this.turn.setFromEuler(this.euler.set(0, v.yaw, v.kind === 'bike' ? v.lean ?? 0 : 0, 'YXZ'));
-      this.matrix.compose(this.at.set(v.x, v.ground, v.z), this.turn, this.size);
+      this.turn.setFromEuler(this.euler.set(0, v.yaw, v.kind === 'bike' ? v.lean ?? 0 : v.tipped ? -0.08 : 0, 'YXZ'));
+      this.matrix.compose(this.at.set(v.x, v.tipped ? -0.065 : v.ground, v.z), this.turn, this.size);
       if (kind === 'bike') {
         mesh.setMatrixAt(mesh.count, this.matrix);
         mesh.setColorAt(mesh.count, ink(v.colour));
         mesh.count += 1;
         continue;
       }
+      if (!level && this.shade.count < MAX) this.shade.setMatrixAt(this.shade.count++, this.out.makeTranslation(0, 0.018, 0).premultiply(this.matrix).multiply(this.part.makeScale(kind === 'van' ? 2.5 : 2.3, 1, kind === 'van' ? 5.9 : 5.1)));
       const { wheels, radius, track } = this.head[kind];
       this.part.makeRotationFromEuler(this.euler.set(v.dip, 0, v.steer * (v.speed ?? 0) * 0.008, 'XYZ'));
       mesh.setMatrixAt(mesh.count, this.out.multiplyMatrices(this.matrix, this.part));
@@ -190,6 +211,7 @@ export class Fleet {
         }
       }
     }
+    this.shade.instanceMatrix.needsUpdate = true;
     for (const mesh of Object.values(this.meshes)) {
       mesh.visible = mesh.count > 0;
       if (!mesh.count) continue;

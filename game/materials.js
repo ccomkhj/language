@@ -94,13 +94,20 @@ export const glass = (look) =>
             // Shelves: boards, and on each of them goods of every size.
             float board = g.y * 5.0;
             float row = floor(board);
-            float pace = 4.0 + 5.0 * hash21(vec2(row, seed));
+            float pace = 5.0 + 6.0 * hash21(vec2(row, seed));
             vec2 cell = vec2(floor(q.x * pace), row);
             float h = hash21(cell + seed * 31.0);
             float tall = 0.35 + h * 0.5;
             vec3 tone = 0.5 + 0.5 * cos(6.283 * (hash21(cell.yx + 3.0) * 0.55 + seed + vec3(0.0, 0.16, 0.38)));
             tone = mix(vec3(dot(tone, vec3(0.33))), tone, 0.55) * (0.35 + 0.5 * h);
-            float there = step(0.07, fract(board)) * step(0.06, fract(q.x * pace)) * step(fract(board), tall) * step(0.12, h);
+            float gx = fract(q.x * pace), gy = fract(board);
+            // Books and boxes, or bottles and jars with a neck. Each with a label and a rounded look.
+            bool jars = hash21(vec2(row, seed * 9.0)) < 0.45;
+            float wide = jars ? (gy > tall * 0.68 ? 0.16 : 0.34) : 0.44;
+            tone *= 1.15 - pow(abs(gx - 0.5) * 2.0, 2.0) * (jars ? 0.75 : 0.25);
+            float label = step(abs(gx - 0.5), wide * 0.8) * step(tall * 0.24, gy) * step(gy, tall * 0.55) * step(0.35, hash21(cell + 5.0));
+            tone = mix(tone, vec3(0.78, 0.74, 0.64) * (0.6 + 0.4 * step(0.3, fract(gy * 23.0))), label * 0.75);
+            float there = step(0.07, gy) * step(abs(gx - 0.5), wide) * step(gy, tall) * step(0.08, h);
             c = mix(vec3(0.2, 0.14, 0.09) * (0.45 + 0.55 * step(fract(board), 0.07)), tone, there);
           } else {
             if (g.x > 0.3 && g.x < 0.62 && g.y > 0.5 && g.y < 0.74) c = mix(vec3(0.16, 0.1, 0.06), vec3(hash21(vec2(seed, 1.0)), 0.3, hash21(vec2(seed, 2.0))) * 0.6, step(0.34, g.x) * step(g.x, 0.58) * step(0.53, g.y) * step(g.y, 0.71));
@@ -181,9 +188,10 @@ export const water = (look) =>
 export function foliage(look, map) {
   const material = look.dress(new MeshStandardMaterial({ map, alphaTest: 0.4, alphaToCoverage: look.smooth, side: DoubleSide, roughness: 0.75 }), {
     name: 'foliage',
-    vertexPars: 'attribute float sway;',
+    vertexPars: 'attribute float sway, lit;\nvarying float vLit;',
     vertex: /* glsl */ `
       {
+        vLit = lit;
         vec3 root = vec3(0.0);
         #ifdef USE_INSTANCING
           root = instanceMatrix[3].xyz;
@@ -194,9 +202,21 @@ export function foliage(look, map) {
       }
     `,
     normal: '#ifdef DOUBLE_SIDED\n normal *= faceDirection;\n#endif',
+    colour: /* glsl */ `
+      diffuseColor.rgb *= vLit;
+      // Leaves between the camera and the player dissolve.
+      {
+        float near = smoothstep(uFree * 0.9 + 1.0, uFree * 0.9 - 1.0, vViewPosition.z);
+        vec2 off = gl_FragCoord.xy / uView - 0.5;
+        near *= smoothstep(0.62, 0.3, length(off * vec2(1.0, 0.8)));
+        near *= smoothstep(0.9, 1.6, vWorld.y);
+        if (near > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.98 + 0.01) discard;
+      }
+    `,
+    fragmentPars: 'varying float vLit;\nuniform float uFree; uniform vec2 uView;',
     light: /* glsl */ `
       // Sunlight shining through.
-      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.9, 1.0, 0.35) * pow(max(dot(-normalize(vViewPosition), uSunView), 0.0), 3.0) * (1.0 - uDark) * 0.5;
+      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.9, 1.0, 0.35) * pow(max(dot(-normalize(vViewPosition), uSunView), 0.0), 3.0) * (1.0 - uDark) * 0.28 * vLit;
     `,
   });
   return material;
@@ -210,11 +230,12 @@ export const paper = (look, map, glow = 0) =>
 // Many cards of leaves as one geometry. Each: middle, size, cell of the picture, normal.
 export class Cards {
   constructor() {
-    Object.assign(this, { pos: [], nor: [], uv: [], sway: [] });
+    Object.assign(this, { pos: [], nor: [], uv: [], sway: [], lit: [] });
   }
-  add(a, b, c, d, [u0, v0, u1, v1], normal, sway = [1, 1, 1, 1]) {
+  add(a, b, c, d, [u0, v0, u1, v1], normal, sway = [1, 1, 1, 1], lit = () => 1) {
     for (const p of [a, b, c, d]) {
       this.pos.push(...p);
+      this.lit.push(lit(p));
       this.nor.push(...(typeof normal === 'function' ? normal(p) : normal));
     }
     this.uv.push(u0, v0, u1, v0, u1, v1, u0, v1);
@@ -225,6 +246,7 @@ export class Cards {
     geometry.setAttribute('position', new Float32BufferAttribute(this.pos, 3));
     geometry.setAttribute('normal', new Float32BufferAttribute(this.nor, 3));
     geometry.setAttribute('uv', new Float32BufferAttribute(this.uv, 2));
+    geometry.setAttribute('lit', new Float32BufferAttribute(this.lit, 1));
     geometry.setAttribute('sway', new Float32BufferAttribute(this.sway, 1));
     const index = [];
     for (let i = 0; i < this.pos.length / 3; i += 4) index.push(i, i + 1, i + 2, i, i + 2, i + 3);

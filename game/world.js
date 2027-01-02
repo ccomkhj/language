@@ -3,7 +3,7 @@ import {
   BoxGeometry, CanvasTexture, ConeGeometry, CylinderGeometry, DoubleSide, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, AdditiveBlending,
   PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, SRGBColorSpace, Scene, Sprite, SpriteMaterial, Vector3, WebGLRenderer,
 } from './vendor/three.js';
-import { COLS, ROWS, T, PLACES, centre, groundY, isOpen, isRoad, nearestTile, placeAt, tile, tileAt } from './map.mjs';
+import { COLS, ROWS, T, PLACES, centre, groundY, isHouse, isOpen, isRoad, nearestTile, placeAt, tile, tileAt } from './map.mjs';
 import { createInput } from './input.js';
 import { Strollers, Traffic, Walkers } from './life.js';
 import { createLook, darknessAt as darkness, loadSurfaces } from './look.js';
@@ -18,9 +18,9 @@ const ASSETS = new URL('assets/', import.meta.url);
 
 // What the device has to draw. Starts with a guess and gives up detail when the picture stutters.
 const TIERS = {
-  high: { film: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 96, tufts: true, near: 7, sharp: 8, fine: 60 },
-  middle: { film: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 64, tufts: true, near: 4.5, sharp: 4, fine: 40 },
-  low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 40, tufts: false, near: 3, sharp: 2, fine: 26 },
+  high: { film: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 190, tufts: true, near: 7, sharp: 8, fine: 60, cars: 20, walkers: 64 },
+  middle: { film: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 130, tufts: true, near: 4.5, sharp: 4, fine: 40, cars: 16, walkers: 50 },
+  low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 90, tufts: false, near: 3, sharp: 2, fine: 26, cars: 12, walkers: 36 },
 };
 function guessTier() {
   const asked = new URLSearchParams(location.search).get('graphics');
@@ -70,8 +70,8 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     const others = [...WOMEN.flatMap((id, i) => [id, MEN[i]]), ...Object.values(cast.people).map((person) => person.look.avatar)];
     for (const id of new Set(others)) await library.load(id).catch(() => {});
   })();
-  const traffic = new Traffic(13);
-  const walkers = new Walkers(38);
+  const traffic = new Traffic(tier.cars);
+  const walkers = new Walkers(tier.walkers);
   const input = createInput(stage);
 
   /* ---------- Player ---------- */
@@ -117,8 +117,22 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     }
     return found;
   };
+  // How far a circle has to move to get out of a car or bike, or nothing.
+  function outOf(v, x, z, radius) {
+    const [wide, long] = v.kind === 'bike' ? [0.22, 0.8] : v.kind === 'van' ? [0.95, 2.45] : [0.88, 2.15];
+    const [s, c] = [Math.sin(v.yaw), Math.cos(v.yaw)];
+    const [dx, dz] = [x - v.x, z - v.z];
+    const [across, along] = [dx * c - dz * s, dx * s + dz * c];
+    let [a, b] = [across - Math.max(-wide, Math.min(wide, across)), along - Math.max(-long, Math.min(long, along))];
+    const d = Math.hypot(a, b);
+    if (d >= radius) return null;
+    if (d > 0.001) [a, b] = [(a / d) * (radius - d), (b / d) * (radius - d)];
+    else if (wide - Math.abs(across) < long - Math.abs(along)) [a, b] = [Math.sign(across || 1) * (wide - Math.abs(across) + radius), 0];
+    else [a, b] = [0, Math.sign(along) * (long - Math.abs(along) + radius)];
+    return [a * c + b * s, b * c - a * s];
+  }
   // Moves a circle out of everything it touches. Returns how hard it was pushed.
-  function collide(body, radius) {
+  function collide(body, radius, thin = true) {
     let pushed = 0;
     const { boxes, posts } = around(body.x, body.z);
     for (let round = 0; round < 2; round++) {
@@ -142,7 +156,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
       for (const [x, z, r] of posts) {
         const [dx, dz] = [body.x - x, body.z - z];
         const d = Math.hypot(dx, dz);
-        if (d >= radius + r || d < 1e-6) continue;
+        if (d >= radius + r || d < 1e-6 || (!thin && r < 0.2)) continue;
         body.x += (dx / d) * (radius + r - d);
         body.z += (dz / d) * (radius + r - d);
         pushed = Math.max(pushed, radius + r - d);
@@ -170,11 +184,40 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
   /* ---------- Vehicles ---------- */
 
   const parked = PARKED.map(([kind, x, z, angle, colour]) => ({ kind, x: x * T, z: z * T, yaw: angle, colour, speed: 0, parked: true, estate: (x * 10) % 2 > 1 }));
+  const places = [...Object.keys(PLACES).map(placeAt), ...spots];
+  // Cars half on the pavement, on one side of a street, where houses stand.
+  const kerb = (c, r) => {
+    const roads = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([a, b]) => isRoad(tile(c + a, r + b)));
+    if (tile(c, r) !== '+' || roads.filter(Boolean).length !== 2 || roads[0] !== roads[2]) return;
+    const pick = (c * 31 + r * 17) % 10;
+    if (pick > 6) return;
+    const first = (roads[0] ? c : r) % 4 < 2 ? 1 : -1;
+    const side = [first, -first].find((s) => isHouse(roads[0] ? tile(c + s, r) : tile(c, r + s)));
+    if (!side) return;
+    const [x, z] = centre(c, r);
+    const at = roads[0] ? [x + side * 3.85, z - 2.2 + (pick % 3) * 0.5] : [x - 2.2 + (pick % 3) * 0.5, z + side * 3.85];
+    const clear = [-1.5, 0, 1.5].every((d) => !blocked(at[0] + (roads[0] ? 0 : d), at[1] + (roads[0] ? d : 0), 0.9));
+    if (!clear || places.some((p) => Math.hypot(p.x - at[0], p.z - at[1]) < 6) || parked.some((v) => Math.hypot(v.x - at[0], v.z - at[1]) < 5)) return;
+    const ahead = roads[0] ? (side > 0 ? Math.PI : 0) : side > 0 ? Math.PI / 2 : -Math.PI / 2;
+    parked.push({ kind: pick === 6 ? 'van' : 'car', x: at[0], z: at[1], yaw: ahead + (pick - 3) * 0.01, colour: paints[(c * 5 + r * 3) % paints.length], speed: 0, parked: true, estate: pick % 2 === 1, tipped: true });
+  };
+  // Cars along both banks, one to a tile, clear of the ways through.
+  const paints = ['#b9bdbe', '#16191b', '#5d1a16', '#22355e', '#dfe2e3', '#4f5a60', '#2f4a3c', '#8c9499', '#7a6a4a'];
+  for (let r = 2; r < ROWS - 2; r++) for (let c = 2; c < COLS - 2; c++) kerb(c, r);
+  for (let c = 2; c < COLS - 2; c++) {
+    for (const [r, off] of [[15, -4.3], [19, 4.3]]) {
+      const pick = (c * 7 + r * 3) % 11;
+      if (tile(c, r) !== '.' || pick > 7) continue;
+      const [x, z] = [(c + 0.5) * T + 3.5, (r + 0.5) * T + off];
+      if (blocked(x - 1.3, z, 1.1) || blocked(x + 1.3, z, 1.1) || parked.some((v) => Math.hypot(v.x - x, v.z - z) < 5)) continue;
+      parked.push({ kind: pick === 5 ? 'van' : 'car', x, z, yaw: (pick % 2 ? 1 : -1) * 1.571 + (pick - 3) * 0.008, colour: paints[(c + r) % paints.length], speed: 0, parked: true, estate: pick % 3 === 1 });
+    }
+  }
   const toggleDistance = (v) => Math.hypot(v.x - player.x, v.z - player.z) - KINDS[v.kind].length;
   function mount(vehicle) {
     player.vehicle = vehicle;
     vehicle.mine = true;
-    vehicle.parked = false;
+    vehicle.parked = vehicle.tipped = false;
     vehicle.speed = 0;
     Object.assign(player, { x: vehicle.x, z: vehicle.z, yaw: vehicle.yaw, speed: 0 });
     play.pick();
@@ -354,13 +397,9 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     player.z += Math.cos(player.yaw) * player.speed * dt;
     collide(player, 0.4);
     for (const v of [...traffic.cars, ...parked]) {
-      const reach = v.kind === 'bike' ? 0.7 : 1.45;
-      const [dx, dz] = [player.x - v.x, player.z - v.z];
-      const d = Math.hypot(dx, dz);
-      if (d < reach && d > 0.01) {
-        player.x += (dx / d) * (reach - d);
-        player.z += (dz / d) * (reach - d);
-      }
+      if (Math.abs(v.x - player.x) > 4 || Math.abs(v.z - player.z) > 4) continue;
+      const out = outOf(v, player.x, player.z, 0.34);
+      if (out) Object.assign(player, { x: player.x + out[0], z: player.z + out[1] });
     }
     if (force > 0.12) for (const body of [...named, ...strollers.people]) {
       const d = Math.hypot(player.x - body.x, player.z - body.z);
@@ -378,7 +417,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
   }
 
   // Stuck in a corner with the throttle open: rolls back a little, turning towards the nearest open road.
-  const wedge = { x: 0, z: 0, time: 0, back: 0 };
+  const wedge = { x: 0, z: 0, time: 0, back: 0, free: 0 };
   function unwedge(dt, v, gas) {
     if (wedge.back > 0) {
       wedge.back -= dt;
@@ -391,7 +430,12 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     wedge.time += dt;
     if (wedge.time < 1) return false;
     const moved = Math.hypot(v.x - wedge.x, v.z - wedge.z);
-    if (gas > 0.3 && moved < 0.6) wedge.back = 0.9;
+    if (gas > 0.3 && moved < 0.6) {
+      wedge.back = 0.9;
+      // Wedged between parked cars or bollards: for a while they let the player through.
+      wedge.free = time + 4;
+      for (const other of parked) if (Math.hypot(other.x - v.x, other.z - v.z) < 6) other.soft = time + 4;
+    }
     Object.assign(wedge, { x: v.x, z: v.z, time: 0 });
     return wedge.back > 0;
   }
@@ -416,25 +460,29 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     for (const s of v.kind === 'bike' ? [0] : [1, -1]) {
       const probe = { x: v.x + Math.sin(v.yaw) * kind.length * s, z: v.z + Math.cos(v.yaw) * kind.length * s };
       const before = { ...probe };
-      hit = Math.max(hit, collide(probe, kind.radius));
+      hit = Math.max(hit, collide(probe, kind.radius, time > wedge.free));
       v.x += probe.x - before.x;
       v.z += probe.z - before.z;
     }
     for (const other of [...traffic.cars, ...parked]) {
-      if (other === v || Math.abs(other.x - v.x) > 5) continue;
-      const reach = (other.kind === 'bike' ? 0.5 : 1.3) + kind.radius;
-      const [dx, dz] = [v.x - other.x, v.z - other.z];
-      const d = Math.hypot(dx, dz);
-      if (d >= reach || d < 0.01) continue;
-      v.x += (dx / d) * (reach - d);
-      v.z += (dz / d) * (reach - d);
-      if (Math.abs(v.speed) > 3) hit = Math.max(hit, 0.2);
-      // Whoever is pushed makes room.
-      if (other.aside !== undefined) Object.assign(other, { shoved: 2.5, shovedTo: dx * Math.cos(other.yaw) - dz * Math.sin(other.yaw) > 0 ? 3 : -3 });
-      if (other.kind === 'bike' || parked.includes(other)) {
-        other.x -= (dx / d) * 0.15;
-        other.z -= (dz / d) * 0.15;
-        collide(other, KINDS[other.kind].radius);
+      if (other === v || Math.abs(other.x - v.x) > 7 || Math.abs(other.z - v.z) > 7) continue;
+      if ((other.soft ?? 0) > time) continue;
+      let out = null;
+      for (const s of v.kind === 'bike' ? [0] : [1, -1]) {
+        const [fx, fz] = [Math.sin(v.yaw) * kind.length * s, Math.cos(v.yaw) * kind.length * s];
+        out = outOf(other, v.x + fx, v.z + fz, kind.radius * 0.88);
+        if (!out) continue;
+        v.x += out[0];
+        v.z += out[1];
+        if (Math.abs(v.speed) > 3) hit = Math.max(hit, Math.min(0.2, Math.hypot(...out) * 1.6));
+        // Whoever is pushed makes room.
+        if (other.aside !== undefined) Object.assign(other, { shoved: 2.5, shovedTo: (v.x - other.x) * Math.cos(other.yaw) - (v.z - other.z) * Math.sin(other.yaw) > 0 ? 3 : -3 });
+        else {
+          other.tipped = false;
+          other.x -= out[0] * 0.6;
+          other.z -= out[1] * 0.6;
+          collide(other, KINDS[other.kind].radius * 0.9);
+        }
       }
     }
     bumpRest -= dt;
@@ -472,7 +520,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
       const [dx, dz] = [player.x - who.x, player.z - who.z];
       const d = Math.hypot(dx, dz) || 1;
       const [nx, nz] = [dx / d, dz / d];
-      wishEye.set(who.x + nx * (portrait ? 1.75 : 1.9) + nz * 0.6, 1.66, who.z + nz * (portrait ? 1.75 : 1.9) - nx * 0.6);
+      wishEye.set(who.x + nx * (portrait ? 1.75 : 1.9) + nz * 0.42, 1.66, who.z + nz * (portrait ? 1.75 : 1.9) - nx * 0.42);
       wishFocus.set(who.x, portrait ? 1.46 : 1.5, who.z);
       pace = 6;
     } else {
@@ -621,6 +669,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     town.update(dt, darkness(hour), camera.position);
     aim(dt);
 
+    look.shared.uFree.value = running && !partner ? camera.position.distanceTo(focus) : 0;
     look.update(dt, hour, at.set(running ? player.x + Math.sin(yaw) * tier.shadowReach * 0.55 : 13.5 * T, 0, running ? player.z + Math.cos(yaw) * tier.shadowReach * 0.55 : 11 * T));
 
     crowd.begin();
@@ -656,7 +705,12 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     }
     for (; shown < wants.length; shown++) wants[shown].visible = false;
     crowd.end();
-    fleet.draw([...traffic.cars, ...parked]);
+    camera.getWorldDirection(at);
+    fleet.draw([...traffic.cars, ...parked].filter((v) => {
+      const [dx, dz] = [v.x - camera.position.x, v.z - camera.position.z];
+      const d = Math.hypot(dx, dz);
+      return v === player.vehicle || (d < 150 && (d < 16 || dx * at.x + dz * at.z > d * 0.45));
+    }), camera.position);
     beams.visible = Boolean(player.vehicle) && darkness(hour) > 0.1;
     if (beams.visible) {
       const reach = player.vehicle.kind === 'bike' ? 5 : 8.5;

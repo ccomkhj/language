@@ -251,7 +251,7 @@ export function buildHouse(h, kind, [x, z], { open, signed, seed, neighbours }) 
       continue;
     }
     const style = Math.floor(random() * 3);
-    const shop = signed.has(side) || random() < (kind === 'A' ? 0.42 : 0.3);
+    const shop = signed.has(side) || random() < (kind === 'A' ? 0.62 : 0.5);
     const ground = new Wall(h, side, rects[0], random);
     const columns = Math.floor((ground.width - 0.8) / gap);
     const start = (ground.width - (columns - 1) * gap) / 2;
@@ -335,7 +335,15 @@ export function buildHouse(h, kind, [x, z], { open, signed, seed, neighbours }) 
       } else if (level && style < 2) {
         const loggia = openings.filter((_, i) => i % 2 === (style ? 1 : 0));
         for (const [a, b, c] of loggia) w.balcony(a - 0.15, c + 0.15, b - 0.5, 1.2, style === 1);
-      } else if (kind === 'M' && level) w.slab(0, v0 - 0.12, w.width, v0 + 0.12, 0, 0.1, 'trim', 'FTB');
+      } else if (kind === 'M' && level) {
+        w.slab(0, v0 - 0.12, w.width, v0 + 0.12, 0, 0.1, 'trim', 'FTB');
+        // Coloured panels between the windows, or under them.
+        openings.forEach(([a, b, c, d], i) => {
+          const next = openings[i + 1]?.[0];
+          if (style === 0 && next) w.slab(c, b, next, d, 0, 0.03, 'door', 'F');
+          if (style === 1) w.slab(a, v0 + 0.16, c, b - 0.04, 0, 0.04, 'door', 'FTLR');
+        });
+      }
     }
 
     const wall = new Wall(h, side, rects[0], random);
