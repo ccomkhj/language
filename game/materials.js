@@ -185,16 +185,19 @@ export const water = (look) =>
   });
 
 // Leaves, grass and flowers from one picture with holes. They move in the wind.
-export function foliage(look, map) {
+// With "reach" it is a lawn: short at that distance from the player, so nobody sees where it ends.
+export function foliage(look, map, reach = 0) {
   const material = look.dress(new MeshStandardMaterial({ map, alphaTest: 0.4, alphaToCoverage: look.smooth, side: DoubleSide, roughness: 0.75 }), {
-    name: 'foliage',
-    vertexPars: 'attribute float sway, lit;\nvarying float vLit;',
+    name: reach ? 'lawn' : 'foliage',
+    uniforms: { uReach: { value: reach } },
+    vertexPars: 'attribute float sway, lit;\nvarying float vLit;\nuniform float uReach;\nuniform vec2 uMiddle;',
     vertex: /* glsl */ `
       {
         vLit = lit;
         vec3 root = vec3(0.0);
         #ifdef USE_INSTANCING
           root = instanceMatrix[3].xyz;
+          if (uReach > 0.0) transformed *= smoothstep(uReach, uReach * 0.55, distance(root.xz, uMiddle));
         #endif
         float gust = sin(uTime * 1.3 + root.x * 0.3 + root.z * 0.2 + position.x) + 0.5 * sin(uTime * 2.9 + position.y * 2.0 + root.z);
         transformed.x += gust * 0.045 * sway;
@@ -216,7 +219,7 @@ export function foliage(look, map) {
     fragmentPars: 'varying float vLit;\nuniform float uFree; uniform vec2 uView;',
     light: /* glsl */ `
       // Sunlight shining through.
-      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.9, 1.0, 0.35) * pow(max(dot(-normalize(vViewPosition), uSunView), 0.0), 3.0) * (1.0 - uDark) * 0.28 * vLit;
+      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.9, 1.0, 0.35) * pow(max(dot(-normalize(vViewPosition), uSunView), 0.0), 3.0) * (1.0 - uDark) * 0.22 * vLit;
     `,
   });
   return material;

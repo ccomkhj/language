@@ -127,7 +127,7 @@ def loft(c, row, far=False):
             for j in range(m - 1):
                 q = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
                 f = sum(N[a] for a in q) / 4
-                where = 'front' if f[2] > 0.66 else 'back' if f[2] < -0.62 else 'side' if j < 8 else 'top'
+                where = 'front' if f[2] > 0.66 else 'back' if f[2] < -0.62 else 'side' if j < len(T) + 1 else 'top'
                 ids = [vertex(P[a] * flip, N[a] * flip, where, (a, s)) for a in q]
                 order = [ids[0], ids[3], ids[2], ids[0], ids[2], ids[1]] if s < 0 else [ids[0], ids[1], ids[2], ids[0], ids[2], ids[3]]
                 a, b, c2 = (out[o][0] for o in order[:3])
@@ -342,9 +342,29 @@ def draw(c, row, name):
         rounded(*view(-0.26, y + 0.055), *view(-0.215, y - 0.055), 0.01, ((20, 50, 150), (110, 0, 0)))
         px, py = view(0.02, y)
         dc.text((px * K * SS, py * K * SS), {'car': 'LN  A 417', 'estate': 'LN  HK 82', 'van': 'LN  D 1905'}[name], fill=(20, 20, 22, 255), font=font, anchor='mm')
-    # Back: lamps, bumper.
-    poly([back(-half * 1.1, 0.1), back(half * 1.1, 0.1), back(half * 1.1, 0.33), back(-half * 1.1, 0.33)], PLASTIC)
-    line([back(-half, 0.42), back(half, 0.42)], GAP, 0.01)
+    # Back: lamps, bumper, lid, handle, reflectors, exhaust.
+    low = 0.38 if name != 'van' else 0.5
+    poly([back(-half * 1.1, 0.1), back(half * 1.1, 0.1), back(half * 1.1, low), back(-half * 1.1, low)], PLASTIC)
+    line([back(-half, low + 0.005), back(half, low + 0.005)], GAP, 0.012)
+    for s in (-1, 1):
+        rounded(*back(s * 0.62 - 0.1, 0.345), *back(s * 0.62 + 0.1, 0.305), 0.01, TAIL)
+    if name != 'van':
+        line([back(-0.66, 0.6), back(0.66, 0.6)], GAP, 0.012)
+        rounded(*back(-0.3, 0.665), *back(0.3, 0.635), 0.01, CHROME)
+        rounded(*back(-0.13, c['back'][0][1] + 0.035), *back(0.13, c['back'][0][1] + 0.012), 0.005, TAIL)
+        for x in (0.42, 0.5):
+            bx, by = back(-x, 0.25)
+            a = [v * K * SS for v in (bx - 0.03, by - 0.03, bx + 0.03, by + 0.03)]
+            dc.ellipse(a, fill=(8, 8, 8, 255), outline=(*CHROME[0], 255), width=3 * SS)
+    else:
+        for s in (-1, 1):
+            # Hinges, and the edge of a pressed panel.
+            for y in (0.72, 1.16, 1.88):
+                rounded(*back(s * 0.86 - 0.035, y + 0.035), *back(s * 0.86 + 0.035, y - 0.035), 0.01, PLASTIC)
+            line([back(s * 0.15, 1.22), back(s * 0.68, 1.22), back(s * 0.68, 0.74), back(s * 0.15, 0.74), back(s * 0.15, 1.22)], ((30, 30, 32), (120, 0, 0)), 0.008)
+        line([back(-half, 0.66), back(half, 0.66)], GAP, 0.01)
+        rounded(*back(0.04, 1.12), *back(0.1, 0.9), 0.015, PLASTIC)
+        rounded(*back(-0.14, 2.03), *back(0.14, 2.005), 0.005, TAIL)
     for s in (-1, 1):
         x = 0.52 if name != 'van' else 0.74
         poly([back(s * x, t0), back(s * x, t1 - 0.02), back(s * half * 1.05, t1), back(s * half * 1.05, t0)], TAIL, (GAP, 0.01))

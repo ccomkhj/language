@@ -151,6 +151,7 @@ export class Wall {
     for (let u = u0; u <= u1 + 0.01; u += gap) this.slab(u - 0.012, v0 + 0.1, u + 0.012, v1 - 0.05, o - 0.012, o + 0.012, colour, 'FL');
   }
   balcony(u0, u1, v, out = 1.15, solid = false) {
+    this.house.mesher.matters = true;
     this.slab(u0, v - 0.18, u1, v, 0, out, 'sill');
     if (solid) this.slab(u0, v, u1, v + 0.95, out - 0.08, out, 'wall2', 'FTB');
     else this.railing(u0 + 0.03, u1 - 0.03, v, v + 1, out - 0.05);
@@ -161,6 +162,7 @@ export class Wall {
         for (let o = 0.15; o < out - 0.1; o += 0.16) this.slab(u - 0.012, v, u + 0.012, v + 0.95, o - 0.012, o + 0.012, 'iron', 'FLR');
       }
     }
+    this.house.mesher.matters = false;
   }
   flowerbox(u0, u1, v) {
     this.slab(u0, v, u1, v + 0.2, 0.06, 0.28, 'door', 'FBLR');

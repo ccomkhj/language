@@ -1,7 +1,7 @@
 import { BufferAttribute, BufferGeometry, CanvasTexture, DataTexture, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, MeshBasicMaterial, SRGBColorSpace } from './vendor/three.js';
 import { House, PANE, Wall, buildHouse, chimney, gutter, onWall, ridge, rows, widthOf } from './houses.js';
 import { LAYER } from './look.js';
-import { COLS, CURB, DIRS, PLACES, ROWS, STEP, T, centre, isHouse, isRoad, placeAt, tile } from './map.mjs';
+import { COLS, CURB, DIRS, PLACES, ROWS, STEP, T, centre, isHouse, isRoad, placeAt, tile, tileAt } from './map.mjs';
 import { glass, paper, water } from './materials.js';
 import { Mesher, Panes, ink, mixed, seeded } from './mesher.js';
 import { plant } from './plants.js';
@@ -156,6 +156,11 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
           const e = 6;
           const low = QUAY - 0.4;
           const wall = (a, b) => m.face([[...a.slice(0, 1), low, a[1]], [b[0], low, b[1]], [b[0], 0, b[1]], [a[0], 0, a[1]]], '#bdb3a3', [0.45, 0.45, 1, 1]);
+          // Coping stones along the edge.
+          const box = dr ? [x - e, z + dr * e - 0.2, x + e, z + dr * e + 0.2] : [x + dc * e - 0.2, z - e, x + dc * e + 0.2, z + e];
+          m.use(LAYER.granite, 0.5);
+          m.box(box[0], -0.16, box[1], box[2], 0.07, box[3], '#d9d4c8');
+          m.use(LAYER.stone, 0.5);
           if (dr < 0) wall([x - e, z - e], [x + e, z - e]);
           if (dr > 0) wall([x + e, z + e], [x - e, z + e]);
           if (dc < 0) wall([x - e, z + e], [x - e, z - e]);
@@ -631,9 +636,10 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
   const planter = (x, z) => {
     const m = chunkAt(x, z);
     m.use(LAYER.plain, 0.8);
-    m.lathe(x, z, [[0.42, 0], [0.5, 0.06], [0.62, 0.5], [0.72, 0.55], [0.72, 0.64], [0.6, 0.64], [0.55, 0.5]], '#8f6a52', 16);
+    m.lathe(x, z, [[0.58, 0.46], [0.69, 0.5], [0.71, 0.53], [0.71, 0.6], [0.69, 0.63], [0.6, 0.63], [0.55, 0.5]], '#8f6a52', 16);
+    m.lathe(x, z, [[0.56, 0.1], [0.575, 0.1], [0.59, 0.15], [0.575, 0.15]], '#4c4a47', 16);
     m.use(LAYER.bark, 0.5);
-    m.cylinder(x, z, 0, 0.54, 0.6, 0.6, '#8a7560', 12);
+    m.cylinder(x, z, 0, 0.54, 0.5, 0.63, '#8a7560', 16);
     const a = random();
     for (let n = 0; n < 7; n++) flowerSpots.push({ x: x + Math.sin(n * 2.4) * 0.09 * n ** 0.9, z: z + Math.cos(n * 2.4) * 0.09 * n ** 0.9, y: 0.5, s: 0.85 + random() * 0.4, a: n + a });
     posts.push([x, z, 0.8]);
@@ -845,7 +851,8 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
     scene.add(mesh);
     return mesh;
   };
-  plant({ scene, look, base, trees, hedges, tufts, flowers: flowerSpots, blooms, tier });
+  const meadow = (x, z) => tileAt(x, z) === 'g' && !hedges.some((h) => Math.abs(h.x - x) < 0.7 && Math.abs(h.z - z) < 0.7);
+  const { lawn } = plant({ scene, look, base, trees, hedges, tufts, flowers: flowerSpots, blooms, tier, meadow });
 
   const lamp = new Mesher().use(LAYER.plain, 0.42, 0.55);
   lamp.lathe(0, 0, [[0.2, 0], [0.2, 0.12], [0.13, 0.2], [0.11, 0.7], [0.14, 0.76], [0.07, 0.86], [0.05, 3.1], [0.08, 3.16], [0.045, 3.22], [0.04, 3.5], [0.14, 3.62]], IRON, 10);
@@ -945,7 +952,9 @@ export function buildTown({ scene, spots, signs, look, base, tier }) {
       for (const house of mine) waves.push({ house, stage, in: 0.3 + Math.hypot(house.x - from.x, house.z - from.z) / 28 });
       return undefined;
     },
-    update(dt, darkness, eye) {
+    update(dt, darkness, eye, middle) {
+      look.shared.uMiddle.value.set(middle.x, middle.z);
+      lawn?.(middle);
       for (const chunk of chunks.values()) {
         const { min, max } = chunk.box;
         const far = Math.hypot(Math.max(min.x - eye.x, 0, eye.x - max.x), Math.max(min.z - eye.z, 0, eye.z - max.z));

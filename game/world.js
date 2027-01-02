@@ -18,9 +18,9 @@ const ASSETS = new URL('assets/', import.meta.url);
 
 // What the device has to draw. Starts with a guess and gives up detail when the picture stutters.
 const TIERS = {
-  high: { film: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 190, tufts: true, near: 7, sharp: 8, fine: 60, cars: 20, walkers: 64 },
-  middle: { film: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 130, tufts: true, near: 4.5, sharp: 4, fine: 40, cars: 16, walkers: 50 },
-  low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 90, tufts: false, near: 3, sharp: 2, fine: 26, cars: 12, walkers: 36 },
+  high: { film: true, samples: 4, sharpness: 1.75, shadows: true, shadowSize: 2048, shadowReach: 42, leaves: 270, tufts: true, lawn: 4200, near: 7, sharp: 8, fine: 60, cars: 20, walkers: 64 },
+  middle: { film: true, samples: 4, sharpness: 1.4, shadows: true, shadowSize: 1536, shadowReach: 34, leaves: 200, tufts: true, lawn: 2600, near: 4.5, sharp: 4, fine: 40, cars: 16, walkers: 50 },
+  low: { film: false, samples: 0, sharpness: 1.25, shadows: true, shadowSize: 1024, shadowReach: 28, leaves: 120, tufts: false, near: 3, sharp: 2, fine: 26, cars: 12, walkers: 36 },
 };
 function guessTier() {
   const asked = new URLSearchParams(location.search).get('graphics');
@@ -511,10 +511,9 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     let pace = 9;
     if (!running) {
       tour += dt * (reduced ? 0 : 0.05);
-      // The title: a slow turn over the market square.
-      const [x, z] = [13.5 * T, 10.8 * T];
-      wishFocus.set(x, 5, z);
-      wishEye.set(x + Math.sin(tour + 0.5) * 62, 27, z + Math.cos(tour + 0.5) * 62);
+      // The title: a slow swing across the market square, at the height of a raised arm.
+      wishFocus.set(13.5 * T, 8.5, 9.9 * T);
+      wishEye.set(13.5 * T + Math.sin(tour + 0.6) * 24, 3.6, 13.55 * T);
     } else if (partner) {
       const who = onCamera ?? partner;
       const [dx, dz] = [player.x - who.x, player.z - who.z];
@@ -559,7 +558,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     camera.position.copy(eye);
     camera.lookAt(focus);
     const side = !portrait && height3 < 496; // The sheet is on the right, not below.
-    const covered = running ? (!talking ? 0 : side ? sheet.wide : sheet.high) : portrait ? 0.24 : side ? -0.2 : 0.12;
+    const covered = running ? (!talking ? 0 : side ? sheet.wide : sheet.high) : portrait ? 0.24 : side ? -0.2 : 0.2;
     shift += (covered - shift) * Math.min(1, dt * 7);
     if (Math.abs(shift) > 0.002) camera.setViewOffset(width, height3, side ? shift * width : 0, side ? 0 : shift * height3, width, height3);
     else if (camera.view) camera.clearViewOffset();
@@ -666,7 +665,7 @@ export function createWorld({ stage, spots, cast, reduced, saved, assets }) {
     walkers.update(dt, player, view, player.vehicle ? [...traffic.cars, player.vehicle] : traffic.cars, (body) => world.onBark(body, 'danger'));
 
     for (const tick of [...ticks]) tick(dt);
-    town.update(dt, darkness(hour), camera.position);
+    town.update(dt, darkness(hour), camera.position, running ? { x: player.x + Math.sin(yaw) * 5, z: player.z + Math.cos(yaw) * 5 } : camera.position);
     aim(dt);
 
     look.shared.uFree.value = running && !partner ? camera.position.distanceTo(focus) : 0;

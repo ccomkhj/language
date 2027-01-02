@@ -16,6 +16,8 @@ export class Mesher {
     this.col = [];
     this.srf = [];
     this.idx = [];
+    this.keep = new Set();
+    this.matters = false; // Small, but missed at a distance, like railings.
     this.use(16);
   }
   get count() {
@@ -29,7 +31,7 @@ export class Mesher {
     return this;
   }
   // "shade" darkens corners: one number, or one for each point. "normals" makes round things round.
-  face(points, colour, shade = 1, normals = null) {
+  face(points, colour, shade = 1, normals = null, around = null) {
     const c = typeof colour === 'string' ? ink(colour) : colour;
     const [a, b, d] = [points[0], points[1], points[points.length - 1]];
     const [ux, uy, uz, vx, vy, vz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2], d[0] - a[0], d[1] - a[1], d[2] - a[2]];
@@ -47,8 +49,9 @@ export class Mesher {
       if (normals) this.nor.push(normals[i][0] * 127, normals[i][1] * 127, normals[i][2] * 127, 0);
       else this.nor.push(nx * 127, ny * 127, nz * 127, 0);
       this.col.push(r, g, e, 255);
-      this.srf.push(this.layer, this.rough, this.metal, (typeof shade === 'number' ? shade : shade[i]) * 255);
+      this.srf.push(this.layer + (around ? around[i] * 32 : 0), this.rough, this.metal, (typeof shade === 'number' ? shade : shade[i]) * 255);
     }
+    if (this.matters) for (let i = 2; i < points.length; i++) this.keep.add(this.idx.length / 3 + i - 2);
     for (let i = 2; i < points.length; i++) this.idx.push(start, start + i - 1, start + i);
   }
   // Counter-clockwise seen from outside. "sides" leaves out faces nobody can see.
@@ -67,7 +70,7 @@ export class Mesher {
     const [low, high] = [ring(r0, y0), ring(r1, y1)];
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n;
-      this.face(r1 < 0.001 ? [low[i], low[j], high[i]] : [low[i], low[j], high[j], high[i]], colour);
+      this.face(r1 < 0.001 ? [low[i], low[j], high[i]] : r0 < 0.001 ? [low[i], high[j], high[i]] : [low[i], low[j], high[j], high[i]], colour);
     }
     if (cap && r1 > 0.001) this.face(high, colour);
   }
@@ -106,7 +109,7 @@ export class Mesher {
       };
       const [o, p] = [out(k), out(k + 1)];
       const at = (c, d, q) => [c[0] + d[0] * q, c[1] + d[1] * q, c[2] + d[2] * q];
-      this.face([at(a, o, r), at(a, p, r), at(b, p, r2), at(b, o, r2)], colour, 1, [o, p, p, o]);
+      this.face([at(a, o, r), at(a, p, r), at(b, p, r2), at(b, o, r2)], colour, 1, [o, p, p, o], k < 7 ? [k, k + 1, k + 1, k] : null);
     }
   }
   // A tyre or a rim: a round tube bent into a circle that stands like a wheel.
@@ -140,6 +143,7 @@ export class Mesher {
       const [a, b, c] = [idx[t * 3] * 3, idx[t * 3 + 1] * 3, idx[t * 3 + 2] * 3];
       const [ux, uy, uz, vx, vy, vz] = [pos[b] - pos[a], pos[b + 1] - pos[a + 1], pos[b + 2] - pos[a + 2], pos[c] - pos[a], pos[c + 1] - pos[a + 1], pos[c + 2] - pos[a + 2]];
       area[t] = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
+      if (this.keep.has(t)) area[t] = Math.max(area[t], 0.2);
     }
     const order = Uint32Array.from({ length: count }, (_, i) => i).sort((a, b) => area[b] - area[a]);
     const index = new Uint32Array(idx.length);
@@ -172,6 +176,7 @@ export class Mesher {
   // The lists are only needed while building.
   forget() {
     this.pos = this.nor = this.col = this.srf = this.idx = [];
+    this.keep = new Set();
   }
 }
 

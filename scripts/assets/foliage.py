@@ -19,10 +19,10 @@ def leaf(d, x, y, angle, length, width, colour):
     edge = [(t / 10, math.sin(math.pi * (t / 10) ** 0.8)) for t in range(11)]
     upper = [at(u * length, v * width) for u, v in edge]
     lower = [at(u * length, -v * width) for u, v in edge]
-    lighter = tuple(min(255, int(c * 1.18)) for c in colour)
+    lighter = tuple(min(255, int(c * 1.12)) for c in colour)
     d.polygon(upper + [at(length, 0), at(0, 0)], fill=(*colour, 255))
     d.polygon(lower + [at(length, 0), at(0, 0)], fill=(*lighter, 255))
-    d.line([at(0, 0), at(length, 0)], fill=(*[min(255, int(c * 1.4)) for c in colour], 255), width=S)
+    d.line([at(0, 0), at(length, 0)], fill=(*[min(255, int(c * 1.2)) for c in colour], 255), width=S)
 
 
 def green(light):
@@ -34,13 +34,18 @@ def twig(size):
     image = Image.new('RGBA', (size * S, size * S), (58, 78, 30, 0))
     d = ImageDraw.Draw(image)
     m = size * S / 2
+    fine = 0.62 if size > 300 else 0.85
+    # Twigs in all directions, each with its own small cloud of leaves.
+    ends = [(m + math.cos(a) * q * m, m + math.sin(a) * q * m, random.uniform(0.15, 0.24) * m) for a, q in ((i * 2.4, 0.16 + 0.58 * math.sqrt(i / 30)) for i in range(30))]
+    for x, y, _ in ends:
+        d.line([(m, m), (x, y)], fill=(70, 58, 38, 255), width=int(size * S * 0.006))
     for layer in range(5):
-        for _ in range(70):
-            a, r = random.random() * 2 * math.pi, math.sqrt(random.random()) * m * 0.84
-            r *= 0.75 + 0.25 * math.sin(a * 5 + 1)
-            x, y = m + math.cos(a) * r, m + math.sin(a) * r
-            out = a + random.uniform(-1, 1)
-            leaf(d, x, y, out, size * S * random.uniform(0.075, 0.12), size * S * random.uniform(0.02, 0.032), green(layer / 4 * 0.8 + random.random() * 0.25 - (y - m) / m * 0.15))
+        for x0, y0, wide in ends:
+            for _ in range(8 if size > 300 else 5):
+                a, r = random.random() * 2 * math.pi, math.sqrt(random.random()) * wide * 1.25
+                x, y = x0 + math.cos(a) * r, y0 + math.sin(a) * r
+                out = math.atan2(y - m, x - m) + random.uniform(-1.3, 1.3)
+                leaf(d, x, y, out, size * S * random.uniform(0.075, 0.12) * fine, size * S * random.uniform(0.02, 0.032) * fine, green(layer / 4 * 0.75 + random.random() * 0.3 - (y - y0) / wide * 0.12))
     return image.resize((size, size), Image.LANCZOS)
 
 

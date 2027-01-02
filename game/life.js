@@ -65,8 +65,12 @@ export class Strollers {
 
 function spawnTile(player, view, near, far) {
   let fallback = null;
-  for (let tries = 0; tries < 40; tries++) {
+  // Most of them belong in the street the player is in, where they can be seen.
+  const [pc, pr] = [Math.floor(player.x / T), Math.floor(player.z / T)];
+  const here = Math.random() < 0.6;
+  for (let tries = 0; tries < 60; tries++) {
     const [c, r] = pick(roads);
+    if (here && tries < 45 && Math.abs(c - pc) > 1 && Math.abs(r - pr) > 1) continue;
     const [x, z] = centre(c, r);
     const [dx, dz] = [x - player.x, z - player.z];
     const d = Math.hypot(dx, dz);
@@ -84,7 +88,7 @@ export class Traffic {
     this.cars = Array.from({ length: count }, (_, i) => ({ kind: i % 6 === 5 ? 'van' : 'car', estate: i % 2 === 1, colour: COLOURS[i % COLOURS.length], x: -999, z: -999, yaw: 0, speed: 0, wait: 0, aside: 0 }));
   }
   place(car, player, view, near) {
-    const at = spawnTile(player, view, near, 130);
+    const at = spawnTile(player, view, near, 115);
     if (!at) return;
     const [c, r] = at;
     const d = pick([0, 1, 2, 3].filter((n) => isRoad(tile(c + DIRS[n][0], r + DIRS[n][1]))));
@@ -114,7 +118,7 @@ export class Traffic {
   update(dt, player, view) {
     for (const car of this.cars) {
       const far = Math.hypot(car.x - player.x, car.z - player.z);
-      if (far > 150) this.place(car, player, view, car.x < -900 ? 20 : 60);
+      if (far > 125) this.place(car, player, car.x < -900 ? null : view, car.x < -900 ? 20 : 60);
       if (car.c === undefined) continue;
       const [fx, fz] = [Math.sin(car.yaw), Math.cos(car.yaw)];
       const ahead = (o, reach, side) => {
@@ -154,7 +158,7 @@ export class Walkers {
     this.people = Array.from({ length: count }, () => ({ look: randomLook(), x: -999, z: -999, y: 0, yaw: 0, phase: Math.random() * 6, stride: 0, size: 0.93 + Math.random() * 0.12, pace: 1.1 + Math.random() * 0.7, hop: 0, walker: true }));
   }
   place(p, player, view, near) {
-    const at = spawnTile(player, view, near, 85);
+    const at = spawnTile(player, view, near, 68);
     if (!at) return;
     const [c, r] = at;
     const d = pick([0, 1, 2, 3].filter((n) => isRoad(tile(c + DIRS[n][0], r + DIRS[n][1]))));
@@ -164,6 +168,9 @@ export class Walkers {
     p.x = x + rx * WALK * p.side;
     p.z = z + rz * WALK * p.side;
     this.aim(p);
+    const f = Math.random();
+    p.x += (p.tx - p.x) * f;
+    p.z += (p.tz - p.z) * f;
   }
   // The next point: along the pavement, or the corner when turning.
   aim(p) {
@@ -184,7 +191,7 @@ export class Walkers {
         continue;
       }
       const far = Math.hypot(p.x - player.x, p.z - player.z);
-      if (far > 95) this.place(p, player, view, p.x < -900 ? 8 : 45);
+      if (far > 76) this.place(p, player, p.x < -900 ? null : view, p.x < -900 ? 8 : 40);
       if (p.c === undefined) continue;
       let [dx, dz] = [p.tx - p.x, p.tz - p.z];
       const d = Math.hypot(dx, dz);

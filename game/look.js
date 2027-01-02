@@ -8,7 +8,7 @@ import { ink } from './mesher.js';
 
 // The layers of assets/surface.webp, with the metres one repeat covers.
 export const LAYER = { asphalt: 0, cobble: 1, pavers: 2, sett: 3, plaster: 4, stucco: 5, brick: 6, granite: 7, tiles: 8, slate: 9, grass: 10, planks: 11, bark: 12, concrete: 13, gravel: 14, stone: 15, plain: 16 };
-const METRES = [5, 2.2, 2.6, 3, 2.6, 4, 1.3, 2, 2.2, 2, 3.4, 1.5, 1.2, 4, 2, 2.4, 1];
+const METRES = [5, 2.2, 2.6, 3, 2.6, 4, 1.3, 2, 2.2, 2, 3.4, 1.5, 1.2, 4, 2, 3.4, 1];
 const GAIN = [1.1, 1.3, 1.3, 1.35, 1.45, 1.5, 1.35, 1.7, 1.6, 1.5, 1.25, 2, 1.3, 1.75, 1.25, 1.5, 1]; // So that a white tint gives the brightness of the real thing.
 const SIZE = 512;
 const EXPOSURE = 1.18;
@@ -75,6 +75,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
     uSunView: { value: new Vector3() },
     uSunWay: { value: new Vector3(0, 1, 0) },
     uTop: { value: new Color() },
+    uMiddle: { value: new Vector2() }, // Around here grass stands.
     uLow: { value: new Color() },
     uGlow: { value: new Color() },
     uCloud: { value: new Color() },
@@ -118,7 +119,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       vec3 towards = -vViewPosition / max(away, 0.001);
       float sunny = pow(max(dot(towards, uSunView), 0.0), 6.0);
       float thick = 1.0 - exp(-pow(away * 0.0029, 1.7));
-      outgoingLight = mix(outgoingLight, mix(mix(uLow, vec3(dot(uLow, vec3(0.33))) * vec3(1.03, 1.0, 0.95), 0.35), uGlow, sunny * 0.55), min(thick, 0.82));
+      outgoingLight = mix(outgoingLight, mix(mix(uLow, vec3(dot(uLow, vec3(0.33))) * vec3(1.03, 1.0, 0.95), 0.35), uGlow, sunny * 0.55), min(thick, 0.74));
     }
     #include <opaque_fragment>
   `;
@@ -170,7 +171,9 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
         vAlong = normalize(mat3(instanceMatrix) * vAlong);
         vUpwards = normalize(mat3(instanceMatrix) * vUpwards);
       #endif
-      vLayer = floor(surf.x + 0.5);
+      vLayer = mod(floor(surf.x + 0.5), 32.0);
+      // Round things say which facet this is, so that the picture runs around them.
+      flatAt.x += floor((surf.x + 0.5) / 32.0) * 0.17;
       vFlat = flatAt / uMetres[int(vLayer)];
       vGloss = surf.yzw / 255.0;
     `,
@@ -193,6 +196,8 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
         vec3 at = vec3(vFlat, vLayer);
         diffuseColor.rgb *= texture(uColour, at).rgb * uGain[int(vLayer)];
         relief = texture(uRelief, at).rgb;
+        // Rubble: fewer extremes between stone and joint.
+        if (vLayer > 14.5) diffuseColor.rgb = mix(textureLod(uColour, at, 8.0).rgb * uGain[15] * pow(vColor.rgb, vec3(2.2)), diffuseColor.rgb, 0.55);
         // Large, slow differences hide that the scan repeats.
         float broad = texture(uColour, vec3(vFlat * 0.13 + 0.37, 5.0)).g;
         diffuseColor.rgb *= mix(flatUp ? 0.78 : 0.88, flatUp ? 1.16 : 1.08, smoothstep(0.35, 0.75, broad));
@@ -200,6 +205,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
           // A lawn is never one green: dry patches, clover, worn places.
           float patch1 = fbm(vWorld.xz * 0.16), patch2 = noise2(vWorld.xz * 0.9 + 4.0), fine = noise2(vWorld.xz * 7.0);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.35, 1.12, 0.8), smoothstep(0.45, 0.72, patch1) * 0.8);
+          diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1))) * vec3(0.96, 1.0, 0.72), diffuseColor.rgb, 0.78);
           diffuseColor.rgb *= mix(0.72, 1.12, smoothstep(0.2, 0.8, patch2)) * mix(0.82, 1.1, fine);
         }
         if (!flatUp && vLayer < 6.5) {
