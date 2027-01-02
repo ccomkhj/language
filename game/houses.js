@@ -258,7 +258,7 @@ export function buildHouse(h, kind, [x, z], { open, signed, seed, neighbours }) 
     const columns = Math.floor((ground.width - 0.8) / gap);
     const start = (ground.width - (columns - 1) * gap) / 2;
     const entrance = Math.floor(random() * columns);
-    const bay = kind === 'A' && levels > 2 && random() < 0.4 ? 1 + Math.floor(random() * (columns - 2)) : -1;
+    const bay = kind === 'A' && levels > 2 && !signed.has(side) && random() < 0.4 ? 1 + Math.floor(random() * (columns - 2)) : -1;
 
     for (let level = 0; level < levels; level++) {
       const w = new Wall(h, side, rects[level], random);

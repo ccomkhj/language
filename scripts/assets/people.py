@@ -63,7 +63,7 @@ def write(path, header, blocks):
 # ---------- Movements ----------
 
 CLIPS = [
-    # name, file, frames per second kept, longest in seconds
+    # name, file, frames per second kept, longest in seconds, where to begin for men and women
     ('idle', 'static/{}_idle_neutral_01', 10, 5),
     ('look', 'static/{}_idle_look_around_01', 10, 6),
     ('walk', 'xy/{}_walk_neutral', 30, 9),
@@ -74,6 +74,7 @@ CLIPS = [
     ('listen', 'static/{}_gestic_listen_neutral_01', 10, 5),
     ('cheer', 'static/{}_cheer_01', 15, 4),
     ('sit', 'static/{}_sit_chair_idle_neutral_01', 8, 4),
+    ('stand', {'m': 'static/{}_idle_neutral_08', 'f': 'static/{}_idle_neutral_06'}, 10, 6, {'m': 42.5, 'f': 21}),  # Weight on one leg.
 ]
 
 
@@ -148,13 +149,15 @@ def clips(sex):
         frames.extend(worlds)
 
     standing = sitting = None
-    for name, file, fps, longest in CLIPS:
+    for name, file, fps, longest, *begin in CLIPS:
+        file = file[sex] if isinstance(file, dict) else file
         kind, base = file.format(sex).split('/')
         rig = load(f'{SOURCE}/Assets/Animations/all_animations_max_motextr_{kind}/{base}.max.fbx')
         tree = parents(rig)
         action = rig.animation_data.action
         first, last = action.frame_range
         rate = bpy.context.scene.render.fps
+        first += begin[0][sex] * rate if begin else 0
         seconds = min(longest, (last - first) / rate)
         count = max(2, round(seconds * fps))
         worlds = []

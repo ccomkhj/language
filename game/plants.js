@@ -31,7 +31,7 @@ function crown(random, { count, size, balls, middle }) {
     // Deep inside and low down a crown is dark.
     const dark = (q) => {
       const deep = Math.hypot((q[0] - middle[0]) / 2.3, (q[1] - middle[1]) / 2.6, (q[2] - middle[2]) / 2.3);
-      return Math.min(1, 0.3 + 0.62 * deep ** 1.6 + Math.max(-0.12, (q[1] - middle[1]) * 0.09));
+      return Math.min(0.98, 0.3 + 0.62 * deep ** 1.6 + Math.max(-0.12, (q[1] - middle[1]) * 0.09));
     };
     cards.add(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1), TWIG, normal, undefined, dark);
   }
@@ -89,7 +89,7 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
       const knee = [x * 0.5 + (r() - 0.5) * 0.3, 2.9 + r() * 0.5, z * 0.5 + (r() - 0.5) * 0.3];
       trunk.bar([0.02, 2 + r() * 0.5, 0], knee, 0.1, '#b8a488', 6, 0.07);
       trunk.bar(knee, [x * 0.9, y, z * 0.9], 0.07, '#b8a488', 5, 0.025);
-      for (let n = 0; n < 3; n++) trunk.bar([(knee[0] + x * 0.9) / 2, (knee[1] + y) / 2, (knee[2] + z * 0.9) / 2], [x + (r() - 0.5) * b * 1.5, y + (r() - 0.2) * b, z + (r() - 0.5) * b * 1.5], 0.035, '#b8a488', 4, 0.01);
+      for (let n = 0; n < 3; n++) trunk.bar([(knee[0] + x * 0.9) / 2, (knee[1] + y) / 2, (knee[2] + z * 0.9) / 2], [x + (r() - 0.5) * b, y + (r() - 0.2) * b * 0.7, z + (r() - 0.5) * b], 0.035, '#b8a488', 4, 0.01);
     }
     return { trunk: trunk.geometry(), crown: crown(r, { count: tier.leaves, size: 0.95, balls, middle: [0, 4, 0] }), far: crown(r, { count: 40, size: 1.9, balls, middle: [0, 4, 0] }) };
   });
@@ -147,14 +147,14 @@ export function plant({ scene, look, base, trees, hedges, tufts, flowers, blooms
   // Short grass right around the player. The tufts move along with them, a whole field further each time.
   let lawn = null;
   if (tier.tufts) {
-    const field = 18;
+    const field = 16;
     const short = foliage(look, map, field / 2);
     const spots = Array.from({ length: tier.lawn }, () => ({ u: random() * field, v: random() * field, a: random() * 7, s: 0.5 + random() * 0.55, x: Infinity, z: Infinity, y: 0 }));
     const mesh = new InstancedMesh(tuft(GRASS, 0.17, 0.2), short, spots.length);
     mesh.receiveShadow = true;
     mesh.frustumCulled = false;
     const tones = ['#f6ffc4', '#eaf7b4', '#fff6cc', '#dcebaa'];
-    spots.forEach((_, i) => mesh.setColorAt(i, ink(tones[i % 4]).clone().multiplyScalar(1.75)));
+    spots.forEach((_, i) => mesh.setColorAt(i, ink(tones[i % 4]).clone().multiplyScalar(1.3)));
     scene.add(mesh);
     lawn = (focus) => {
       let moved = false;

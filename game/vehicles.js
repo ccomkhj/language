@@ -140,16 +140,18 @@ export class Fleet {
       colour: `
         made = texture2D(uGloss, vMapUv).rgb;
         diffuseColor.rgb = diffuseColor.rgb + vTint.rgb * (1.0 - diffuseColor.a) * mix(0.7, 1.0, smoothstep(0.1, 0.75, vWorld.y));
+        // Dust from the road on the lower half.
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.14, 0.115), smoothstep(0.75, 0.2, vWorld.y) * 0.3 * (0.4 + 0.9 * noise2(vec2(vWorld.x + vWorld.z, vWorld.y * 3.0) * 4.0)) * step(0.12, made.r));
         diffuseColor.a = 1.0;
       `,
       rough: 'roughnessFactor = clamp(made.r, 0.03, 1.0);',
       metal: 'metalnessFactor = made.g;',
-      emit: 'totalEmissiveRadiance += diffuseColor.rgb * made.b * (diffuseColor.r > diffuseColor.b * 2.0 ? 2.2 * uDark + vTint.a * 4.0 : 5.0 * uDark);',
+      emit: 'totalEmissiveRadiance += diffuseColor.rgb * made.b * (diffuseColor.r > diffuseColor.b * 2.0 ? 2.2 * uDark * step(-0.5, vTint.a) + max(vTint.a, 0.0) * 4.0 : 5.0 * uDark * step(-0.5, vTint.a));',
       // A clear coat over the paint mirrors the sky, most of all at flat angles.
       light: /* glsl */ `
         {
           float facing = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
-          reflectedLight.indirectSpecular += radiance * (1.0 - made.g) * step(made.r, 0.45) * ((made.r < 0.1 ? 0.16 : 0.05) + 0.45 * pow(1.0 - facing, 4.0));
+          reflectedLight.indirectSpecular += radiance * (1.0 - made.g) * step(made.r, 0.45) * ((made.r < 0.1 ? 0.26 : 0.035) + 0.45 * pow(1.0 - facing, 4.0));
         }
       `,
     });
@@ -197,7 +199,7 @@ export class Fleet {
       this.part.makeRotationFromEuler(this.euler.set(v.dip, 0, v.steer * (v.speed ?? 0) * 0.008, 'XYZ'));
       mesh.setMatrixAt(mesh.count, this.out.multiplyMatrices(this.matrix, this.part));
       const c = ink(v.colour);
-      mesh.tint.setXYZW(mesh.count, c.r, c.g, c.b, v.parked ? 0 : braking ? 1 : 0);
+      mesh.tint.setXYZW(mesh.count, c.r, c.g, c.b, v.parked ? -1 : braking ? 1 : 0);
       mesh.count += 1;
       v.roll = ((v.roll ?? 0) + (Math.abs(step) < 3 ? step : 0) / radius) % (2 * Math.PI);
       this.size.setScalar(radius);

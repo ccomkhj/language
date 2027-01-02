@@ -77,19 +77,25 @@ with reduced motion.
 
 ## Letternau
 
-The poster colours are the reward. A blank town is paper white and grey; every printed column paints the
+The poster colours are the reward. A blank town is pale plaster and grey slate; every printed column paints the
 houses around it in its two inks.
 
-- **Shapes:** low polygons, flat colours per face, no textures except lettering. Everything is built in
-  code (`game/town.js`, `people.js`, `vehicles.js`); there are no model files.
+- **The look:** a real small town on a clear day: scanned surfaces, sun and sky, film colour, glowing windows
+  at night. Nothing is a single flat colour. Yardstick: clearly above GTA San Andreas, on a phone.
+- **Surfaces:** sixteen scans in one picture (`game/assets/surface.webp` and `relief.webp`). Houses, streets and
+  furniture are built in code (`houses.js`, `town.js`) and name a layer, a tint, roughness and metal.
+- **People** are ready-made bodies with recorded movements. The player wears a red jacket with the L of
+  Letternau, so that they can be found in a crowd. **Cars** come from `scripts/assets/cars.py`, of no real make.
+- **The interface stays flat.** Two inks and solid panels, so it never competes with the picture.
 - **Lettering in the world** (columns, gates, signs) is Paytone One in a group's two inks.
 - **On top of the picture:** solid panels only, no glass. The sheet with a conversation takes the ink of
   whoever speaks. Goal at the top left, map at the top right, one action button at the lower right.
 - **During a ride** only the sentence and its two answers are shown.
 - **A phone held sideways** gets the sheet on the right half, so the face stays visible.
 - **Light** follows the hour. Lamps, windows and headlights come on at dusk.
-- **Budget:** about 50 draw calls. If a device drops below 30 frames a second, the picture gives up
-  sharpness first, then shadows.
+- **Budget:** 12 MB to download, 200 draw calls, 750,000 triangles, 100 MB of pictures in memory. Three
+  levels (`?graphics=high|middle|low`); the device picks one, and gives up sharpness first, then shadows, when
+  it cannot keep up.
 - **Reduced motion:** no confetti, no camera flight, houses change colour at once.
 
 ## Do's and Don'ts

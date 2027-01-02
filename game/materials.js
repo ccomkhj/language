@@ -206,6 +206,11 @@ export function foliage(look, map, reach = 0) {
     `,
     normal: '#ifdef DOUBLE_SIDED\n normal *= faceDirection;\n#endif',
     colour: /* glsl */ `
+      // Cards of a crown that are seen from the side would look like stripes.
+      if (vLit < 0.995) {
+        float turned = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), normalize(vViewPosition)));
+        if (turned < 0.34 && turned < 0.16 + 0.18 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.00583715, 0.06711056))))) discard;
+      }
       diffuseColor.rgb *= vLit;
       // Leaves between the camera and the player dissolve.
       {
@@ -219,7 +224,7 @@ export function foliage(look, map, reach = 0) {
     fragmentPars: 'varying float vLit;\nuniform float uFree; uniform vec2 uView;',
     light: /* glsl */ `
       // Sunlight shining through.
-      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.9, 1.0, 0.35) * pow(max(dot(-normalize(vViewPosition), uSunView), 0.0), 3.0) * (1.0 - uDark) * 0.22 * vLit;
+      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.9, 1.0, 0.35) * pow(max(dot(-normalize(vViewPosition), uSunView), 0.0), 3.0) * (1.0 - uDark) * 0.1 * vLit;
     `,
   });
   return material;

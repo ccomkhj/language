@@ -15,16 +15,16 @@ const EXPOSURE = 1.18;
 
 // Hour, zenith, horizon, sun, sun strength, light from the sky, its strength, glow around the sun, clouds.
 const DAY = [
-  [0, '#0a1630', '#22335a', '#a9bdf0', 0.95, '#5b6ea3', 2.1, '#2b3a63', '#28334e'],
-  [5, '#0d1a36', '#303c60', '#a9bdf0', 0.85, '#5f6f9d', 1.9, '#414f7c', '#303a56'],
+  [0, '#0a1630', '#22335a', '#a9bdf0', 0.6, '#5b6ea3', 2.35, '#2b3a63', '#28334e'],
+  [5, '#0d1a36', '#303c60', '#a9bdf0', 0.6, '#5f6f9d', 1.9, '#414f7c', '#303a56'],
   [6.3, '#35588a', '#d6a78c', '#ffa668', 2, '#9a9fbd', 1, '#ffbd8c', '#e2b09a'],
   [8, '#2f6cae', '#b4cbda', '#ffdcae', 3.5, '#b4cadd', 1, '#ffe3b8', '#f6efe6'],
   [12, '#2361a8', '#a3c4dc', '#fff1dc', 4.2, '#bcd4e6', 1.05, '#fff3da', '#ffffff'],
   [16, '#2765ab', '#adc8d8', '#ffe4bd', 3.8, '#b8cfe0', 1, '#ffe9c4', '#fff8ee'],
   [18.6, '#35639c', '#dcb795', '#ffb678', 3, '#b4b2ba', 0.95, '#ffc78a', '#f6cfae'],
   [20, '#274672', '#c08f6f', '#ff9a5c', 1.3, '#8690a8', 1.1, '#f5a567', '#a08a88'],
-  [21.3, '#101c3c', '#36406a', '#a9bdf0', 0.9, '#6270a6', 2, '#4d5684', '#353f60'],
-  [24, '#0a1630', '#22335a', '#a9bdf0', 0.95, '#5b6ea3', 2.1, '#2b3a63', '#28334e'],
+  [21.3, '#101c3c', '#36406a', '#a9bdf0', 0.6, '#6270a6', 2.3, '#4d5684', '#353f60'],
+  [24, '#0a1630', '#22335a', '#a9bdf0', 0.6, '#5b6ea3', 2.35, '#2b3a63', '#28334e'],
 ];
 export const darknessAt = (hour) => (hour < 5.3 || hour > 21 ? 1 : hour < 7 ? 1 - (hour - 5.3) / 1.7 : hour > 19.2 ? (hour - 19.2) / 1.8 : 0);
 
@@ -75,6 +75,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
     uSunView: { value: new Vector3() },
     uSunWay: { value: new Vector3(0, 1, 0) },
     uTop: { value: new Color() },
+    uTalk: { value: 0 },
     uMiddle: { value: new Vector2() }, // Around here grass stands.
     uLow: { value: new Color() },
     uGlow: { value: new Color() },
@@ -109,7 +110,7 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
       reflectedLight.directDiffuse *= mix(1.0, corner, 0.25);
       vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
       float lamp = below.g * uDark * (1.0 - smoothstep(2.6, 6.5, vWorld.y)) * (0.62 + 0.38 * abs(dot(normal, up)));
-      reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(1.0, 0.63, 0.29) * lamp * 3.2;
+      reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(1.0, 0.63, 0.29) * lamp * 4.0;
     }
   `;
   // Air between the eye and the thing, brighter towards the sun. Before tone mapping, like real light.
@@ -207,6 +208,25 @@ export function createLook(renderer, scene, camera, surfaces, tier) {
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.35, 1.12, 0.8), smoothstep(0.45, 0.72, patch1) * 0.8);
           diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1))) * vec3(0.96, 1.0, 0.72), diffuseColor.rgb, 0.78);
           diffuseColor.rgb *= mix(0.72, 1.12, smoothstep(0.2, 0.8, patch2)) * mix(0.82, 1.1, fine);
+        }
+        // Woods on the hills.
+        if (vLayer == 10.0 && vWorld.y > 1.0) {
+          float crowns = noise2(vWorld.xz * 0.16) * 0.6 + noise2(vWorld.xz * 0.41) * 0.4;
+          float wood = smoothstep(0.38, 0.52, fbm(vWorld.xz * 0.011 + 3.0));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.06, 0.022) * (0.5 + 1.3 * crowns), wood * 0.88);
+        }
+        if (flatUp && vLayer < 3.5) {
+          // What lies about in a street: dry leaves, trodden gum, dark stains.
+          float near = smoothstep(26.0, 12.0, length(vViewPosition));
+          vec2 at2 = vWorld.xz * 5.0;
+          vec2 cell = floor(at2), inside = fract(at2) - 0.5;
+          float h = hash21(cell), a2 = h * 400.0;
+          inside = mat2(cos(a2), sin(a2), -sin(a2), cos(a2)) * (inside - (vec2(hash21(cell + 1.7), hash21(cell + 5.1)) - 0.5) * 0.4);
+          float many = smoothstep(0.5, 0.75, noise2(vWorld.xz * 0.11 + 9.0));
+          float leaf = step(0.9 - many * 0.12 + 0.07, h) * smoothstep(0.02, 0.0, abs(inside.y) - 0.13 * (1.0 - pow(min(abs(inside.x) / 0.27, 1.0), 2.0)));
+          diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.3, 0.15, 0.035), vec3(0.16, 0.13, 0.03), hash21(cell + 8.0)) * (0.7 + 0.6 * hash21(cell + 2.0)), leaf * near);
+          float stain = smoothstep(0.62, 0.74, noise2(vWorld.xz * 0.55 + 2.0)) * smoothstep(0.4, 0.65, noise2(vWorld.xz * 2.3));
+          diffuseColor.rgb *= 1.0 - 0.28 * stain;
         }
         if (!flatUp && vLayer < 6.5) {
           // Rain has run down the walls, and dirt splashes up from the street.

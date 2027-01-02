@@ -30,6 +30,9 @@ On a phone: drag on the left to walk, drag on the right to look, one button to d
 The game and the cards share what they know about you. Get an expression wrong in town and it is on your
 pile to repeat. Get it right three times on different occasions and it counts as known.
 
+The town is about 12 MB, loaded once and then available offline. It adjusts its picture to the phone. To
+compare, add `?graphics=high`, `middle` or `low` to the address.
+
 What it is not: there are no other players, because GitHub Pages only serves files. See
 [ROADMAP.md](ROADMAP.md).
 
@@ -100,3 +103,15 @@ The address comes from the custom domain of `ccomkhj.github.io`, so this reposit
 
 Fonts: Paytone One and Rubik, both under the SIL Open Font License (`app/fonts/`). The town is drawn with
 [three.js](https://threejs.org) under the MIT licence (`game/vendor/`), copied in, so nothing loads from elsewhere.
+
+## Where things come from
+
+| What | From | Licence |
+|---|---|---|
+| Surfaces in `game/assets/surface.webp` and `relief.webp` | [Poly Haven](https://polyhaven.com) | CC0 |
+| People and movements in `game/people/` | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) | MIT, see `game/people/LICENSE.txt` |
+| `game/vendor/three.js` | [three.js](https://threejs.org) | MIT, see `game/vendor/LICENSE-three.txt` |
+| Cars, leaves, houses, everything else | made here, by `scripts/assets/` and `game/` | |
+
+The scripts in `scripts/assets/` rebuild these files. They are only needed to change them and say at the top
+what they expect. The site itself has no build step.

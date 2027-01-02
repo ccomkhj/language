@@ -55,6 +55,29 @@ const SKIN = /* glsl */ `
   }
 `;
 
+// The same clothes in other colours. Skin, and what looks like it, stays as it is.
+const DYE = /* glsl */ `
+  if (dye > 0.5 && vTone.y < 0.5) {
+    vec3 c = diffuseColor.rgb;
+    float warm = smoothstep(0.0, 0.05, c.r - c.g) * smoothstep(0.3, 0.42, c.g / max(c.r, 0.001)) * smoothstep(0.0, 0.03, c.g - c.b) * smoothstep(0.06, 0.16, c.r);
+    float a = dye * 0.8976;
+    vec3 k = vec3(0.57735);
+    vec3 turned = c * cos(a) + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - cos(a));
+    float l = dot(turned, vec3(0.2126, 0.7152, 0.0722));
+    diffuseColor.rgb = mix(max(mix(vec3(l), turned, 0.8), 0.0), c, warm);
+  }
+`;
+// In a conversation: a soft light from the camera's side, and a bright edge from behind.
+const STUDIO = /* glsl */ `
+  if (uTalk > 0.0) {
+    vec3 eye = normalize(vViewPosition);
+    float key = pow(max(dot(normal, normalize(vec3(-0.55, 0.5, 0.67))), 0.0), 1.4);
+    float edge = pow(1.0 - max(dot(normal, eye), 0.0), 3.5) * smoothstep(-0.2, 0.6, normal.y + abs(normal.x));
+    reflectedLight.directDiffuse += uTalk * (diffuseColor.rgb * vec3(1.0, 0.9, 0.78) * key * 0.42 + mix(diffuseColor.rgb, vec3(0.5), 0.3) * vec3(0.75, 0.88, 1.0) * edge * 0.5);
+    if (vTone.y > 0.5) reflectedLight.directSpecular += uTalk * vec3(1.0, 0.95, 0.88) * pow(max(dot(normal, normalize(eye + normalize(vec3(-0.55, 0.6, 0.6)))), 0.0), 38.0) * 0.06 * skin;
+  }
+`;
+
 export class Library {
   constructor(base, look) {
     this.base = new URL('people/', base);
@@ -135,13 +158,13 @@ export class Library {
       start: 'bend();',
       turn: 'objectNormal = pNormal;',
       vertex: 'transformed = pAt;\nvTone = vec3(aFace.z, uv);',
-      fragmentPars: 'varying vec3 vTone;',
+      fragmentPars: 'varying vec3 vTone;\nuniform float uTalk;',
       // Nobody covers the whole picture: whoever is right at the camera dissolves.
-      colour: 'if (smoothstep(1.0, 0.45, vViewPosition.z) > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.98 + 0.01) discard;\ndiffuseColor.rgb *= vTone.x;',
+      colour: 'if (smoothstep(1.0, 0.45, vViewPosition.z) > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.98 + 0.01) discard;\n\nfloat dye = floor(vTone.x / 10.0);\ndiffuseColor.rgb *= vTone.x - dye * 10.0;' + DYE,
       // Head: skin is brighter than hair, and hair shines far less.
       rough: 'float skin = vTone.y > 0.5 ? smoothstep(0.1, 0.3, diffuseColor.r) : 0.0;\nroughnessFactor = mix(0.84, 0.56, skin);',
       // Nobody stands in complete shade, or faces could not be read. Skin lets a little light through.
-      light: 'reflectedLight.indirectDiffuse *= 1.3;\nif (vTone.y > 0.5 && vTone.z < 0.75) reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.16, 0.05, 0.03) * (1.0 - uDark);',
+      light: 'reflectedLight.indirectDiffuse *= 1.3;\nif (vTone.y > 0.5 && vTone.z < 0.75) reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.16, 0.05, 0.03) * (1.0 - uDark);' + STUDIO,
     });
     const depth = new MeshDepthMaterial();
     depth.onBeforeCompile = (shader) => {
@@ -204,7 +227,7 @@ export class Crowd {
   add(p, time) {
     const body = this.library.bodies.get(p.look.avatar);
     if (!body) return;
-    const s = (p.motion ??= { x: p.x, z: p.z, time, clip: 'idle', t: Math.random() * 9, cycle: Math.random(), row: 0, old: 0, fade: 0, speed: 0, ground: groundY(p.x, p.z), talk: TALKS[Math.floor(Math.random() * 3)], wink: Math.random() * 4, mouth: 0 });
+    const s = (p.motion ??= { x: p.x, z: p.z, time, clip: 'idle', t: Math.random() * 9, cycle: Math.random(), row: 0, old: 0, fade: 0, speed: 0, ground: groundY(p.x, p.z), talk: TALKS[Math.floor(Math.random() * 3)], wink: Math.random() * 4, mouth: 0, rest: p.look.avatar === 'm1' || Math.random() < 0.6 ? 'stand' : 'idle' });
     const dt = Math.max(0, Math.min(0.1, time - s.time));
     const moved = Math.hypot(p.x - s.x, p.z - s.z);
     Object.assign(s, { x: p.x, z: p.z, time });
@@ -214,7 +237,7 @@ export class Crowd {
 
     const size = p.size ?? 1;
     let wish = p.pose === 'talk' ? s.talk : p.pose;
-    if (!wish || wish === 'walk' || wish === 'idle') wish = s.speed > 3.1 ? 'run' : s.speed > 0.25 ? 'walk' : p.pose === 'idle' && p.heard ? 'listen' : (s.t + s.wink * 9) % 23 < 5.5 ? 'look' : 'idle';
+    if (!wish || wish === 'walk' || wish === 'idle') wish = s.speed > 3.1 ? 'run' : s.speed > 0.25 ? 'walk' : p.pose === 'idle' && p.heard ? 'listen' : (s.t + s.wink * 9) % 23 < 5.5 ? 'look' : s.rest;
     if (wish !== s.clip) Object.assign(s, { clip: wish, old: s.row, fade: 1, t: wish === 'look' ? s.t : s.t });
     s.fade = Math.max(0, s.fade - dt / 0.24);
     const clip = body.clips[s.clip] ?? body.clips.idle;
@@ -236,7 +259,7 @@ export class Crowd {
     const y = s.ground + (p.y ?? 0);
     level.own[0].setXYZW(i, p.x, y, p.z, p.yaw);
     level.own[1].setXYZW(i, s.row, s.old, fade, size);
-    level.own[2].setXYZW(i, s.mouth, lid < 0.16 ? Math.sin((lid / 0.16) * Math.PI) : 0, p.look.tone ?? 1, -(p.lean ?? 0));
+    level.own[2].setXYZW(i, s.mouth, lid < 0.16 ? Math.sin((lid / 0.16) * Math.PI) : 0, (p.look.tone ?? 1) + (p.look.dye ?? 0) * 10, -(p.lean ?? 0));
     if (far < 45 && this.shade.count < 90) this.shade.setMatrixAt(this.shade.count++, this.out.makeTranslation(p.x, s.ground + 0.02, p.z));
   }
   end() {
@@ -259,5 +282,5 @@ export class Crowd {
 export function randomLook(random = Math.random) {
   const female = random() < 0.5;
   const list = female ? WOMEN : MEN;
-  return { female, avatar: list[Math.floor(random() * list.length)], tone: 0.86 + random() * 0.24 };
+  return { female, avatar: list[Math.floor(random() * list.length)], tone: 0.86 + random() * 0.24, dye: Math.floor(random() * 7) };
 }
